@@ -89,7 +89,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2c4a26;color:#fff;tou
 .btn.sub:active{box-shadow:0 1px 0 #8a6236}
 .btn:disabled{opacity:.45}.btn .ic{width:1.5em;height:1.5em}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
-.cards{display:flex;gap:10px;margin-top:12px}
+.cards{display:flex;gap:10px;margin-top:12px}.cards.all{flex-wrap:wrap;justify-content:center;gap:6px;max-height:62vh;overflow-y:auto;touch-action:pan-y;padding:4px}.cards.all .card{flex:0 0 calc(20% - 6px);padding:20px 3px 6px}.cards.all .card .v{font-size:11px}.cards.all .card .lt{font-size:9px}.cards.all .card p,.cards.all .card small{display:none}.cards.all .card .big{width:min(40px,9vh);height:min(40px,9vh)}.cards.all .card h3{font-size:12px}
+.rsx{margin-top:6px;font-size:12px;text-align:left}.rsx summary{cursor:pointer;opacity:.85}.rsx p{margin:4px 0;line-height:1.5}
 .card{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#fffdf6,#f3e5c0);border:3px solid #8a6236;border-radius:18px;padding:10px 8px 8px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 5px 0 #8a6236,inset 0 3px 0 #fff;animation:pop .3s cubic-bezier(.3,1.5,.5,1) backwards}
 .card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}
 .card:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6236}
@@ -304,7 +305,7 @@ const SAVE='minotta_proto_v1',CFG='minotta_cfg_v1';
 const cfg=Object.assign({shake:true,map:false,se:true},store.get(CFG)||{});
 
 /* ---- 仮の数値（正式バランスではない） ---- */
-const AX=48,AZ=30,GROVE0=[-48*.62,-30*.5],MAXLIFE=100,MAXEN=100,EN_REGEN=22,SEED_SPD=22,SEED_LIFE=.75,MAGNET=2.6,CAP=16;
+const AX=48,AZ=30,GROVE0=[-48*.62,-30*.5],MAXLIFE=100,MAXEN=100,EN_REGEN=22,SEED_SPD=22,SEED_LIFE=.85,MAGNET=2.6,CAP=16;
 const UPS={
  pow:{name:'パワーアップ',what:'基本攻撃の攻撃力が上がる',max:5,val:s=>10+4*s,fmt:v=>v.toFixed(0),slot:'atk'},
  rate:{name:'スピードアップ',what:'攻撃の間隔が短くなる',max:5,val:s=>1/(.22*Math.pow(.86,s)),fmt:v=>v.toFixed(1)+'発/秒',slot:'atk'},
@@ -336,9 +337,9 @@ Object.assign(UPS,{
  achain:{line:'aroma',name:'アロマチェイン',what:'香りがつながる敵の数が増える',max:3,val:s=>3+s,fmt:v=>v+'体',slot:'change'},
  aslow:{line:'aroma',name:'スロウアロマ',what:'香りを受けた敵の動きと攻撃の準備がおそくなる',max:3,val:s=>s?15+10*s:0,fmt:v=>v?v+'%おそく':'なし',slot:'change'},
  afocus:{line:'aroma',name:'フォーカスアロマ',what:'つながる先が少ないとき、余った香りの力を今の敵へ集中する',max:3,val:s=>s*35,fmt:v=>v?'1体ぶん +'+v+'%':'なし',slot:'change'},
- fwide:{line:'fruit',name:'ワイドボム',what:'着弾したときの爆発の範囲が広がる',max:3,val:s=>2.2+.6*s,fmt:v=>v.toFixed(1)+'m',slot:'change'},
+ fwide:{line:'fruit',name:'ワイドボム',what:'着弾したときの爆発の範囲が広がる',max:3,val:s=>2.2+.45*s,fmt:v=>v.toFixed(1)+'m',slot:'change'},
  fpulp:{line:'fruit',name:'パルプバースト',what:'爆発のあと果肉が飛び散り、少し遅れてはじける',max:3,val:s=>s?2+s:0,fmt:v=>v?v+'個':'なし',slot:'change'},
- fpow:{line:'fruit',name:'パワーボム',what:'フルーツボムの威力が上がる',max:3,val:s=>100+25*s,fmt:v=>v+'%',slot:'atk'}});
+ fpow:{line:'fruit',name:'パワーボム',what:'フルーツボムの威力が上がる',max:3,val:s=>100+15*s,fmt:v=>v+'%',slot:'atk'}});
 const UP0=()=>Object.fromEntries(Object.keys(UPS).map(k=>[k,0]));
 const shotCost=()=>{const u=G.p.up,a=G.p.atk,s=UPS.ensave.val(u.ensave);return s*(a==='mitsu'?(1.5+.06*u.pow+.15*u.mwide+.12*u.mlong):a==='aroma'?(5+.3*u.pow+.6*u.achain):a==='fruit'?(11+.6*u.pow+.8*u.fpow+.6*u.fwide):(4+.3*u.pow+.8*u.multi+.5*u.pierce))};
 const ML=()=>UPS.lifeup.val(G.p.up.lifeup),ME=()=>UPS.enup.val(G.p.up.enup),ER=()=>UPS.enrec.val(G.p.up.enrec),MG=()=>UPS.magnet.val(G.p.up.magnet);
@@ -475,7 +476,7 @@ const geoStem=(()=>{const g=new THREE.CylinderGeometry(.75,1,1,10,8);const P=g.a
 const geoCap=(()=>{const g=new THREE.SphereGeometry(1,16,8,0,6.283,0,Math.PI*.52);const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x);P.setXYZ(i,x*(1+Math.sin(a*5)*.04),y+.06*Math.sin(a*3),z*(1+Math.sin(a*5)*.04))}g.computeVertexNormals();return g})();
 const geoGill=(()=>{const g=new THREE.CircleGeometry(.98,24);g.rotateX(Math.PI/2);return g})();
 /* 岩：角の欠けた多面体を3種類。下は平らにして地面に座らせる */
-const geoRocks=[0,1,2].map(v=>{const g=new THREE.IcosahedronGeometry(1,1).toNonIndexed();const P=g.attributes.position,seen={};for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=[x,y,z].map(q=>q.toFixed(3)).join();let k=seen[key];if(k===undefined)k=seen[key]=.82+tr()*.3;let ny=y*k;if(ny<-.25)ny=-.25-(ny+.25)*.1;P.setXYZ(i,x*k*(1+v*.08),ny*(.75+v*.1),z*k)}g.computeVertexNormals();
+const geoRocks=[0,1,2].map(v=>{const g=new THREE.IcosahedronGeometry(1,1);/* r128の多面体は最初から非インデックスなので変換しない */const P=g.attributes.position,seen={};for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=[x,y,z].map(q=>q.toFixed(3)).join();let k=seen[key];if(k===undefined)k=seen[key]=.82+tr()*.3;let ny=y*k;if(ny<-.25)ny=-.25-(ny+.25)*.1;P.setXYZ(i,x*k*(1+v*.08),ny*(.75+v*.1),z*k)}g.computeVertexNormals();
  const uv=[];for(let i=0;i<P.count;i++)uv.push(Math.atan2(P.getZ(i),P.getX(i))/3.1416*.5+.5,P.getY(i)*.6+.5);g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g});
 const geoPl0b=new THREE.PlaneGeometry(1,1),mGillM=new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad,map:texGill}),mRockS=TMt(0xb0ac9c,texRock,.05);
 const mBlob=new THREE.MeshBasicMaterial({map:glow,color:0x000000,transparent:true,opacity:.42,depthWrite:false});
@@ -847,7 +848,7 @@ function pick2(){const p=G.p,D=i=>Math.hypot(SP[i][0]-p.x,SP[i][1]-p.z),near=G.s
 function startWave(i){const p=G.p;G.wave=i;G.safe=SAFE_T;G.ckpt={lv:p.lv,exp:p.exp,up:{...p.up},life:p.life};G.downs=0;G.phase='banner';G.t=1.6;G.queue=buildQueue(i);G.qt=0;G.bp=null;
  /* 案内はステージ開始（短く）・最終ウェーブ・中ボスだけ。途中のウェーブは出さない */
  if(STAGES[G.stage].boss){se('wave');banner('中ボス',`ステージ${G.stage+1}「${STAGES[G.stage].name}」`,2200,'final');se('warnBig')}else if(i===0){se('wave');banner(`ステージ${G.stage+1}`,STAGES[G.stage].name,1300)}else if(i===NW()-1){se('wave');banner('最後のウェーブ','',1300,'final')}else{G.t=.9}save()}
-function startStage(si,keep){G.stage=si;const p=G.p;if(!keep)G.sckpt={lv:p.lv,exp:p.exp,up:{...p.up},life:Math.max(p.life,ML()*.7)};setupStage(si);const st=STAGES[si].start;p.x=st[0];p.z=st[1];cx=p.x;cz=p.z;startWave(0)}
+function startStage(si,keep){G.stage=si;G.rs=null;RS();const p=G.p;if(!keep)G.sckpt={lv:p.lv,exp:p.exp,up:{...p.up},life:Math.max(p.life,ML()*.7)};setupStage(si);const st=STAGES[si].start;p.x=st[0];p.z=st[1];cx=p.x;cz=p.z;startWave(0)}
 function newGame(a){clearEntities();G=newRun();setGrowth(0);hideAll();resetInput();$('title').classList.add('off');$('hud').classList.add('on');setupStage(0);const st=STAGES[0].start;G.p.x=st[0];G.p.z=st[1];cx=st[0];cz=st[1];if(a&&ATK[a]){state='choose';luLock=0;pickAtk(a)}else openAtk()}
 function restartStage(){const c=G.sckpt,p=G.p;clearEntities();Object.assign(p,{lv:c.lv,exp:c.exp,up:{...c.up},life:c.life,en:ME(),cd:0,inv:.35});hideAll();resetInput();state='play';startStage(G.stage,1)}
 function nextStage(){const p=G.p;clearEntities();hideAll();resetInput();p.life=Math.max(p.life,ML()*.7);p.en=ME();state='play';startStage(G.stage+1);heroIntro()}
@@ -905,14 +906,15 @@ const FORM=['ナッツ','芽と葉のナッツ','未熟なレモン','レモン�
 function stageClear(){if(STAGES[G.stage].grow===2&&(G.p.gs||0)<2){clearSpecial();sprayG.visible=false;se('clear');return openEvo()}se('clear');state='clear';resetInput();clearSpecial();sprayG.visible=false;const evo=G.evoNew;G.evoNew=0;const grew=evo||STAGES[G.stage].boss&&!(G.p.gs>=1);if(grew&&!evo){G.p.gs=1;setGrowth(1);setTimeout(()=>se('bigHeal'),500)}const m=Math.floor(G.time/60),s=Math.floor(G.time%60),last=G.stage>=STAGES.length-1;
  if(last)store.del(SAVE);else{const p=G.p;store.set(SAVE,{v:1,between:1,stage:G.stage+1,p:{x:0,z:0,life:Math.max(p.life,ML()*.7),en:ME(),lv:p.lv,exp:p.exp,gs:p.gs||0,atk:p.atk||'seed',fruit:p.fruit||null,sp:p.sp||0,spUsed:p.spUsed||0,up:{...p.up}},kills:G.kills,time:G.time})}
  $('clearT').textContent=last?'地域1「芽吹きの野」クリア！':`ステージ${G.stage+1} クリア！`;
- $('clearB').innerHTML=`レベル：${G.p.lv}　倒した敵：${G.kills}<br>プレイ時間：${m}分${String(s).padStart(2,'0')}秒`+(grew?(evo?`<div class="grewbox"><svg viewBox="0 0 40 40">${STG[1][1]}</svg><span class="ga">→</span><svg viewBox="0 0 40 40">${STGL[2][1]}</svg><div><b>レモンの実がなった！</b><br>まだ青い、未熟なレモン。次のステージで熟します</div></div>`:`<div class="grewbox"><svg viewBox="0 0 40 40">${STG[0][1]}</svg><span class="ga">→</span><svg viewBox="0 0 40 40">${STG[1][1]}</svg><div><b>ナッツが育った！</b><br>芽と葉が育ったナッツになりました</div></div>`):'')+(last?'<br><small>この先の地域は次の更新で追加します。</small>':'');
+ $('clearB').innerHTML=`レベル：${G.p.lv}　倒した敵：${G.kills}<br>プレイ時間：${m}分${String(s).padStart(2,'0')}秒`+(grew?(evo?`<div class="grewbox"><svg viewBox="0 0 40 40">${STG[1][1]}</svg><span class="ga">→</span><svg viewBox="0 0 40 40">${STGL[2][1]}</svg><div><b>レモンの実がなった！</b><br>まだ青い、未熟なレモン。次のステージで熟します</div></div>`:`<div class="grewbox"><svg viewBox="0 0 40 40">${STG[0][1]}</svg><span class="ga">→</span><svg viewBox="0 0 40 40">${STG[1][1]}</svg><div><b>ナッツが育った！</b><br>芽と葉が育ったナッツになりました</div></div>`):'')+(last?'<br><small>この先の地域は次の更新で追加します。</small>':'')+(()=>{const r=rsText();return `<details class="rsx"><summary>このステージの記録（テスト用）</summary><p>${r.line}<br>持っている強化：${r.ups}<br>このステージで取った順：${r.got}<br>強化の出方：${r.mode}</p><button class="btn sub" id="rsCopy">記録をコピー</button></details>`})();
+ {const b=$('rsCopy');if(b)b.onclick=()=>{const r=rsText(),t=`${r.line}\n持っている強化：${r.ups}\n取った順：${r.got}\n強化の出方：${r.mode}\n版 ${BUILD.v}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='コピーしました',()=>{b.textContent='コピーできませんでした'})}}
  $('rmap').innerHTML=regionMap(G.stage+1);$('cNext').style.display=last?'none':'';$('cAgain').style.display=last?'':'none';show('ovClear')}
 function regionMap(done){return STAGES.map((st,i)=>`<div class="node ${i<done?'ok':i===done?'now':''}${st.boss?' boss':''}"><b>${st.boss?'★':i+1}</b><span>${st.name}${st.boss?'<br><small>中ボス</small>':st.trial?'<br><small>試作</small>':''}</span></div>`).join('<i></i>')}
 function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[G.stage],left=G.queue.length+G.pend.length+G.enemies.length;$('pProg').textContent=`ステージ${G.stage+1}「${st.name}」・`+(st.boss?'中ボス':`ウェーブ ${G.wave+1} / ${NW()}`)+(G.phase==='fight'?`・のこり ${left}体`:'')}$('pMain').style.display='';$('pSub').style.display='none';show('ovPause');save()}
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.12.0',b:14,date:'2026-12-05'};
+const BUILD={v:'0.13.0',b:15,date:'2026-12-05'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -931,17 +933,25 @@ function jbWatch(){for(const el of document.querySelectorAll('.ov,#title'))jbObs
 async function titleVersionCheck(){$('verT').textContent='版 '+BUILD.v;const r=await checkVersion();if(r.ok&&r.newer){updInfo=r.j;$('updT').textContent=`新しい版があります（${r.j.v}）`;$('upd').style.display='flex'}}
 function refreshTitle(){const d=store.get(SAVE);$('bCont').disabled=!d;$('contInfo').textContent=d?(d.between?`次はステージ${d.stage+1}・Lv ${d.p.lv}`:`ステージ${(d.stage||0)+1}・ウェーブ ${d.wave+1}/${(STAGES[d.stage||0]||STAGES[0]).waves.length}・Lv ${d.p.lv}`):'中断データはありません'}
 
+/* テスト用の記録：このステージで与えたダメージ・命中・撃破・取得した強化（セーブには入れない） */
+function RS(){if(!G.rs)G.rs={t0:G.time,dmg:0,hits:0,k0:G.kills,ups:[]};return G.rs}
+function rsText(){const r=RS(),p=G.p,t=G.time-r.t0,m=Math.floor(t/60),s=Math.floor(t%60),ups=Object.keys(UPS).filter(k=>p.up[k]>0).map(k=>UPS[k].name+(p.up[k]>1?'×'+p.up[k]:''));
+ return {line:`ステージ${G.stage+1}・${ATK[p.atk||'seed'].n}・${m}分${String(s).padStart(2,'0')}秒・与えたダメージ ${Math.round(r.dmg)}・命中 ${r.hits}・撃破 ${G.kills-r.k0}・Lv ${p.lv}`,ups:ups.length?ups.join('、'):'なし',got:r.ups.map(k=>UPS[k].name).join(' → ')||'なし',mode:UPMN[cfg.upm||'rand']}}
+const UPMN={rand:'ふつう（ランダム）',fixed:'固定順',all:'全部から選ぶ',none:'強化なし'},UPMS=['rand','fixed','all','none'];
+/* 固定順：同じ攻撃・同じレベルなら毎回同じ候補（くらべやすく） */const seeded=n=>()=>{n=(n+0x6D2B79F5)|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const lineOk=k=>!UPS[k].line||UPS[k].line===(G.p.atk||'seed');
-function pickOpts(){const p=G.p,av=Object.keys(UPS).filter(k=>lineOk(k)&&p.up[k]<UPS[k].max&&p.lv>=(UPS[k].minLv||0)&&!(k==='heal'&&p.life>=ML())),danger=p.life<ML()*.4,w=k=>UPS[k].slot==='stable'&&danger?3:1,out=[];
- while(out.length<3&&av.length){let r=Math.random()*av.reduce((a,k)=>a+w(k),0),i=0;for(;i<av.length-1;i++){r-=w(av[i]);if(r<=0)break}out.push(av.splice(i,1)[0])}
+function pickOpts(){const p=G.p,rnd=cfg.upm==='fixed'?seeded(['seed','mitsu','aroma','fruit'].indexOf(p.atk||'seed')*1000+p.lv*7+1):Math.random,av=Object.keys(UPS).filter(k=>lineOk(k)&&p.up[k]<UPS[k].max&&p.lv>=(UPS[k].minLv||0)&&!(k==='heal'&&p.life>=ML())),danger=p.life<ML()*.4,w=k=>UPS[k].slot==='stable'&&danger?3:1,out=[];
+ if(cfg.upm==='all'){const o={atk:0,stable:1,change:2};return av.sort((a,b)=>o[UPS[a].slot]-o[UPS[b].slot])}
+ while(out.length<3&&av.length){let r=rnd()*av.reduce((a,k)=>a+w(k),0),i=0;for(;i<av.length-1;i++){r-=w(av[i]);if(r<=0)break}out.push(av.splice(i,1)[0])}
  const o={atk:0,stable:1,change:2};return out.sort((a,b)=>o[UPS[a].slot]-o[UPS[b].slot])}
 function openLevelUp(){const p=G.p;
  while(p.exp>=needExp(p.lv)){const opts=Object.keys(UPS).filter(k=>lineOk(k)&&p.up[k]<UPS[k].max&&!(k==='heal'&&p.life>=ML()));
-  if(opts.length){opts.splice(0,opts.length,...pickOpts());state='levelup';resetInput();luLock=performance.now()+350;se('level');[110,180,250].forEach((t,i)=>setTimeout(()=>se('card'+i),t));{const ov=$('ovLevel'),fx=ov.querySelector('.lvfx');ov.classList.remove('on');const c=fx.cloneNode(true);fx.replaceWith(c)}addFx(p.x,p.z,0x7fd8ff,3.2,.45);puff('g',p.x,.8,p.z,0x9fe4ff,20,4,.6,.6,3,2);$('luTitle').textContent=`レベルアップ！ Lv ${p.lv} → ${p.lv+1}`;
+  if(opts.length&&cfg.upm==='none'){p.exp-=needExp(p.lv);p.lv++;banner('レベルアップ！','強化なしモード（テスト用）',1000);continue}
+  if(opts.length){opts.splice(0,opts.length,...pickOpts());$('cards').classList.toggle('all',cfg.upm==='all');state='levelup';resetInput();luLock=performance.now()+350;se('level');[110,180,250].forEach((t,i)=>setTimeout(()=>se('card'+i),t));{const ov=$('ovLevel'),fx=ov.querySelector('.lvfx');ov.classList.remove('on');const c=fx.cloneNode(true);fx.replaceWith(c)}addFx(p.x,p.z,0x7fd8ff,3.2,.45);puff('g',p.x,.8,p.z,0x9fe4ff,20,4,.6,.6,3,2);$('luTitle').textContent=`レベルアップ！ Lv ${p.lv} → ${p.lv+1}`;
    $('cards').innerHTML=opts.map((k,i)=>{const U=UPS[k],s=p.up[k];return `<button class="card ${U.line?"ln":"cm"}" data-k="${k}" style="${U.line?`--lc:${LINE[U.line][1]}`:""}"><span class="slot ${U.slot}">${SLOT[U.slot]}</span>${U.line?`<span class="lt">${LINE[U.line][0]}系統</span>`:`<span class="lt cmn">共通</span>`}<kbd>${i+1}</kbd><div class="big">${icon(k)}</div><h3>${U.name}</h3><p>${U.what}</p>${U.now?`<div class="v">ライフ ${Math.ceil(p.life)} → <em>${Math.ceil(Math.min(ML(),p.life+ML()*.4))}</em></div><small>選ぶとすぐ回復</small>`:`<div class="v"><span class="lab">${U.lab||""}</span>${U.fmt(U.val(s))} → <em>${U.fmt(U.val(s+1))}</em></div><small>段階 ${s} → ${s+1}（最大 ${U.max}）</small>`}</button>`}).join('');
    show('ovLevel');return}
   p.exp-=needExp(p.lv);p.lv++;banner('レベルアップ！','強化はすべて最大です')}}
-function choose(k){const p=G&&G.p;if(state!=='levelup'||performance.now()<luLock||!UPS[k]||p.up[k]>=UPS[k].max)return;const bl=ML();p.up[k]++;if(k==='lifeup')p.life+=ML()-bl;if(k==='enup')p.en=ME();if(k==='heal')p.life=Math.min(ML(),p.life+ML()*.4);p.exp-=needExp(p.lv);p.lv++;hide('ovLevel');banner(`${UPS[k].name}`,UPS[k].lab?`${UPS[k].lab}：${UPS[k].fmt(UPS[k].val(p.up[k]-1))} → ${UPS[k].fmt(UPS[k].val(p.up[k]))}`:'',1300);if(k==='homing'||k==='multi'||k==='pierce')p.show={k,n:12};if(UPS[k].line&&UPS[k].line!=='seed')addFx(p.x,p.z,parseInt(LINE[UPS[k].line][1].slice(1),16),4,.6);addFx(p.x,p.z,0xffe066,3,.5);puff('g',p.x,.5,p.z,0xffe066,18,3,.6,.8,3,2);
+function choose(k){const p=G&&G.p;if(state!=='levelup'||performance.now()<luLock||!UPS[k]||p.up[k]>=UPS[k].max)return;const bl=ML();p.up[k]++;RS().ups.push(k);if(k==='lifeup')p.life+=ML()-bl;if(k==='enup')p.en=ME();if(k==='heal')p.life=Math.min(ML(),p.life+ML()*.4);p.exp-=needExp(p.lv);p.lv++;hide('ovLevel');banner(`${UPS[k].name}`,UPS[k].lab?`${UPS[k].lab}：${UPS[k].fmt(UPS[k].val(p.up[k]-1))} → ${UPS[k].fmt(UPS[k].val(p.up[k]))}`:'',1300);if(k==='homing'||k==='multi'||k==='pierce')p.show={k,n:12};if(UPS[k].line&&UPS[k].line!=='seed')addFx(p.x,p.z,parseInt(LINE[UPS[k].line][1].slice(1),16),4,.6);addFx(p.x,p.z,0xffe066,3,.5);puff('g',p.x,.5,p.z,0xffe066,18,3,.6,.8,3,2);
  state='resuming';G.rt=.3;save();if(p.exp>=needExp(p.lv))openLevelUp()}
 $('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)choose(c.dataset.k)});
 
@@ -988,7 +998,7 @@ function avoidZones(e,dt){pv.set(e.x,.5,e.z).project(C);const sx=(pv.x+1)/2*UW,s
 const strongN=()=>G.enemies.filter(e=>e.T.strong&&e.st&&e.st.startsWith('wind')).length+G.shots.filter(q=>q.ph==='aim').length;
 function blockedAt(x0,z0,x1,z1){let best=null,bt=1;for(const o of OBS){const vx=x1-x0,vz=z1-z0,L2=vx*vx+vz*vz||1,t=clamp(((o.x-x0)*vx+(o.z-z0)*vz)/L2,0,1),px=x0+vx*t,pz=z0+vz*t;if(Math.hypot(o.x-px,o.z-pz)<o.r&&t<bt&&t>.05){bt=t;best=[x0+vx*Math.max(0,t-o.r/Math.sqrt(L2)),z0+vz*Math.max(0,t-o.r/Math.sqrt(L2))]}}return best}
 ET.charger.ai=(e,dt,dx,dz,d)=>{const T=e.T,p=G.p;e.cd-=dt;
- if(e.st==='chase'){e.m.rotation.y=Math.atan2(dx,dz);if(d>7||blockedAt(e.x,e.z,p.x,p.z)){e.x+=dx/d*T.spd*dt;e.z+=dz/d*T.spd*dt}else{e.x-=dz/d*T.spd*.5*dt;e.z+=dx/d*T.spd*.5*dt}
+ if(e.st==='chase'){e.m.rotation.y=Math.atan2(dx,dz);if(d>7||e.hunt&&d>3.5||blockedAt(e.x,e.z,p.x,p.z)){e.x+=dx/d*T.spd*dt;e.z+=dz/d*T.spd*dt}else{e.x-=dz/d*T.spd*.5*dt;e.z+=dx/d*T.spd*.5*dt}
   if(d<10&&e.cd<=0&&G.safe<=0&&strongN()<3&&onScreen(e.x,e.z)){se('warnBig');e.st='wind';e.t=1.2;e.fa=Math.atan2(dx,dz);e.ring.rotation.y=e.fa;e.m.rotation.y=e.fa}}
  else if(e.st==='wind'){e.t-=dt;const k=1-e.t/1.2;e.rmat.opacity=.22+.38*k*(.75+.25*Math.sin(G.time*30));e.ring.scale.set(1.3,1,11*(.5+.5*k));if(e.t<=0){e.st='dash';e.t=11/15;e.rmat.opacity=0;e.hit=0;se('pop')}}
  else if(e.st==='dash'){e.t-=dt;const sx=Math.sin(e.fa)*15*dt,sz=Math.cos(e.fa)*15*dt;e.x+=sx;e.z+=sz;if(Math.random()<dt*30)puff('n',e.x,.2,e.z,0x9a7a4a,1,1,.35,.3);
@@ -997,7 +1007,7 @@ ET.charger.ai=(e,dt,dx,dz,d)=>{const T=e.T,p=G.p;e.cd-=dt;
   if(wall){e.st='stun';e.t=1.5;se('thud');addFx(e.x,e.z,0xffffff,1.6,.3);puff('g',e.x,1.1,e.z,0xfff6a0,6,2,.4,.6,2)}else if(e.t<=0){e.st='rec';e.t=.8}}
  else{e.t-=dt;if(e.st==='stun'&&Math.random()<dt*6)puff('g',e.x+Math.sin(G.time*8)*.4,1.3,e.z+Math.cos(G.time*8)*.4,0xffe066,1,.2,.3,.3);if(e.t<=0){e.st='chase';e.cd=2.6}}};
 ET.thrower.ai=(e,dt,dx,dz,d)=>{const T=e.T,p=G.p;e.cd-=dt;e.m.rotation.y=Math.atan2(dx,dz);
- if(e.st==='chase'){const want=e.hunt?(d<4.5?-1:d>6?1:0):d<8?-1:d>12?1:0,side=Math.sin(G.time*.7+e.ph)*.6;e.x+=(dx/d*want-dz/d*side)*T.spd*dt;e.z+=(dz/d*want+dx/d*side)*T.spd*dt;
+ if(e.st==='chase'){const want=e.hunt?(d<3.5?-1:d>5?1:0):d<8?-1:d>12?1:0,side=Math.sin(G.time*.7+e.ph)*.6;e.x+=(dx/d*want-dz/d*side)*T.spd*dt;e.z+=(dz/d*want+dx/d*side)*T.spd*dt;
   if(d<14&&e.cd<=0&&G.safe<=0&&strongN()<3){se('warn');e.st='wind';e.t=1;let tx=p.x,tz=p.z;const b=blockedAt(e.x,e.z,tx,tz);if(b){tx=b[0];tz=b[1]}
    const mat=new THREE.MeshBasicMaterial({color:0xb06aff,transparent:true,opacity:.2,depthWrite:false}),gr=new THREE.Group(),f=flat(geoC,mat,1,.05),r=flat(geoR,mat,1,.06),dots=flat(new THREE.RingGeometry(.3,.38,6),mat,1,.07);gr.add(f,r,dots);gr.position.set(tx,0,tz);gr.scale.set(1.5,1,1.5);mat.userData=1;S.add(gr);
    G.shots.push({ph:'aim',t:1,e,sx:e.x,sz:e.z,tx,tz,gr,mat,ball:null})}}
@@ -1005,7 +1015,7 @@ ET.thrower.ai=(e,dt,dx,dz,d)=>{const T=e.T,p=G.p;e.cd-=dt;e.m.rotation.y=Math.at
  else{e.t-=dt;if(e.t<=0)e.st='chase'}};
 ET.thief.ai=(e,dt,dx,dz,d)=>{const T=e.T;let tx=null,tz=null,sp=T.spd;
  if(e.carry<8){let best=null,bd=1e9;for(const o of G.orbs){if(o.en||o.hp)continue;const dd=Math.hypot(o.x-e.x,o.z-e.z);if(dd<bd){bd=dd;best=o}}if(best&&bd<18){tx=best.x;tz=best.z;if(bd<.7){e.carry+=best.v;rm(best.m);G.orbs.splice(G.orbs.indexOf(best),1);se('essence');puff('g',e.x,.8,e.z,0x6fd6ff,3,1,.4,.3)}}}
- if(tx===null&&e.hunt&&d>7){tx=G.p.x;tz=G.p.z;sp*=.55}/* 最後の残りになったら逃げ回らずに近くへ来る */
+ if(tx===null&&e.hunt){if(d>3){tx=G.p.x;tz=G.p.z;sp*=.8}else{tx=e.x;tz=e.z}}/* 最後の残りになったら逃げ回らずに近くへ来る */
  if(tx===null){if(d<13){tx=e.x-dx;tz=e.z-dz}else{if(Math.hypot(e.wx-e.x,e.wz-e.z)<1){e.wx=clamp(e.x+rand(-8,8),-AX+3,AX-3);e.wz=clamp(e.z+rand(-8,8),-AZ+3,AZ-3)}tx=e.wx;tz=e.wz;sp*=.6}}
  const vx=tx-e.x,vz=tz-e.z,l=Math.hypot(vx,vz)||1;e.x+=vx/l*sp*dt;e.z+=vz/l*sp*dt;e.m.rotation.y=Math.atan2(vx,vz);
  if(e.hd){const k=Math.min(1,e.carry/6);e.hd.scale.set(.3+k*.18,.32+k*.2,.26+k*.16);e.hd.material.emissive.setHex(e.carry?0x1a5a9a:0)}};
@@ -1050,11 +1060,11 @@ function animEnemy(e,dt){const T=e.T,b=e.bd;e.ph+=dt*(e.type==='basic'?11:5.5);i
 const MAXBITE=2,biters=me=>G.enemies.filter(o=>o!==me&&!o.T.ai&&(o.st==='wind'||o.st==='rec'&&o.t>o.T.rec-.25)).length;
 /* 引っかかり対策：1.2秒ほぼ動けなければ反対側へ回りこむ。3回続けば近くの空いた場所へ移す（岩に引っかけて無力化できないように） */
 const freeAt=(x,z,r)=>Math.abs(x)<AX-1&&Math.abs(z)<AZ-1&&!OBS.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+r+.3)&&!SP.some(h=>Math.hypot(x-h[0],z-h[1])<1.2);
-/* 最後の数体：ウェーブの残りが2体以下になって5秒たったら、離れて投げる敵や逃げる敵も主人公の近くへ来る。
-   それでも15秒画面外にいたら、画面のすぐ外の通れる場所へ移す（岩や木の裏で抜け出せない時の保険） */
-function tailTick(dt){const live=G.enemies.filter(e=>e.type!=='boss'&&e.hp>0);if(G.phase!=='fight'||G.queue.length||G.pend.length||!live.length||live.length>2||G.enemies.some(e=>e.type==='boss')){G.tailT=0;G.tailN=0;for(const e of G.enemies){e.hunt=0;e.tail=0}return}
- G.tailT=(G.tailT||0)+dt;G.tailN=live.length;const p=G.p;for(const e of live){e.hunt=G.tailT>3?1:0;e.tail=1;if(onScreen(e.x,e.z,0)){e.offT=0;continue}e.offT=(e.offT||0)+dt;
-  if(e.offT>8&&G.tailT>8){let best=null,bd=1e9;for(let i=0;i<24;i++){const a=i/24*6.283,x=clamp(p.x+Math.cos(a)*10,-AX+2,AX-2),z=clamp(p.z+Math.sin(a)*8,-AZ+2,AZ-2);if(!freeAt(x,z,e.T.r))continue;const dd=Math.hypot(x-e.x,z-e.z);if(dd<bd){bd=dd;best=[x,z]}}
+/* 最後の数体：ウェーブの残りが3体以下になって1.5秒たったら、離れて投げる敵・逃げる敵・突進する敵も主人公の近くへ来る。
+   それでも5秒画面外にいたら、画面のすぐ外の通れる場所へ移す（岩や木の裏で抜け出せない時の保険） */
+function tailTick(dt){const live=G.enemies.filter(e=>e.type!=='boss'&&e.hp>0);if(G.phase!=='fight'||G.queue.length||G.pend.length||!live.length||live.length>3||G.enemies.some(e=>e.type==='boss')){G.tailT=0;G.tailN=0;for(const e of G.enemies){e.hunt=0;e.tail=0}return}
+ G.tailT=(G.tailT||0)+dt;G.tailN=live.length;const p=G.p;for(const e of live){e.hunt=G.tailT>1.5?1:0;e.tail=1;if(onScreen(e.x,e.z,0)){e.offT=0;continue}e.offT=(e.offT||0)+dt;
+  if(e.offT>5&&G.tailT>5){let best=null,bd=1e9;for(let i=0;i<24;i++){const a=i/24*6.283,x=clamp(p.x+Math.cos(a)*10,-AX+2,AX-2),z=clamp(p.z+Math.sin(a)*8,-AZ+2,AZ-2);if(!freeAt(x,z,e.T.r))continue;const dd=Math.hypot(x-e.x,z-e.z);if(dd<bd){bd=dd;best=[x,z]}}
    if(best){puff('n',e.x,.4,e.z,0x8a6038,8,2.5,.4,.4,2,8);e.x=best[0];e.z=best[1];e.lx=e.x;e.lz=e.z;e.offT=0;e.moved=(e.moved||0)+1;e.st=e.st==='wind'?'chase':e.st;puff('n',e.x,.4,e.z,0x8a6038,8,2.5,.4,.4,2,8)}}}}
 function unstick(a,dt){const p=G.p;if(a.type==='boss'||a.numb>0||a.slowT>0&&a.slow>.5)return;
  if(a.det>0){a.det-=dt;let o=null,od=1e9;for(const q of OBS){const dd=Math.hypot(a.x-q.x,a.z-q.z)-q.r;if(dd<od){od=dd;o=q}}if(o&&od<2){const ux=(a.x-o.x)/(od+o.r||1),uz=(a.z-o.z)/(od+o.r||1),sp=(a.T.spd||2)*1.3;const sd=a.side||(a.side=Math.random()<.5?-1:1);a.x+=(-uz*sd+ux*.3)*sp*dt;a.z+=(ux*sd+uz*.3)*sp*dt}}
@@ -1062,7 +1072,7 @@ function unstick(a,dt){const p=G.p;if(a.type==='boss'||a.numb>0||a.slowT>0&&a.sl
  /* 主人公へ近づけていない（追いかけ中なのに距離が縮まらない）なら引っかかり。2回目からは反対側へ */const wait=pd<a.T.range+2.4;const moving=a.st==='chase'&&!wait||a.type==='thief'&&mv<.35;if(moving&&gain<.3&&pd>2.6){a.stk=(a.stk||0)+1;a.det=1.2;if(a.stk===2)a.side=-(a.side||1)}else a.stk=0;
  if(a.stk>=3){let best=null,bd=1e9;for(let i=0;i<16;i++){const ang=i/16*6.283,r=2+(i%3);const x=a.x+Math.cos(ang)*r,z=a.z+Math.sin(ang)*r;if(!freeAt(x,z,a.T.r))continue;const dd=Math.hypot(x-p.x,z-p.z);if(dd<bd&&dd>3){bd=dd;best=[x,z]}}
   if(best){puff('n',a.x,.4,a.z,0x8a6038,8,2.5,.4,.4,2,8);a.x=best[0];a.z=best[1];a.lx=a.x;a.lz=a.z;puff('n',a.x,.4,a.z,0x8a6038,8,2.5,.4,.4,2,8)}a.stk=0;a.moved=(a.moved||0)+1}}
-function hitE(e,v,num){if(e.hp<=0)return;e.hp-=v;e.fl=.08;const p=G.p;if(p.gs>=3&&!p.spc)p.sp=Math.min(1,(p.sp||0)+v*.0006);
+function hitE(e,v,num){if(e.hp<=0)return;{const r=RS();r.dmg+=Math.min(v,e.hp);r.hits++}e.hp-=v;e.fl=.08;const p=G.p;if(p.gs>=3&&!p.spc)p.sp=Math.min(1,(p.sp||0)+v*.0006);
  if(num===false)return;e.acc=(e.acc||0)+v;if(num||G.time-(e.accT||0)>.28){G.dn.push({x:e.x,z:e.z,v:Math.round(e.acc),t:0});e.acc=0;e.accT=G.time}}
 function slowE(e,k,t){if(k<=0)return;if(e.type==='boss')k*=.5;if(k>=(e.slow||0)||!(e.slowT>0)){e.slow=k}e.slowT=Math.max(e.slowT||0,t)}
 /* しびれ：通常敵＝その場で止まり攻撃を中断／大型＝短め／ボス＝止まらず、予告を遅らせてひるむ。続けてしびれると短くなる（永久に止めない） */
@@ -1109,7 +1119,7 @@ function mkBomb(x,z,s,pulp){const m=new THREE.Group();
   const g=new THREE.Sprite(mSeedG);g.scale.setScalar(s*3.4);sp.add(g)}
  else{const b=new THREE.Mesh(geoS,mPulp);b.scale.setScalar(s);const o=new THREE.Mesh(geoS,OUT);o.scale.setScalar(1.14);b.add(o);m.add(b)}
  m.position.set(x,.6,z);S.add(m);return m}
-function boom(x,z,R,v,direct,col,fall){for(const e of G.enemies){if(e.hp<=0)continue;const d=Math.hypot(e.x-x,e.z-z);if(d<R+e.T.r*.8){/* fall：中心1.2倍から外側0.8倍まで下がる（果実爆弾） */const fk=fall?1.2-.4*Math.min(1,Math.max(0,d-e.T.r*.5)/R):1;hitE(e,(v+(e===direct?v*.6:0))*fk,true);if(e.type!=='boss'&&e.type!=='tank'&&d>.01){e.x+=(e.x-x)/d*.5;e.z+=(e.z-z)/d*.5}}}
+function boom(x,z,R,v,direct,col,fall){for(const e of G.enemies){if(e.hp<=0)continue;const d=Math.hypot(e.x-x,e.z-z);if(d<R+e.T.r*.8){/* fall：中心1.1倍から外側0.6倍まで下がる（果実爆弾）。直撃した敵は2.1倍 */const fk=fall?1.1-.5*Math.min(1,Math.max(0,d-e.T.r*.5)/R):1;hitE(e,(v+(e===direct?v*(fall?1.1:.6):0))*fk,true);if(e.type!=='boss'&&e.type!=='tank'&&d>.01){e.x+=(e.x-x)/d*.5;e.z+=(e.z-z)/d*.5}}}
  for(const q of G.shots)if(q.ball&&Math.hypot(q.ball.position.x-x,q.ball.position.z-z)<R){q.cancel=1;q.t=Math.min(q.t,.001)}
  addFx(x,z,col||0xff7a5a,R,.32);puff('g',x,.6,z,0xffd0a0,10,R*2.6,.7,.35,1);puff('n',x,.5,z,0xff6a5a,8,R*2.2,.35,.5,3,10);se('thud')}
 /* ---- 0.11.0 攻撃の見た目：蜜の付着・香りの伝染・投げる果実爆弾 ---- */
@@ -1191,7 +1201,7 @@ function fire(dt,inp,cost){const p=G.p,u=p.up,a=p.atk||'seed',dm=UPS.pow.val(u.p
   tx=clamp(tx,-AX+.8,AX-.8);tz=clamp(tz,-AZ+.8,AZ-.8);const s0=ok?.34:.2,Rr=UPS.fwide.val(u.fwide)*(ok?1:.6),m=mkBomb(sx,sz,s0);
   const sh=flat(geoPl0b,new THREE.MeshBasicMaterial({map:glow,color:0x000000,transparent:true,opacity:.5,depthWrite:false}),1,.04);sh.userData.own=1;S.add(sh);
   const mk=flat(geoAim,new THREE.MeshBasicMaterial({map:texAim,color:u.fpow>0?0xffd24a:0xfff0a0,transparent:true,opacity:.2,depthWrite:false,depthTest:false}),Rr,.06);mk.renderOrder=3;mk.userData.own=1;mk.position.x=tx;mk.position.z=tz;S.add(mk);
-  G.bombs.push({lob:1,ph:'fly',m,sh,mk,ex:[sh,mk],s:s0,x0:sx,z0:sz,x1:tx,z1:tz,x:sx,z:sz,t:0,T:ok?.62-.05*u.fpow:.5,H:ok?2.6+.5*u.fpow:1.6,v:dm*(ok?1.5:.5)*mul,R:Rr,np:ok?UPS.fpulp.val(u.fpulp):0,pv:dm*.6*mul,pw:u.fpow,wide:u.fwide});return}}
+  G.bombs.push({lob:1,ph:'fly',m,sh,mk,ex:[sh,mk],s:s0,x0:sx,z0:sz,x1:tx,z1:tz,x:sx,z:sz,t:0,T:ok?.62-.05*u.fpow:.5,H:ok?2.6+.5*u.fpow:1.6,v:dm*(ok?1.1:.4)*mul,R:Rr,np:ok?UPS.fpulp.val(u.fpulp):0,pv:dm*.4*mul,pw:u.fpow,wide:u.fwide});return}}
 function updBombs(dt){for(let i=G.bombs.length-1;i>=0;i--){const b=G.bombs[i];if(b.lob){lobBomb(b,dt,i);continue}b.t-=dt;
  if(b.pulp){b.x+=b.vx*dt;b.z+=b.vz*dt;b.vx*=Math.pow(.02,dt);b.vz*=Math.pow(.02,dt);const k=1-b.t/b.T;b.m.position.set(b.x,.3+Math.sin(Math.min(1,k*1.6)*Math.PI)*1.2,b.z);b.m.rotation.y+=dt*9;b.m.scale.setScalar(1+.25*Math.sin(G.time*30)*k);if(Math.random()<dt*18)dpart('dn',{c:0xffb46a,x:b.x,y:b.m.position.y,z:b.z,vy:-.5,gr:6,d:.35,sz:.1,s1:.06,op:.9});
   if(b.t<=0){boom(b.x,b.z,1.3,b.v,null,0xffa04a);rm(b.m);G.bombs.splice(i,1)}continue}
@@ -1230,7 +1240,7 @@ const SAFE_T=3;
 function update(dt){const p=G.p,inp=readInput();G.time+=dt;G.safe=Math.max(0,(G.safe||0)-dt);p.inv=Math.max(0,p.inv-dt);
  if(p.inv<.45)setFlash(0);
  const spd=UPS.spd.val(p.up.spd);p.mvx=inp.mx;p.mvz=inp.mz;p.mv=Math.hypot(inp.mx,inp.mz);p.kx=(p.kx||0)*Math.pow(.004,dt);p.kz=(p.kz||0)*Math.pow(.004,dt);p.x=clamp(p.x+(inp.mx*spd+p.kx)*dt,-AX+.5,AX-.5);p.z=clamp(p.z+(inp.mz*spd+p.kz)*dt,-AZ+.5,AZ-.5);for(const h of SP){const dx=p.x-h[0],dz=p.z-h[1],d=Math.hypot(dx,dz)||.01,m=1.45;if(d<m){p.x+=dx/d*(m-d);p.z+=dz/d*(m-d)}}for(const o of OBS){const dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz)||.01,m=o.r+.5;if(d<m){bumpFx(o.x+dx/d*o.r,o.z+dz/d*o.r,dt);p.x+=dx/d*(m-d);p.z+=dz/d*(m-d)}}
- if(inp.fire){const tail=(G.tailN||0)>0;let best=null,bs=tail?1.1:.5;/* 終盤（残り2体以下）だけ照準補助を広く強く */for(const e of G.enemies){const dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz);if(d>15||d<.01)continue;const ang=Math.acos(clamp((dx*inp.ax+dz*inp.az)/d,-1,1));if(ang<bs){bs=ang;best=[dx/d,dz/d]}}
+ if(inp.fire){const tail=(G.tailN||0)>0;let best=null,bs=tail?1.6:.5;/* 終盤（残り3体以下）だけ照準補助を広く強く */for(const e of G.enemies){const dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz);if(d>15||d<.01)continue;const ang=Math.acos(clamp((dx*inp.ax+dz*inp.az)/d,-1,1));if(ang<bs){bs=ang;best=[dx/d,dz/d]}}
   const mit=G.p.atk==='mitsu';/* ネクタースプレーは扇形ガイドがスティックの向きと必ずそろうよう、ふだんは照準補助なし */if(best&&!(mit&&!tail)){const kk=tail?(mit?.5:.9):.65,bx=inp.ax*(1-kk)+best[0]*kk,bz=inp.az*(1-kk)+best[1]*kk,l=Math.hypot(bx,bz)||1;inp.ax=bx/l;inp.az=bz/l}p.fx=inp.ax;p.fz=inp.az}else if(inp.mx||inp.mz){const l=Math.hypot(inp.mx,inp.mz);p.fx=inp.mx/l;p.fz=inp.mz/l}
  p.cd-=dt;const cost=shotCost();if(inp.fire)p.rd=.5;else p.rd-=dt;
  fire(dt,inp,cost);aromaTick(dt);scentTick(dt);updBombs(dt);updVfx(dt);updSpecial(dt);
@@ -1249,12 +1259,12 @@ function update(dt){const p=G.p,inp=readInput();G.time+=dt;G.safe=Math.max(0,(G.
   if(s.t<=0){rm(s.m);G.pend.splice(i,1);G.enemies.push(mkEnemy(s.type,s.x,s.z));se('spawn');foeIntro(s.type,s.x,s.z,G.enemies[G.enemies.length-1]);puff('n',s.x,.3,s.z,0x9a6c40,10,3.5,.45,.5,3,10);for(let j=0;j<10;j++){/* 出るときに土と破片が外へ飛ぶ */const a=Math.random()*6.283,v=rand(2,4.5);dpart('dn',{c:[0x6e4a2a,0x8a6038,0x9a9484][j%3],x:s.x+Math.cos(a)*.5,y:.3,z:s.z+Math.sin(a)*.5,vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:rand(3,6),gr:16,d:rand(.5,.75),sz:rand(.14,.26),s1:.12,op:1})}}}
  /* 弾 */
  const hom=p.up.homing;for(let i=G.seeds.length-1;i>=0;i--){const b=G.seeds[i];
-  if(hom){let tg=null,td=10+hom*1.5;for(const e of G.enemies){if(e.hp<=0||b.hs.includes(e))continue;const ex=e.x-b.x,ez=e.z-b.z,d=Math.hypot(ex,ez);if(d<td&&(ex*b.vx+ez*b.vz)>0){td=d;tg=e}}if(tg){const cur=Math.atan2(b.vx,b.vz),want=Math.atan2(tg.x-b.x,tg.z-b.z);let da=want-cur;da=Math.atan2(Math.sin(da),Math.cos(da));const tr=(3+hom*3)*dt,na=cur+clamp(da,-tr,tr);b.vx=Math.sin(na)*SEED_SPD;b.vz=Math.cos(na)*SEED_SPD;b.m.rotation.y=na}}
+  {/* ホーミングなしでも、近くを通る種は少しだけ敵へ寄る（強化前でも当たりやすく） */let tg=null,td=hom?10+hom*1.5:3.2;for(const e of G.enemies){if(e.hp<=0||b.hs.includes(e))continue;const ex=e.x-b.x,ez=e.z-b.z,d=Math.hypot(ex,ez);if(d<td&&(ex*b.vx+ez*b.vz)>0){td=d;tg=e}}if(tg){const cur=Math.atan2(b.vx,b.vz),want=Math.atan2(tg.x-b.x,tg.z-b.z);let da=want-cur;da=Math.atan2(Math.sin(da),Math.cos(da));if(!hom&&Math.abs(da)>.7)da=0;const tr=(hom?3+hom*3:2.2)*dt,na=cur+clamp(da,-tr,tr);b.vx=Math.sin(na)*SEED_SPD;b.vz=Math.cos(na)*SEED_SPD;b.m.rotation.y=na}}
   b.x+=b.vx*dt;b.z+=b.vz*dt;b.t-=dt;let hit=null;if(b.hl&&Math.random()<dt*45)puff('g',b.x,.6,b.z,0x9fe8ff,1,.2,.45,.5,1);
-  for(const e of G.enemies)if(e.hp>0&&!b.hs.includes(e)&&Math.hypot(e.x-b.x,e.z-b.z)<e.T.r+.2){hit=e;break}
-  if(hit){b.hs.push(hit);se('hit');G.dn.push({x:hit.x,z:hit.z,v:b.dm,t:0});hit.hp-=b.dm;hit.fl=.08;puff('g',b.x,.6,b.z,0xffe39a,4,3,.45,.22,1);const l=Math.hypot(b.vx,b.vz);if(hit.type!=='tank'&&hit.st==='chase'){hit.x+=b.vx/l*.14;hit.z+=b.vz/l*.14}}
+  for(const e of G.enemies)if(e.hp>0&&!b.hs.includes(e)&&Math.hypot(e.x-b.x,e.z-b.z)<e.T.r+.35){hit=e;break}
+  if(hit){b.hs.push(hit);se('hit');G.dn.push({x:hit.x,z:hit.z,v:b.dm,t:0});{const r=RS();r.dmg+=Math.min(b.dm,hit.hp);r.hits++}hit.hp-=b.dm;hit.fl=.08;puff('g',b.x,.6,b.z,0xffe39a,4,3,.45,.22,1);const l=Math.hypot(b.vx,b.vz);if(hit.type!=='tank'&&hit.st==='chase'){hit.x+=b.vx/l*.14;hit.z+=b.vz/l*.14}}
   if(hit&&b.pc>0){b.pc--;hit=null}
-  if(!hit&&OBS.some(o=>Math.hypot(b.x-o.x,b.z-o.z)<o.r)){b.t=0;puff('g',b.x,.6,b.z,0xd8cfb0,3,2,.35,.2,1)}
+  if(!hit&&OBS.some(o=>Math.hypot(b.x-o.x,b.z-o.z)<o.r*.8)){/* 岩やキノコのふちをかすめた種は消さない */b.t=0;puff('g',b.x,.6,b.z,0xd8cfb0,3,2,.35,.2,1)}
   if(hit||b.t<=0||Math.abs(b.x)>AX+2||Math.abs(b.z)>AZ+2){rm(b.m);G.seeds.splice(i,1)}else{b.m.position.set(b.x,.6,b.z);if(Math.random()<dt*25)puff('g',b.x,.6,b.z,0xffd27a,1,.3,.3,.18)}}
  /* 敵 */
  const dt0=dt;for(let i=G.enemies.length-1;i>=0;i--){const e=G.enemies[i],T=e.T,dt=e.hp>0?edt(e,dt0):dt0;
@@ -1263,7 +1273,7 @@ function update(dt){const p=G.p,inp=readInput();G.time+=dt;G.safe=Math.max(0,(G.
   if(T.ai){T.ai(e,dt,dx,dz,d);animEnemy(e,dt);e.fl-=dt;e.mat.emissive.setHex(e.fl>0?0x999999:e.st.startsWith('wind')?0x551010:0);continue}
   e.acd=(e.acd||0)-dt;if(e.st!=='wind')e.m.rotation.y=Math.atan2(dx,dz);if(e.st==='chase'){if(e.type==='tank')avoidZones(e,dt);const can=e.acd<=0&&G.safe<=0&&biters(e)<MAXBITE,wait=!can&&d<T.range+2.2;
    if(wait){/* 攻撃の順番待ち：近づきすぎず、横へ回りこむ */if(!e.side)e.side=Math.random()<.5?-1:1;const out=d<T.range+1.4?-.8:0;e.x+=(-dz/d*e.side*.7+dx/d*out)*T.spd*dt;e.z+=(dx/d*e.side*.7+dz/d*out)*T.spd*dt}
-   else{const sp=T.spd*(T.rush&&d<7?1.4:1);e.x+=dx/d*sp*dt;e.z+=dz/d*sp*dt}if(can&&d<T.range+.5&&(e.type!=='tank'||strongN()<3)){se(e.type==='tank'?'warnBig':'warn');e.st='wind';e.t=T.wind;e.fa=Math.atan2(dx,dz);e.ring.rotation.y=e.fa}}
+   else{const sp=T.spd*(T.rush&&d<7?1.4:1)*(e.hunt&&d>4?1.35:1)/* 終盤の残りは少し速く寄ってくる */;e.x+=dx/d*sp*dt;e.z+=dz/d*sp*dt}if(can&&d<T.range+.5&&(e.type!=='tank'||strongN()<3)){se(e.type==='tank'?'warnBig':'warn');e.st='wind';e.t=T.wind;e.fa=Math.atan2(dx,dz);e.ring.rotation.y=e.fa}}
   else if(e.st==='wind'){e.t-=dt;const k=1-e.t/T.wind;e.rmat.opacity=.15+.35*k;const rs3=T.hitR*(.6+.4*k);e.ring.scale.set(rs3,1,rs3);
    if(e.t<=0){const ang=Math.abs(Math.atan2(Math.sin(Math.atan2(dx,dz)-e.fa),Math.cos(Math.atan2(dx,dz)-e.fa)));if(d<T.hitR+.3&&(e.type!=='basic'||ang<1.05))hurtPlayer(T.dmg,e.x,e.z,T.name+(e.type==='basic'?'のかみつき':'の地面たたき'));if(e.type==='basic'){const lg=Math.max(0,Math.min(.6,d-(T.r+.75)));e.x+=Math.sin(e.fa)*lg;e.z+=Math.cos(e.fa)*lg}e.st='rec';e.t=T.rec;e.rmat.opacity=0;addFx(e.x,e.z,0xff5040,T.hitR,.25);puff('n',e.x,.15,e.z,0xb08a5a,e.type==='tank'?12:5,3,.4,.4,1,8)}}
   else{e.t-=dt;if(e.t<=0){e.st='chase';e.acd=1.1}}
@@ -1364,8 +1374,11 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(state==='c
  if(state==='cutin'){G.cut.t+=dt;$('cutin').classList.toggle('ready',G.cut.t>1)}/* 自動では閉じない。タップで次へ */
  if(state==='play'){update(dt);for(let k=1;k<(window.__qaSpeed|0)&&state==='play';k++)update(.05)}else if(state==='resuming'){G.rt-=dt;if(G.rt<=0){state='play';G.p.inv=Math.max(G.p.inv,.35)}}
  if(G&&state!=='title')hud();syncView(state==='play'||state==='title'||state==='resuming'||state==='cutin'?dt:0);timeU.value=now/1000;R.render(S,C);drawUI(state==='play'?dt:0);perf(dt);requestAnimationFrame(loop)}
-function resize(){R.setSize(innerWidth,innerHeight,false);uiResize();C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();if(innerHeight>innerWidth&&live())pause()}
-let rz;addEventListener('resize',()=>{resize();clearTimeout(rz);rz=setTimeout(save,300)});
+/* iPhoneで画面下に背景色の帯が出ないよう、表示中の高さ（px）を画面・描画面・HUDにそのまま入れる。
+   ホーム画面から開いたときやツールバーの出入りで100%の高さが実際より短くなることがあるため */
+function fitVH(){const h=innerHeight,w=innerWidth;for(const el of [document.documentElement,document.body,$('cv'),$('ui'),$('hud')]){if(!el)continue;el.style.height=h+'px';el.style.width=w+'px'}return h}
+function resize(){fitVH();R.setSize(innerWidth,innerHeight,false);uiResize();C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();if(innerHeight>innerWidth&&live())pause()}
+let rz;addEventListener('resize',()=>{resize();clearTimeout(rz);rz=setTimeout(save,300)});addEventListener('orientationchange',()=>{for(const t of [100,400,1000])setTimeout(resize,t)});if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());for(const t of [200,800,2000])setTimeout(resize,t);
 addEventListener('orientationchange',()=>setTimeout(()=>{resize();save()},200));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(live())pause();save()}});
 addEventListener('pagehide',save);addEventListener('beforeunload',save);
@@ -1399,7 +1412,7 @@ on('pAbil',()=>{const p=G.p,tile=k=>{const U=UPS[k],n=p.up[k],ln=U.line&&LINE[U.
 function infUI(){document.body.classList.toggle('inf',!!cfg.inf)}infUI();
 /* テスト：ステージ6・未熟なレモン・Lv12（能力はランダム）から始める */
 function lemonTest(){const a=(G&&G.p.atk)||'seed';clearEntities();G=newRun();G.p.atk=a;G.p.gs=2;G.p.fruit='lemon';setGrowth(2);setAtkLabel();for(let i=0;i<11;i++){const ks=Object.keys(UPS).filter(k=>lineOk(k)&&!UPS[k].now&&G.p.up[k]<UPS[k].max);const k=ks[Math.floor(Math.random()*ks.length)];G.p.up[k]++;G.p.lv++}G.p.life=ML();G.p.en=ME();hideAll();resetInput();$('title').classList.add('off');$('hud').classList.add('on');state='play';startStage(5);heroIntro()}
-function setView(){sub('設定',`<div class="set3"><button class="btn sub" id="sev">効果音：${cfg.se?'ON':'OFF'}</button><button class="btn sub" id="shk">揺れ：${cfg.shake?'あり':'なし'}</button><button class="btn sub" id="mpv">ミニマップ：${cfg.map?'表示':'非表示'}</button><button class="btn sub" id="cut1">登場演出：${cfg.cutOnce===false?'毎回':'初回だけ'}</button></div><div class="tst"><b>テスト用</b><button class="btn sub" id="infB">体力無限：${cfg.inf?'ON':'OFF'}</button><button class="btn sub" id="lemB">レモンフルッツで試す</button><small>体力無限はライフが減らずダウンしません（被弾の演出・記録は残ります）。「レモンフルッツで試す」は今のランを終えて、ステージ6から未熟なレモンで始めます</small></div><div class="vrow"><span>版 ${BUILD.v}（${BUILD.date}）</span><button class="btn sub" id="vchk">最新版を確認</button></div><p class="verbox" id="vchkT"></p>`);$('vchk').onclick=async()=>{const t=$('vchkT');t.textContent='確認しています…';const r=await checkVersion();if(!r.ok){t.textContent=r.why;return}if(!r.newer){t.textContent='最新版です';return}t.innerHTML=`新しい版があります（${r.j.v}）。<br>セーブデータは残ります。`;const b=$('vchk');b.textContent='更新する';b.onclick=()=>{b.disabled=true;t.textContent='更新しています…';doUpdate(r.j)}};$('infB').onclick=()=>{cfg.inf=!cfg.inf;store.set(CFG,cfg);infUI();setView()};$('lemB').onclick=()=>confirmBox('レモンフルッツで試しますか？','今のランを終えて、ステージ6（熟れの丘）から未熟なレモンで始めます。ウェーブ1を越えるとレモンフルッツに熟します。',()=>lemonTest());$('cut1').onclick=()=>{cfg.cutOnce=cfg.cutOnce===false;store.set(CFG,cfg);setView()};$('shk').onclick=()=>{cfg.shake=!cfg.shake;store.set(CFG,cfg);setView()};$('mpv').onclick=()=>{cfg.map=!cfg.map;store.set(CFG,cfg);setView()};$('sev').onclick=()=>{cfg.se=!cfg.se;store.set(CFG,cfg);if(cfg.se){unlockAudio();setTimeout(()=>se('ui'),80)}else if(silentEl)silentEl.pause();setView()}}
+function setView(){sub('設定',`<div class="set3"><button class="btn sub" id="sev">効果音：${cfg.se?'ON':'OFF'}</button><button class="btn sub" id="shk">揺れ：${cfg.shake?'あり':'なし'}</button><button class="btn sub" id="mpv">ミニマップ：${cfg.map?'表示':'非表示'}</button><button class="btn sub" id="cut1">登場演出：${cfg.cutOnce===false?'毎回':'初回だけ'}</button></div><div class="tst"><b>テスト用</b><button class="btn sub" id="infB">体力無限：${cfg.inf?'ON':'OFF'}</button><button class="btn sub" id="lemB">レモンフルッツで試す</button><button class="btn sub" id="upmB">強化の出方：${UPMN[cfg.upm||'rand']}</button><small>体力無限はライフが減らずダウンしません（被弾の演出・記録は残ります）。「レモンフルッツで試す」は今のランを終えて、ステージ6から未熟なレモンで始めます。「強化の出方」は、固定順（同じ攻撃なら毎回同じ候補）・全部から選ぶ・強化なし（基本スキルだけ）に切りかえられます。ステージクリア画面で記録（ダメージ・命中・撃破・取った強化）を見られます</small></div><div class="vrow"><span>版 ${BUILD.v}（${BUILD.date}）</span><button class="btn sub" id="vchk">最新版を確認</button></div><p class="verbox" id="vchkT"></p>`);$('vchk').onclick=async()=>{const t=$('vchkT');t.textContent='確認しています…';const r=await checkVersion();if(!r.ok){t.textContent=r.why;return}if(!r.newer){t.textContent='最新版です';return}t.innerHTML=`新しい版があります（${r.j.v}）。<br>セーブデータは残ります。`;const b=$('vchk');b.textContent='更新する';b.onclick=()=>{b.disabled=true;t.textContent='更新しています…';doUpdate(r.j)}};$('upmB').onclick=()=>{cfg.upm=UPMS[(UPMS.indexOf(cfg.upm||'rand')+1)%UPMS.length];store.set(CFG,cfg);setView()};$('infB').onclick=()=>{cfg.inf=!cfg.inf;store.set(CFG,cfg);infUI();setView()};$('lemB').onclick=()=>confirmBox('レモンフルッツで試しますか？','今のランを終えて、ステージ6（熟れの丘）から未熟なレモンで始めます。ウェーブ1を越えるとレモンフルッツに熟します。',()=>lemonTest());$('cut1').onclick=()=>{cfg.cutOnce=cfg.cutOnce===false;store.set(CFG,cfg);setView()};$('shk').onclick=()=>{cfg.shake=!cfg.shake;store.set(CFG,cfg);setView()};$('mpv').onclick=()=>{cfg.map=!cfg.map;store.set(CFG,cfg);setView()};$('sev').onclick=()=>{cfg.se=!cfg.se;store.set(CFG,cfg);if(cfg.se){unlockAudio();setTimeout(()=>se('ui'),80)}else if(silentEl)silentEl.pause();setView()}}
 on('pSet',setView);
 on('pHelp',()=>sub('操作のおさらい',`<div class="help">${icon('move')}<span><b>左側をなぞる</b>：移動</span>${icon('aim')}<span><b>右側をなぞる</b>：ねらって攻撃（はなすと止まる）</span>${icon(ATKIC[G.p.atk||'seed'])}<span><b>右スティックの上</b>：いまのメインスキル</span>${icon('lemon')}<span><b>輪切りボタン</b>：スペシャル（レモンフルッツになってから。外周がたまったら押す）</span>${icon('spd')}<span><b>コツ</b>：撃ちながら敵からはなれる「引き撃ち」。大きな敵の赤い予告からは横へよける</span></div><p style="font-size:11.5px;margin:8px 0 0">PC：WASDで移動、矢印キーで攻撃、E／スペースでスペシャル、Escでポーズ</p>`));
 on('pRestart',()=>confirmBox('このステージをやり直しますか？','このステージの最初から始め直します。レベルと能力はステージ開始時に戻ります。',restartStage));
@@ -1410,7 +1423,7 @@ $('mainSk').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagat
 $('spBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!castSpecial()&&G&&G.p.gs>=3){const b=$('spBtn');b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
 on('rTitle',toTitle);
 
-window.minotta={holeBits,boom,get sprayG(){return sprayG},AX,AZ,freeAt,startCut,endCut,heroIntro,foeIntro,lemonTest,castSpecial,pickAtk,ripen,ATK,get FORM(){return FORM},get hurt(){return hurtPlayer},stickZones,get C(){return C},R,get G(){return G},get state(){return state},S,newGame,retry,save,restore,hurtPlayer,choose,stageClear,banner,startStage,PM,mkEnemy,OBS,SP,UPS,ET,ICONS,STAGES,BUILD,get update(){return update}};
+window.minotta={holeBits,boom,get cfg(){return cfg},openLevelUp,rsText,needExp,get sprayG(){return sprayG},AX,AZ,freeAt,startCut,endCut,heroIntro,foeIntro,lemonTest,castSpecial,pickAtk,ripen,ATK,get FORM(){return FORM},get hurt(){return hurtPlayer},stickZones,get C(){return C},R,get G(){return G},get state(){return state},S,newGame,retry,save,restore,hurtPlayer,choose,stageClear,banner,startStage,PM,mkEnemy,OBS,SP,UPS,ET,ICONS,STAGES,BUILD,get update(){return update}};
 for(const el of document.querySelectorAll('.ov,#title'))jbify(el);jbWatch();resize();refreshTitle();titleVersionCheck();requestAnimationFrame(loop);
 }
 </script>
