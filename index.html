@@ -170,25 +170,9 @@ body.fin1::after,body.fin2::after,body.fin3::after{content:'';position:fixed;ins
 .cards.c4{gap:8px}.cards.c4 .card{padding:22px 6px 7px}.cards.c4 .card h3{font-size:14px}.cards.c4 .card p{font-size:10.5px;min-height:4em}.cards.c4 .card .big{width:min(64px,14vh);height:min(64px,14vh)}
 .ac .tags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-bottom:3px}.ac .tags span{font-size:10px;font-weight:800;padding:0 6px;border-radius:8px;background:#fff9;border:1.5px solid color-mix(in srgb,var(--lc) 70%,#000);color:#3d2410;white-space:nowrap}
 .ac .ene{display:flex;align-items:center;gap:2px;font-weight:800;color:#5a3a1a}.ac .ene .ic{width:14px;height:14px;margin:0}
-/* 0.15.0 基本攻撃の選択：うごく背景・枠なし大アイコン・えらぶ→決定の2段階 */
-.atkp{background:radial-gradient(circle at 20% 30%,#fff7 0 6px,#0000 7px) 0 0/46px 46px,radial-gradient(circle at 70% 60%,#d8eec077 0 9px,#0000 10px) 0 0/70px 70px,linear-gradient(#fffaf0,#f4e7c6);animation:atkBg 9s linear infinite}@keyframes atkBg{to{background-position:46px -92px,-140px 70px,0 0}}
-#ovAtk .card .big .ic svg{animation:icBob 1.8s ease-in-out infinite}#ovAtk .card[data-a=mitsu] .big .ic svg{animation:icWig 2.2s ease-in-out infinite}#ovAtk .card[data-a=aroma] .big .ic svg{animation:icSway 2.6s ease-in-out infinite}#ovAtk .card[data-a=fruit] .big .ic svg{animation:icHop 1.4s cubic-bezier(.3,0,.5,1) infinite}
-@keyframes icSway{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.06)}}@keyframes icHop{0%,100%{transform:translateY(0) scale(1.04,.96)}45%{transform:translateY(-9%) scale(.97,1.04)}}
-#ovAtk .card{transition:transform .18s,opacity .18s,filter .18s}#ovAtk .card.dim{opacity:.6;filter:saturate(.6);transform:scale(.95)}#ovAtk .card.sel{transform:translateY(-6px) scale(1.06);box-shadow:0 0 0 4px #fff,0 0 24px 6px var(--lc),0 9px 0 color-mix(in srgb,var(--lc) 70%,#000);z-index:2}
-#ovAtk .card.sel .big .ic svg{animation:icPop .26s cubic-bezier(.3,1.8,.5,1) both}
-#atkPv{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;background:#ffffff70;border-radius:14px;padding:0 10px}#atkPv small{white-space:nowrap;font-size:12px;font-weight:800;color:#5a3a1a}.pv{width:150px;height:46px;flex:none;animation:pvIn .25s cubic-bezier(.3,1.6,.5,1)}@keyframes pvIn{from{transform:scale(.6);opacity:0}}
-.pv circle,.pv path{fill:var(--lc);stroke:#fff;stroke-width:1.2}
-.pvS circle{animation:pvS .66s linear infinite}@keyframes pvS{from{transform:translateX(0);opacity:1}to{transform:translateX(76px);opacity:0}}
-.pvM circle{transform-origin:16px 30px;animation:pvM .8s ease-out infinite;opacity:.85}@keyframes pvM{from{transform:rotate(var(--a)) translateX(0) scale(.6);opacity:.9}to{transform:rotate(var(--a)) translateX(60px) scale(1.4);opacity:0}}
-.pvA path{fill:none;stroke:var(--lc);stroke-width:3;stroke-dasharray:4 4}.pvA path{animation:pvAd .5s linear infinite}@keyframes pvAd{to{stroke-dashoffset:-16}}.pvA circle{animation:pvA .75s ease-in-out infinite}@keyframes pvA{50%{r:8px;opacity:.6}}
-.pvF .fb{animation:pvF 1.1s ease-in infinite}@keyframes pvF{0%{transform:translate(14px,40px)}50%{transform:translate(45px,6px)}85%,100%{transform:translate(76px,44px);opacity:1}86%{opacity:0}}.pvF .fr{transform-origin:76px 44px;animation:pvFr 1.1s linear infinite;fill:none;stroke:var(--lc);stroke-width:3}@keyframes pvFr{0%,84%{transform:scale(0);opacity:0}85%{transform:scale(1);opacity:1}100%{transform:scale(4.5);opacity:0}}
-.atkGoRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}#atkHint{font-size:11px;color:#7a6448;text-align:left}@media (max-height:380px){#ovAtk h2{font-size:18px;margin:0}#ovAtk .panel>p{display:none}#ovAtk .cards{margin-top:6px}#ovAtk .cards.c4 .card .big{width:min(64px,16vh);height:min(64px,16vh)}#ovAtk .card p{font-size:10px;min-height:0}.atkGoRow{margin-top:6px}#atkPv{min-height:40px}}#atkGo{flex:none;width:auto;min-width:200px;margin:0;padding:6px 16px;font-size:15px}#atkGo:disabled{opacity:.45;filter:grayscale(.8)}#atkGo:not(:disabled){background:linear-gradient(color-mix(in srgb,var(--lc) 60%,#fff),var(--lc));animation:goPulse 1.1s ease-in-out infinite}@keyframes goPulse{50%{transform:scale(1.05)}}
-#ovAtk.going .card.sel .big .ic svg{animation:absorb .55s cubic-bezier(.5,0,.8,.4) forwards}#ovAtk.going .card.sel{box-shadow:0 0 0 6px #fff,0 0 60px 20px var(--lc)}#ovAtk.going .card.dim{opacity:0;transform:scale(.8)}#ovAtk.going .panel{animation:goFlash .56s ease-in forwards}
-@keyframes absorb{40%{transform:scale(1.5) rotate(-10deg)}100%{transform:scale(.1) translateY(60%) rotate(30deg);opacity:0}}@keyframes goFlash{70%{filter:brightness(1.1)}100%{filter:brightness(2.4);opacity:.2}}
 /* 0.15.0 アイコンの枠をなくす：状態は大きさ・光・呼吸で見せる */
 .card .big,.card.ln .big,.card.cm .big{background:radial-gradient(circle,color-mix(in srgb,var(--lc,#ffe066) 38%,transparent) 0,transparent 66%);border:0;box-shadow:none;border-radius:50%}.card .big .ic{width:100%;height:100%}.card .big .ic svg{filter:drop-shadow(0 2px 0 #3a20104d)}
 .cards.c4 .card .big{width:min(80px,18vh);height:min(80px,18vh)}#cards .card .big{width:min(92px,20vh);height:min(92px,20vh)}#cards.all .card .big{width:min(44px,11vh);height:min(44px,11vh);margin:0 0 0 30px}
-#ovAtk.on .card{animation:leaf .42s cubic-bezier(.2,1.4,.45,1) backwards;transform-origin:50% 100%}#ovAtk.on .card:nth-child(2){animation-delay:.07s}#ovAtk.on .card:nth-child(3){animation-delay:.14s}#ovAtk.on .card:nth-child(4){animation-delay:.21s}
 .evrow{display:flex;align-items:center;gap:8px;margin-top:8px}.evcards{display:flex;gap:7px;flex:1}.tend{flex:0 0 auto}
 .ecard{padding:22px 6px 7px}.ecard h3{font-size:14px}.ecard p{font-size:10.5px;min-height:3em}.ecard small{font-size:10px}.ecard .big{width:min(60px,13vh);height:min(60px,13vh)}
 .ecard.rec{border:4px solid #b88a0a;background:linear-gradient(#fffbe0,#ffeaa0);box-shadow:0 5px 0 #8a6a0a,0 0 0 4px #ffe14a66}.ecard .rk{position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:10px;font-weight:900;padding:0 8px;border-radius:8px;background:#ff8a3a;color:#fff;white-space:nowrap}
@@ -267,6 +251,88 @@ body.cutting #hud,body.cutting #sticks,body.cutting #spBtn,body.cutting #mainSk,
 #mainSk.rdy .ic{animation:skBr 1.8s ease-in-out infinite}@keyframes skBr{50%{transform:scale(1.1);filter:drop-shadow(0 2px 0 #0007) drop-shadow(0 0 10px var(--lc,#e8901a))}}
 #mainSk::before{content:'';position:absolute;inset:4px;border-radius:50%;background:conic-gradient(#1a0e06b0 calc(var(--cd,0)*1turn),#0000 0);pointer-events:none;z-index:1}
 #mainSk.noen .ic{filter:grayscale(1) brightness(.75) drop-shadow(0 2px 0 #0007);transform:scale(.88)}#mainSk.noen{background:radial-gradient(circle,#ff4a4a40 0,#0000 64%)}#mainSk.nobump .ic{animation:spNo .28s 2}
+
+/* ===== 依頼12：最初の基本スキル選択画面 =====
+   暗い背景・見出しフェード・カードが下から芽吹いて順番に登場（登場中もタップできる）。
+   カードは系統の色・模様・大きなシルエットで差をつけ、能力は3行の短い表。
+   各カードで攻撃の動きを短くループ。選ぶ→「○○で出発」で決定。 */
+#ovAtk{background:radial-gradient(ellipse at 50% 45%,#0c1a08b0,#050b03e6)}
+#ovAtk .panel.atkp{background:none;border:0;box-shadow:none;padding:6px 8px 8px;overflow:visible;color:#fff}
+#ovAtk .atkHd{margin:0 0 2px;font-size:22px;color:#fff6d8;text-shadow:0 2px 0 #2a1a0a,0 0 14px #ffe06666;opacity:0;animation:hdIn .45s .05s ease-out forwards}
+#ovAtk .atkHd small{display:block;font-size:11px;font-weight:600;color:#e8f0d0cc;text-shadow:0 1px 0 #0008;letter-spacing:.02em}
+@keyframes hdIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#atkCards{gap:10px;margin-top:16px;align-items:stretch}
+#ovAtk .card.skc{position:relative;flex:1;min-width:0;padding:0 0 8px;border:0;border-radius:20px;overflow:hidden;color:#fff;cursor:pointer;
+ background:var(--pat),linear-gradient(170deg,color-mix(in srgb,var(--lc) 78%,#fff),color-mix(in srgb,var(--lc) 92%,#000) 92%);
+ box-shadow:0 5px 0 color-mix(in srgb,var(--lc) 55%,#000),0 8px 18px #0006,inset 0 2px 0 #fff6;
+ transition:transform .2s cubic-bezier(.3,1.5,.5,1),filter .2s,box-shadow .2s;transform-origin:50% 100%;
+ animation:sprout .5s cubic-bezier(.25,1.5,.45,1) backwards;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ovAtk .card.skc:nth-child(2){animation-delay:.07s}#ovAtk .card.skc:nth-child(3){animation-delay:.14s}#ovAtk .card.skc:nth-child(4){animation-delay:.21s}
+@keyframes sprout{0%{transform:translateY(40px) scale(.6,.2);opacity:0}55%{transform:translateY(-6px) scale(1.04,1.08);opacity:1}80%{transform:translateY(2px) scale(.98,.97)}100%{transform:none}}
+#ovAtk .card.skc[data-a=seed]{--pat:repeating-linear-gradient(-45deg,#fff0 0 12px,#ffffff1c 12px 15px)}
+#ovAtk .card.skc[data-a=mitsu]{--pat:radial-gradient(circle at 30% 70%,#ffffff26 0 4px,#fff0 5px) 0 0/22px 22px}
+#ovAtk .card.skc[data-a=aroma]{--pat:repeating-radial-gradient(circle at 80% 20%,#fff0 0 10px,#ffffff1f 10px 12px)}
+#ovAtk .card.skc[data-a=fruit]{--pat:radial-gradient(circle at 50% 50%,#ffffff20 0 7px,#fff0 8px) 0 0/30px 30px}
+#ovAtk .silw{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}#ovAtk .sil{position:absolute;right:-18%;bottom:-14%;width:78%;opacity:.16;transform:rotate(-14deg);pointer-events:none;filter:brightness(0) invert(1)}
+#ovAtk .sil svg{width:100%;height:auto;display:block}
+#ovAtk .card.skc .lt{position:static;display:block;height:auto;line-height:1;padding:5px 0 3px;font-size:10.5px;background:#0000002e;letter-spacing:.14em}
+#ovAtk .card.skc .big{width:auto;height:min(64px,16vh);margin:4px 0 0;background:none;border-radius:0;display:flex;justify-content:center}
+#ovAtk .card.skc .big .ic{width:min(64px,16vh);height:min(64px,16vh);filter:drop-shadow(0 3px 0 #0005) drop-shadow(0 0 8px #fff8)}
+#ovAtk .card.skc .big .ic svg{animation:icBob 1.8s ease-in-out infinite}
+#ovAtk .card.skc h3{margin:2px 0 0;font-size:15.5px;color:#fff;text-shadow:0 2px 0 #0006}
+#ovAtk .stage{display:block;width:calc(100% - 14px);height:38px;margin:4px 7px 2px;background:#00000030;border-radius:12px;overflow:hidden}
+#ovAtk .stage svg{width:100%;height:100%;display:block}
+#ovAtk .stats{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;margin:3px 10px 0;font-size:12.5px;text-align:left;line-height:1.3}
+#ovAtk .stats b{font-size:10.5px;font-weight:800;color:#ffffffb0;white-space:nowrap}
+#ovAtk .stats span{font-weight:800;color:#fff;text-shadow:0 1px 0 #0005;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ovAtk .card.skc.dim{filter:brightness(.62) saturate(.7);transform:scale(.96)}
+#ovAtk .card.skc.sel{transform:translateY(-4px) scale(1.05);z-index:2;box-shadow:0 0 0 3px #fff,0 0 26px 6px color-mix(in srgb,var(--lc) 70%,#fff),0 12px 0 color-mix(in srgb,var(--lc) 50%,#000),0 18px 26px #0008}
+#ovAtk .card.skc.sel .big .ic svg{animation:icPop .28s cubic-bezier(.3,1.8,.5,1) both,icBob 1.4s .3s ease-in-out infinite}
+#ovAtk .card.skc.sel .stage{background:#0000004d;box-shadow:inset 0 0 0 2px #fff8}
+#ovAtk .card.skc.sel .lt{background:#fff;color:var(--lc);text-shadow:none}#ovAtk .card.skc.sel .lt::before{content:'✓ '}
+#ovAtk .card.skc:active{filter:brightness(1.08)}
+/* ステージの絵：主人公（黄色）・敵（紫）・攻撃（白〜系統色） */
+.stage .hero{fill:#ffe14a;stroke:#5a3a10;stroke-width:1.5}.stage .foe{fill:#5b3a7a;stroke:#2a1838;stroke-width:1.2}.stage .eye{fill:#fff}
+.stage .sd{fill:#fff3c0;stroke:#6a3a10;stroke-width:1}
+@keyframes sdFly{0%{transform:translate(0,0);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(88px,-26px);opacity:0}}
+.pS .sd{animation:sdFly .5s linear infinite}.pS .sd:nth-child(2){animation-delay:.17s}.pS .sd:nth-child(3){animation-delay:.34s}
+.pM .dr{fill:#dff2ff;opacity:0;transform-origin:20px 19px;animation:drFan .9s ease-out infinite}
+@keyframes drFan{0%{transform:rotate(var(--a)) translateX(4px) scale(.5);opacity:.95}100%{transform:rotate(var(--a)) translateX(46px) scale(1.5);opacity:0}}
+.pM .fg{animation:push .9s ease-out infinite}@keyframes push{0%,30%{transform:none}70%{transform:translateX(5px)}100%{transform:none}}
+.pA .lk{fill:none;stroke:#f3e0ff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:40;stroke-dashoffset:40;animation:lk 1.8s linear infinite}
+.pA .lk:nth-of-type(2){animation-name:lk2}.pA .lk:nth-of-type(3){animation-name:lk3}
+@keyframes lk{0%{stroke-dashoffset:40;opacity:1}18%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+@keyframes lk2{0%,18%{stroke-dashoffset:40;opacity:1}36%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+@keyframes lk3{0%,36%{stroke-dashoffset:40;opacity:1}54%{stroke-dashoffset:0}80%{stroke-dashoffset:0;opacity:1}100%{opacity:0}}
+.pA .foe{animation:glo 1.8s linear infinite}.pA .foe.f2{animation-name:glo2}.pA .foe.f3{animation-name:glo3}
+@keyframes glo{0%,17%{fill:#5b3a7a}19%,80%{fill:#c48af0}100%{fill:#5b3a7a}}@keyframes glo2{0%,35%{fill:#5b3a7a}37%,80%{fill:#c48af0}100%{fill:#5b3a7a}}@keyframes glo3{0%,53%{fill:#5b3a7a}55%,80%{fill:#c48af0}100%{fill:#5b3a7a}}
+.pF .fb{fill:#ff5a6a;stroke:#5a1020;stroke-width:1.2;animation:arcX 1.4s linear infinite}.pF .fbw{animation:arcY 1.4s infinite}
+@keyframes arcX{0%{transform:translateX(0)}55%,100%{transform:translateX(70px)}}
+@keyframes arcY{0%{transform:translateY(0);animation-timing-function:ease-out;opacity:1}27%{transform:translateY(-22px);animation-timing-function:ease-in}55%{transform:translateY(0);opacity:1}56%,100%{opacity:0}}
+.pF .bw{fill:none;stroke:#fff;stroke-width:2.5;transform-origin:90px 30px;animation:bw 1.4s ease-out infinite}
+@keyframes bw{0%,55%{transform:scale(0);opacity:0}56%{transform:scale(.3);opacity:1}85%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+.pF .foe{animation:hitF 1.4s infinite}@keyframes hitF{0%,55%{fill:#5b3a7a}57%,70%{fill:#fff}75%,100%{fill:#5b3a7a}}
+/* 下の段：選んだ能力の特徴と決定ボタン */
+.atkGoRow{display:flex;align-items:center;gap:10px;margin-top:10px}
+#atkPv{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:46px;background:#ffffff14;border:1.5px solid #ffffff30;border-radius:14px;padding:3px 12px;text-align:left;color:#fff}
+#atkPv .pvIc{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 6px var(--lc))}#atkPv .pvIc svg{width:100%;height:100%}
+#atkPv p{margin:0;font-size:12px;line-height:1.35;font-weight:600}#atkPv p b{color:color-mix(in srgb,var(--lc) 45%,#fff);font-size:13px}
+#atkPv p small{display:block;font-size:10.5px;opacity:.85}
+#atkHint{font-size:12px;color:#ffffffcc}
+#atkGo{flex:none;width:auto;min-width:200px;margin:0;padding:8px 18px;font-size:16px}
+#atkGo:disabled{opacity:.4;filter:grayscale(.9)}
+#atkGo:not(:disabled){background:linear-gradient(color-mix(in srgb,var(--lc) 55%,#fff),var(--lc));border-color:color-mix(in srgb,var(--lc) 55%,#000);box-shadow:0 4px 0 color-mix(in srgb,var(--lc) 50%,#000);color:#fff;text-shadow:0 1px 0 #0006;animation:goPulse 1.1s ease-in-out infinite}
+@keyframes goPulse{50%{transform:scale(1.04)}}
+/* 決定：パネルが消え、光の粒が主人公へ */
+#ovAtk.going{transition:background .35s;background:#0000}
+#ovAtk.going .panel{transition:opacity .3s .1s,transform .3s .1s;opacity:0;transform:scale(.96)}
+#atkFx{position:fixed;inset:0;pointer-events:none;z-index:8}
+#atkFx i{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,var(--lc) 60%,#0000 72%);box-shadow:0 0 10px var(--lc)}
+#atkFx .sym{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:radial-gradient(circle,#fffffff0 0 40%,color-mix(in srgb,var(--lc) 80%,#fff) 55%,#0000 72%);display:grid;place-items:center;animation:symPop .75s ease-out forwards}
+#atkFx .sym svg{width:44px;height:44px}
+@keyframes symPop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.15);opacity:1}60%{transform:scale(1) translateY(-10px);opacity:1}100%{transform:scale(1.25) translateY(-26px);opacity:0}}
+@media (max-height:380px){#ovAtk .atkHd{font-size:19px}#ovAtk .atkHd small{display:none}#atkCards{margin-top:4px}#ovAtk .stage{height:32px}#ovAtk .card.skc .big,#ovAtk .card.skc .big .ic{height:min(56px,15vh)}#ovAtk .card.skc .big .ic{width:min(56px,15vh)}.atkGoRow{margin-top:7px}#ovAtk .stats{font-size:11px}}
+@media (max-width:700px){#ovAtk .stats{margin:3px 7px 0;font-size:10.5px}#ovAtk .stats b{font-size:9.5px}#ovAtk .card.skc h3{font-size:14px}#atkCards{gap:7px}#atkGo{min-width:170px;font-size:15px}}
 </style></head><body>
 <canvas id="cv"></canvas>
 
@@ -298,10 +364,10 @@ body.cutting #hud,body.cutting #sticks,body.cutting #spBtn,body.cutting #mainSk,
  <div id="verT"></div>
 </div></div>
 
-<div class="ov safe" id="ovAtk"><div class="panel atkp" style="width:min(760px,100%)">
- <h2><span class="ic" data-ic="abil"></span>基本攻撃をえらぶ</h2><p style="margin:0">このランで使う攻撃です（ランの途中では変わりません）</p>
- <div class="cards c4" id="atkCards"></div>
- <div class="atkGoRow"><div id="atkPv"><span id="atkHint">タップでえらぶ → もう一度タップか右のボタンで決定</span></div><button class="btn" id="atkGo" disabled>えらんでね</button></div>
+<div id="atkFx"></div><div class="ov safe" id="ovAtk"><div class="panel atkp" style="width:min(760px,100%)">
+ <h2 class="atkHd">基本攻撃をえらぶ<small>このランで使う攻撃です（ランの途中では変わりません）</small></h2>
+ <div class="cards" id="atkCards"></div>
+ <div class="atkGoRow"><div id="atkPv"><span id="atkHint">カードをタップしてくらべてね。決めたら右のボタンで出発</span></div><button class="btn" id="atkGo" disabled>えらんでね</button></div>
 </div></div>
 <div class="ov safe" id="ovEvo"><div class="panel" style="width:min(720px,100%)">
  <h2><span class="ic" data-ic="sprout"></span>実がなる！</h2><p style="margin:0">育ち方の傾向から「おすすめ」を選びました。どの実になるかえらんでください</p>
@@ -1016,7 +1082,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.15.0',b:17,date:'2026-12-05'};
+const BUILD={v:'0.15.1',b:18,date:'2026-12-06'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -1071,18 +1137,25 @@ function pickCard(c){if(!c||state!=='levelup'||performance.now()<luLock||$('card
 $('cards').addEventListener('click',e=>pickCard(e.target.closest('.card')));
 
 /* ---- ラン開始：基本攻撃を1つえらぶ ---- */
-function atkCards(){return Object.keys(ATK).map((k,i)=>{const A=ATK[k],L=LINE[k];return `<button class="card ln ac" data-a="${k}" style="--lc:${L[1]}"><span class="lt">${L[0]}系統</span><kbd>${i+1}</kbd><div class="big">${icon(ATKIC[k])}</div><h3>${A.n}</h3><p>${A.d}</p><div class="tags">${A.k.map(t=>`<span>${t}</span>`).join('')}</div><small class="ene">${icon('en')}${A.e}</small></button>`}).join('')}
-/* 選択画面のミニプレビュー（選んだときだけ動く）。本物の見た目ではなく、どんな攻撃かが一目でわかる程度の簡単な絵 */
-const ATKPV={seed:'<svg class="pv" viewBox="0 0 100 60"><g class="pvS"><circle cx="18" cy="30" r="4"/><circle cx="18" cy="30" r="4" style="animation-delay:.22s"/><circle cx="18" cy="30" r="4" style="animation-delay:.44s"/></g></svg>',
- mitsu:'<svg class="pv" viewBox="0 0 100 60"><g class="pvM">'+[...Array(9)].map((_,i)=>`<circle cx="16" cy="30" r="${3+i%3}" style="--a:${(i%5-2)*9}deg;animation-delay:${(i*.09).toFixed(2)}s"/>`).join('')+'</g></svg>',
- aroma:'<svg class="pv" viewBox="0 0 100 60"><g class="pvA"><path d="M14 30 L40 16 L62 40 L86 22"/><circle cx="40" cy="16" r="5"/><circle cx="62" cy="40" r="5" style="animation-delay:.25s"/><circle cx="86" cy="22" r="5" style="animation-delay:.5s"/></g></svg>',
- fruit:'<svg class="pv" viewBox="0 0 100 60"><g class="pvF"><circle class="fb" cx="0" cy="0" r="6"/><circle class="fr" cx="76" cy="44" r="4"/></g></svg>'};
+const ATKS={seed:[['範囲','遠く・まっすぐ'],['速さ','すばやい連射'],['特徴','1体ずつねらう']],
+ mitsu:[['範囲','近く・扇形'],['速さ','出し続ける'],['特徴','押し返す・弾を消す']],
+ aroma:[['範囲','敵から敵へ'],['速さ','順番につながる'],['特徴','集団に強い']],
+ fruit:[['範囲','落ちた所で爆発'],['速さ','遅いが重い'],['特徴','まとめて大ダメージ']]};
+function atkCards(){return Object.keys(ATK).map((k,i)=>{const A=ATK[k],L=LINE[k];return `<button class="card skc" data-a="${k}" style="--lc:${L[1]}"><span class="silw"><span class="sil">${icon(ATKIC[k])}</span></span><span class="lt">${L[0]}系統</span><kbd>${i+1}</kbd><div class="big">${icon(ATKIC[k])}</div><h3>${A.n}</h3><span class="stage">${ATKPV[k]}</span><div class="stats">${ATKS[k].map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('')}</div></button>`}).join('')}
+/* 各カードの攻撃の動き（ずっと短くループ）。黄色＝主人公、紫＝敵。射程や向きは実際の攻撃に合わせた簡単な絵 */
+const ATKPV={seed:'<svg viewBox="0 0 120 38" class="pS"><circle class="hero" cx="14" cy="30" r="6"/><circle class="foe " cx="104" cy="8" r="5.5"/><circle class="eye" cx="102.2" cy="7" r="1.2"/><circle class="eye" cx="105.8" cy="7" r="1.2"/><g><ellipse class="sd" cx="18" cy="28" rx="3" ry="2" transform-origin="18 28"/><ellipse class="sd" cx="18" cy="28" rx="3" ry="2"/><ellipse class="sd" cx="18" cy="28" rx="3" ry="2"/></g></svg>',mitsu:'<svg viewBox="0 0 120 38" class="pM"><circle class="hero" cx="14" cy="19" r="6"/><circle class="dr" cx="20" cy="19" r="2" style="--a:-28deg;animation-delay:0.0s"/><circle class="dr" cx="20" cy="19" r="3" style="--a:-14deg;animation-delay:0.1s"/><circle class="dr" cx="20" cy="19" r="4" style="--a:0deg;animation-delay:0.2s"/><circle class="dr" cx="20" cy="19" r="2" style="--a:14deg;animation-delay:0.3s"/><circle class="dr" cx="20" cy="19" r="3" style="--a:28deg;animation-delay:0.4s"/><circle class="dr" cx="20" cy="19" r="4" style="--a:-28deg;animation-delay:0.5s"/><circle class="dr" cx="20" cy="19" r="2" style="--a:-14deg;animation-delay:0.6s"/><circle class="dr" cx="20" cy="19" r="3" style="--a:0deg;animation-delay:0.7s"/><circle class="dr" cx="20" cy="19" r="4" style="--a:14deg;animation-delay:0.8s"/><g class="fg"><circle class="foe " cx="62" cy="12" r="5.5"/><circle class="eye" cx="60.2" cy="11" r="1.2"/><circle class="eye" cx="63.8" cy="11" r="1.2"/></g><g class="fg"><circle class="foe " cx="58" cy="27" r="5.5"/><circle class="eye" cx="56.2" cy="26" r="1.2"/><circle class="eye" cx="59.8" cy="26" r="1.2"/></g></svg>',aroma:'<svg viewBox="0 0 120 38" class="pA"><circle class="hero" cx="12" cy="19" r="6"/><path class="lk" d="M17 19 L42 10"/><path class="lk" d="M42 10 L70 27"/><path class="lk" d="M70 27 L100 12"/><circle class="foe f1" cx="42" cy="10" r="5.5"/><circle class="eye" cx="40.2" cy="9" r="1.2"/><circle class="eye" cx="43.8" cy="9" r="1.2"/><circle class="foe f2" cx="70" cy="27" r="5.5"/><circle class="eye" cx="68.2" cy="26" r="1.2"/><circle class="eye" cx="71.8" cy="26" r="1.2"/><circle class="foe f3" cx="100" cy="12" r="5.5"/><circle class="eye" cx="98.2" cy="11" r="1.2"/><circle class="eye" cx="101.8" cy="11" r="1.2"/></svg>',fruit:'<svg viewBox="0 0 120 38" class="pF"><circle class="hero" cx="14" cy="30" r="6"/><circle class="foe " cx="84" cy="30" r="5.5"/><circle class="eye" cx="82.2" cy="29" r="1.2"/><circle class="eye" cx="85.8" cy="29" r="1.2"/><circle class="foe " cx="96" cy="25" r="5.5"/><circle class="eye" cx="94.2" cy="24" r="1.2"/><circle class="eye" cx="97.8" cy="24" r="1.2"/><circle class="bw" cx="90" cy="30" r="9"/><g class="fbw"><circle class="fb" cx="20" cy="30" r="5"/></g></svg>'};
 let atkSel=null;
-function openAtk(){atkSel=null;$('atkCards').innerHTML=atkCards();const b=$('atkGo');b.disabled=true;b.textContent='えらんでね';$('atkPv').innerHTML='<span id="atkHint">タップでえらぶ → もう一度タップか右のボタンで決定</span>';$('ovAtk').classList.remove('picked','going');state='choose';show('ovAtk');fitIcons($('atkCards'));luLock=performance.now()+300}
-/* 1回目のタップ＝えらぶ（プレビューと音）、同じものをもう一度か「出発」ボタン＝決定（吸いこむ演出のあとスタート） */
-function selAtk(k){if(state!=='choose'||!ATK[k]||performance.now()<luLock||$('ovAtk').classList.contains('going'))return;if(atkSel===k)return goAtk();atkSel=k;$('ovAtk').classList.add('picked');for(const c of $('atkCards').children){c.classList.toggle('sel',c.dataset.a===k);c.classList.toggle('dim',c.dataset.a!==k)}se('sel_'+k);const b=$('atkGo');b.disabled=false;b.innerHTML=`${ATK[k].n}で出発`;b.style.setProperty('--lc',LINE[k][1]);const v=$('atkPv');v.style.setProperty('--lc',LINE[k][1]);v.innerHTML=ATKPV[k]+`<small>${ATK[k].k.join('・')}</small>`}
-function goAtk(){const k=atkSel,o=$('ovAtk');if(!k||state!=='choose'||o.classList.contains('going'))return;o.classList.add('going');se('equip');setTimeout(()=>{o.classList.remove('going','picked');luLock=0;pickAtk(k)},560)}
-function pickAtk(k){if(state!=='choose'||!ATK[k]||performance.now()<luLock)return;G.p.atk=k;hide('ovAtk');state='play';setAtkLabel();startStage(0);heroIntro()}
+const ATKHINT='<span id="atkHint">カードをタップしてくらべてね。決めたら右のボタンで出発</span>';
+function openAtk(){atkSel=null;$('atkCards').innerHTML=atkCards();const b=$('atkGo');b.disabled=true;b.textContent='えらんでね';$('atkPv').innerHTML=ATKHINT;$('ovAtk').classList.remove('going');$('atkFx').innerHTML='';state='choose';show('ovAtk');luLock=0/* 登場中でもすぐ選べる */}
+/* タップ＝えらぶだけ（何度でも切りかえ可）。開始は「○○で出発」ボタンだけ */
+function selAtk(k){if(state!=='choose'||!ATK[k]||performance.now()<luLock||$('ovAtk').classList.contains('going'))return;const re=atkSel===k;atkSel=k;for(const c of $('atkCards').children){c.classList.toggle('sel',c.dataset.a===k);c.classList.toggle('dim',c.dataset.a!==k)}se('sel_'+k);if(re)return;const b=$('atkGo');b.disabled=false;b.textContent=`${ATK[k].n}で出発`;b.style.setProperty('--lc',LINE[k][1]);const v=$('atkPv');v.style.setProperty('--lc',LINE[k][1]);v.innerHTML=`<span class="pvIc">${icon(ATKIC[k])}</span><p><b>${ATK[k].n}</b>　${ATK[k].d}<small>エネルギー：${ATK[k].e}</small></p>`}
+function heroXY(){pv.set(G.p.x,.7,G.p.z).project(C);return [(pv.x+1)/2*UW,(1-pv.y)/2*UH]}
+/* 決定：カードから主人公へ光の粒→主人公が小さく反応→系統のしるし→そのまま開始（約0.5秒） */
+function goAtk(){const k=atkSel,o=$('ovAtk');if(!k||state!=='choose'||o.classList.contains('going'))return;o.classList.add('going');se('equip');
+ const card=$('atkCards').querySelector(`[data-a=${k}]`),r=card.getBoundingClientRect(),[hx,hy]=heroXY(),fx=$('atkFx'),lc=LINE[k][1];fx.style.setProperty('--lc',lc);fx.innerHTML='';
+ for(let i=0;i<16;i++){const d=document.createElement('i'),sx=r.left+r.width*(.2+.6*Math.random()),sy=r.top+r.height*(.2+.5*Math.random());d.style.transform=`translate(${sx}px,${sy}px)`;fx.append(d);const dl=i*14;setTimeout(()=>{d.style.transition=`transform .38s cubic-bezier(.5,0,.9,.5),opacity .38s`;d.style.transform=`translate(${hx+rand(-8,8)}px,${hy+rand(-8,8)}px) scale(.5)`;d.style.opacity='.4'},20+dl)}
+ setTimeout(()=>{o.classList.remove('going');luLock=0;pickAtk(k,1);PM.sq=.3;fx.innerHTML=`<div class="sym" style="left:${hx}px;top:${hy}px">${icon(ATKIC[k])}</div>`;setTimeout(()=>{if(fx.firstChild&&fx.firstChild.className==='sym')fx.innerHTML=''},800)},480)}
+function pickAtk(k,fromSel){if(state!=='choose'||!ATK[k]||performance.now()<luLock)return;G.p.atk=k;hide('ovAtk');state='play';setAtkLabel();startStage(0);if(fromSel)setTimeout(()=>{if(G&&state==='play')heroIntro()},620);else heroIntro()}
 $('atkCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)selAtk(c.dataset.a)});$('atkGo').addEventListener('click',goAtk);
 function setAtkLabel(){const a=(G&&G.p.atk)||'seed',el=document.querySelector('#topc .atk'),m=$('mainSk');m.querySelector('.ic').innerHTML=`<svg viewBox="0 0 24 24">${ICONS[ATKIC[a]]}</svg>`;m.style.setProperty('--lc',LINE[a][1]);m.setAttribute('aria-label','メインスキル：'+ATK[a].n);el.innerHTML=icon(ATKIC[a])+ATK[a].n;el.title='今の攻撃：'+ATK[a].n;el.style.setProperty('--lc',LINE[a][1])}
 /* ---- 育ち方の傾向（5つ）：選んだ能力から計算。進化の「おすすめ」に使う（仮の式） ---- */
