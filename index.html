@@ -622,7 +622,7 @@ for(const el of document.querySelectorAll('[data-ic]'))el.innerHTML=`<svg viewBo
 
 /* ---- 3D（見た目はすべて仮デザイン） ---- */
 /* 0.16.7：キャラクター品質サンプル。すべてのトゥーン材質に「ふちの光（リムライト）」を入れておき、強さは共有の値（ステージ1だけ0より大きい） */
-const RIMU={value:0},RIMC={value:new THREE.Color(0xfff0d4)},SPU={value:0},SPD={value:new THREE.Vector3(0,1,0)};{const B=THREE.MeshToonMaterial;const RIM0={value:0},rimFn=function(sh){const ch=this.userData&&this.userData.ch;sh.uniforms.uRim=ch?RIMU:RIM0;sh.uniforms.uSp=ch?SPU:RIM0;/* ふちの光とつやはキャラクターだけ（背景の茂みは光らせない） */sh.uniforms.uRimC=RIMC;sh.uniforms.uSpD=SPD;sh.fragmentShader='uniform float uRim;uniform vec3 uRimC;uniform float uSp;uniform vec3 uSpD;\n'+sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','{float rf=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);rf=smoothstep(.58,.96,rf);vec3 wn=(vec4(normalize(normal),0.)*viewMatrix).xyz;/* 下を向いた面ほど暗く（地面の照り返しが届かない所の陰り） */if(uRim>0.)outgoingLight*=mix(.68,1.,smoothstep(-.75,.3,wn.y));outgoingLight+=uRimC*rf*uRim*(.35+.65*diffuseColor.rgb)*(.45+.55*smoothstep(-.2,.6,wn.y));/* つやの点（光の向きから計算する小さなハイライト） */vec3 hv=normalize(uSpD+normalize(vViewPosition));float sp=smoothstep(.95,.985,max(dot(normalize(normal),hv),0.));outgoingLight+=vec3(1.,.97,.9)*sp*uSp;}\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );')};
+const RIMU={value:0},RIMC={value:new THREE.Color(0xfff0d4)},SPU={value:0},SPD={value:new THREE.Vector3(0,1,0)};{const B=THREE.MeshToonMaterial;const RIM0={value:0},rimFn=function(sh){const ch=this.userData&&this.userData.ch;sh.uniforms.uRim=ch?RIMU:RIM0;sh.uniforms.uSp=ch&&!this.userData.noSp?SPU:RIM0;/* ふちの光とつやはキャラクターだけ（背景の茂みは光らせない） */sh.uniforms.uRimC=RIMC;sh.uniforms.uSpD=SPD;sh.fragmentShader='uniform float uRim;uniform vec3 uRimC;uniform float uSp;uniform vec3 uSpD;\n'+sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','{float rf=1.0-clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);rf=smoothstep(.58,.96,rf);vec3 wn=(vec4(normalize(normal),0.)*viewMatrix).xyz;/* 下を向いた面ほど暗く（地面の照り返しが届かない所の陰り） */if(uRim>0.)outgoingLight*=mix(.68,1.,smoothstep(-.75,.3,wn.y));outgoingLight+=uRimC*rf*uRim*(.35+.65*diffuseColor.rgb)*(.45+.55*smoothstep(-.2,.6,wn.y));/* つやの点（光の向きから計算する小さなハイライト） */vec3 hv=normalize(uSpD+normalize(vViewPosition));float sp=smoothstep(.95,.985,max(dot(normalize(normal),hv),0.));outgoingLight+=vec3(1.,.97,.9)*sp*uSp;}\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );')};
  class TMR extends B{constructor(p){super(p);this.onBeforeCompile=rimFn}}THREE.MeshToonMaterial=TMR}
 const R=new THREE.WebGLRenderer({canvas:$('cv'),antialias:true});
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -948,42 +948,54 @@ const PM={g:new THREE.Group(),bd:new THREE.Group(),lf:new THREE.Group(),feet:[],
    const mo=new THREE.Mesh(new THREE.TorusGeometry(.035,.011,6,10,Math.PI),mFace);mo.rotation.z=Math.PI;mo.position.set(s*.035,y0-.12,z0+.03);f.add(mo)}
   f.userData.mat=m;f.visible=false;b.add(f);return f};
  PM.f2=mkForm(0x3a8a1e,0x8cc83c,.9);PM.f3=mkForm(0xf2b400,0xffea40,1);/* 0.16.3：未熟は黄緑（明るい照明でも黄色に見えない）、熟すと鮮やかな黄色 */
- /* 0.16.7：レモンフルッツ新デザイン（三面図・基本形態）。
-    先がとがったレモンの体、短い茎と大きな葉1枚、きりっとした目（こはく色のひとみに炎のような光）、小さな笑った口。
-    体に巻いた輪切りレモンの輪は前が低く後ろが高く傾き、いつも回って電気をためている（ときどき火花） */
+ /* 0.16.8：レモンフルッツ（三面図・基本形態）を寸法から作り直し。
+    三面図の背面図から体の輪郭を測った値（高さHに対する半径）で回転体を作る。輪は外径0.68H・前が低く約17度傾く・体の高さ45%の所。
+    目は高さ63%、口は57%。茎は上のこぶから曲がって出て、大きな葉1枚は左うしろ斜め上へ */
  {const f=PM.f3,bo=f.children[0];for(const c of [...f.children])if(c!==bo)f.remove(c);
-  const texPeel=cTex(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){const cx=tr()*w,cy=tr()*h,r=.8+tr()*1.6;for(const ox of[-w,0,w]){x.fillStyle=`rgba(190,130,0,${.08+tr()*.08})`;x.beginPath();x.arc(cx+ox,cy,r,0,7);x.fill();x.fillStyle=`rgba(255,255,230,${.12+tr()*.1})`;x.beginPath();x.arc(cx+ox-r*.3,cy-r*.3,r*.5,0,7);x.fill()}}});
-  const bm=f.userData.mat;bm.map=texPeel;bm.bumpMap=texPeel;bm.bumpScale=.01;
-  {/* 体の色：上は明るいレモン色、下は少し濃い黄色。前の上側にやわらかい明るみ */const P=bo.geometry.attributes.position,C=bo.geometry.attributes.color,a=new THREE.Color(0xf0b000),b2=new THREE.Color(0xffe23a),c2=new THREE.Color(0xfff3a0);for(let i=0;i<P.count;i++){const y=P.getY(i)/1.29,c=a.clone().lerp(b2,Math.min(1,y*1.5));if(P.getZ(i)>.25&&y>.45&&y<.8)c.lerp(c2,.18);C.setXYZ(i,c.r,c.g,c.b)}C.needsUpdate=true}
-  const top=.06+1.29;/* 茎と葉 */const mSt=TM(0x4f7a24),mLf=TM(0x5fae34),mLf2=TM(0x4c9a2a);
-  const st=part(f,geoCyl,mSt,[.045,.09,.045],[0,top+.02,0],.25);
-  const lp=new THREE.Shape();lp.moveTo(0,0);lp.bezierCurveTo(.2,.06,.3,.3,.06,.62);lp.bezierCurveTo(-.16,.42,-.2,.14,0,0);
-  const lgeo=new THREE.ExtrudeGeometry(lp,{depth:.03,bevelEnabled:true,bevelThickness:.015,bevelSize:.012,bevelSegments:1,curveSegments:10});lgeo.translate(0,0,-.015);{const P=lgeo.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i);P.setZ(i,P.getZ(i)+x*x*1.6-y*y*.25)}lgeo.computeVertexNormals()}
-  const lg=new THREE.Group();lg.position.set(.02,top+.06,0);lg.rotation.set(-.2,.5,-1.05);f.add(lg);const lf=new THREE.Mesh(lgeo,mLf);lf.scale.setScalar(1.2);lf.castShadow=true;lg.add(lf);const lo=new THREE.Mesh(lgeo,OUT);lo.scale.setScalar(1.06);lf.add(lo);part(lf,geoB,mLf2,[.014,.5,.03],[.02,.3,.022],0).rotation.z=-.12;
-  PM.lemonLeaf=lg;
-  /* 目：こはく色のひとみ。上のふちが内側へ下がる、きりっとした形。炎のような光と白い点 */
-  const eyeTex=cTex(128,128,(x,w,h)=>{x.clearRect(0,0,w,h);const sh=()=>{x.beginPath();x.moveTo(18,46);x.quadraticCurveTo(40,22,112,48);x.quadraticCurveTo(118,96,82,118);x.quadraticCurveTo(46,126,24,100);x.quadraticCurveTo(10,76,18,46);x.closePath()};
-   sh();x.fillStyle='#2a1206';x.fill();x.save();sh();x.clip();const g=x.createLinearGradient(0,40,0,120);g.addColorStop(0,'#2a1206');g.addColorStop(.42,'#6a2e0c');g.addColorStop(.78,'#c86a14');g.addColorStop(1,'#f0a020');x.fillStyle=g;x.beginPath();x.ellipse(66,84,40,38,0,0,7);x.fill();
-   /* 炎の光 */const fg=x.createLinearGradient(0,70,0,118);fg.addColorStop(0,'#ffb020');fg.addColorStop(1,'#fff4a0');x.fillStyle=fg;x.beginPath();x.moveTo(66,70);x.quadraticCurveTo(74,86,82,92);x.quadraticCurveTo(86,112,66,116);x.quadraticCurveTo(46,112,52,94);x.quadraticCurveTo(58,98,60,90);x.quadraticCurveTo(58,80,66,70);x.fill();x.restore();
-   x.fillStyle='#fff';x.beginPath();x.ellipse(46,58,9,10,0,0,7);x.fill();x.beginPath();x.ellipse(88,104,4,4,0,0,7);x.fill();
-   sh();x.strokeStyle='#2a1206';x.lineWidth=5;x.stroke()});eyeTex.wrapS=eyeTex.wrapT=THREE.ClampToEdgeWrapping;
-  const mE=new THREE.MeshBasicMaterial({map:eyeTex,transparent:true,alphaTest:.4,depthWrite:true});HMAT.eyes=[mE];
-  const eg=new THREE.PlaneGeometry(.31,.31,6,6);{const P=eg.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i);P.setZ(i,-(x*x+y*y*.4)*.9)}}
-  const y0=.06+.8,z0=.585;for(const s of[-1,1]){const e=new THREE.Mesh(eg,mE);e.position.set(s*.18,y0,z0-.01);e.rotation.y=s*.3;e.scale.x=-s;/* 左右で向きを反転（内側が下がる） */e.renderOrder=1;f.add(e)}
-  const mo=new THREE.Mesh(new THREE.TorusGeometry(.06,.014,6,14,Math.PI*.9),mFace);mo.rotation.z=Math.PI*1.05;mo.position.set(0,y0-.15,z0+.01);f.add(mo);
-  /* 輪切りレモンの輪：表と裏は輪切りの模様（皮・白い筋・房）、外側は厚みのある皮のふち */
-  const RO=.9,RI=.5,TH=.1;const sliceTex=cTex(256,256,(x,w,h)=>{const c=128,k=128/RO;x.fillStyle='#fff6c8';x.fillRect(0,0,w,h);x.fillStyle='#ffd21e';x.beginPath();x.arc(c,c,RO*k,0,7);x.fill();x.fillStyle='#fffbe6';x.beginPath();x.arc(c,c,(RO-.07)*k,0,7);x.fill();
-   const n=12;for(let i=0;i<n;i++){const a0=i/n*6.283+.04,a1=(i+1)/n*6.283-.04,r0=(RI+.06)*k,r1=(RO-.11)*k;const g=x.createRadialGradient(c,c,r0,c,c,r1);g.addColorStop(0,'#fff2a0');g.addColorStop(1,'#ffe05a');x.fillStyle=g;x.beginPath();x.arc(c,c,r1,a0,a1);x.arc(c,c,r0,a1,a0,true);x.closePath();x.fill();
-    x.fillStyle='rgba(255,255,255,.55)';for(let q=0;q<4;q++){const a=a0+(a1-a0)*(.2+tr()*.6),r=r0+(r1-r0)*(.2+tr()*.6);x.beginPath();x.ellipse(c+Math.cos(a)*r,c+Math.sin(a)*r,2.2,1.2,a,0,7);x.fill()}}
-   x.fillStyle='#fffbe6';x.beginPath();x.arc(c,c,(RI+.06)*k,0,7);x.fill()});sliceTex.wrapS=sliceTex.wrapT=THREE.ClampToEdgeWrapping;
-  const mFace2=TM(0xffffff);mFace2.map=sliceTex;const mRind=TM(0xffd21e),mIn=TM(0xfff6d0);
-  const sl=new THREE.Group();sl.position.y=.62;sl.rotation.x=.3;f.add(sl);PM.slice=sl;const spin=new THREE.Group();sl.add(spin);
-  for(const yy of[TH/2,-TH/2]){const fc=new THREE.Mesh(new THREE.RingGeometry(RI,RO-.02,64,1),mFace2);fc.rotation.x=yy>0?-Math.PI/2:Math.PI/2;fc.position.y=yy;spin.add(fc)}
-  const rimG=new THREE.CylinderGeometry(RO,RO,TH,64,1,true),rim=new THREE.Mesh(rimG,mRind);rim.castShadow=true;spin.add(rim);
-  for(const yy of[TH/2,-TH/2]){const t=new THREE.Mesh(new THREE.TorusGeometry(RO-.012,.022,6,64),mRind);t.rotation.x=Math.PI/2;t.position.y=yy;spin.add(t)}
-  const inn=new THREE.Mesh(new THREE.CylinderGeometry(RI,RI,TH,48,1,true),mIn);mIn.side=THREE.BackSide;spin.add(inn);
-  {const ol=new THREE.Mesh(new THREE.CylinderGeometry(RO+.035,RO+.035,TH+.05,64,1,true),OUT);spin.add(ol);for(let i=0;i<12;i++){const a=i/12*6.283,d=part(spin,geoS,TM(0xc89a10),[.012,.012,.012],[Math.cos(a)*RO*1.002,0,Math.sin(a)*RO*1.002],0)}}
-  /* 電気：輪のふちを走る小さな火花（明滅） */const spk=[];for(let i=0;i<4;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color:0xfff4a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(.35);spin.add(s);spk.push(s)}PM.spk=spk;
+  const H=1.3,B0=.04;/* 体の高さと足もとの高さ */
+  const prof=[[0,0],[.012,.05],[.03,.07],[.05,.095],[.09,.165],[.14,.235],[.19,.29],[.24,.335],[.30,.375],[.37,.4],[.46,.408],[.55,.403],[.62,.392],[.70,.37],[.76,.345],[.81,.31],[.86,.265],[.90,.215],[.93,.165],[.95,.13],[.965,.108],[.978,.098],[.99,.07],[.997,.04],[1,0]];
+  const rAt=t=>{for(let i=0;i<prof.length-1;i++)if(t>=prof[i][0]&&t<=prof[i+1][0]){const u=(t-prof[i][0])/(prof[i+1][0]-prof[i][0]);return (prof[i][1]+(prof[i+1][1]-prof[i][1])*u)*H}return 0};
+  const pts=new THREE.CatmullRomCurve3(prof.map(([t,r])=>new THREE.Vector3(r*H,t*H,0))).getPoints(80).map(v=>new THREE.Vector2(Math.max(0,v.x),v.y));pts[0].x=0;pts[pts.length-1].x=0;
+  const lg=new THREE.LatheGeometry(pts,64);{const P=lg.attributes.position,cs=[],a=new THREE.Color(0xefbb18),b2=new THREE.Color(0xf8d334),c2=new THREE.Color(0xffe868);for(let i=0;i<P.count;i++){const y=P.getY(i)/H,x=P.getX(i),z=P.getZ(i);let c=a.clone().lerp(b2,Math.min(1,y*1.7));/* 左上前に明るみ */const k=Math.max(0,(-x*.5+z*.6)/.5)*Math.max(0,1-Math.abs(y-.72)*3);c.lerp(c2,Math.min(.45,k*.45));cs.push(c.r,c.g,c.b)}lg.setAttribute('color',new THREE.Float32BufferAttribute(cs,3))}
+  const old=bo.geometry;for(const c of [...bo.children])if(c.geometry!==old)bo.remove(c);/* 旧デザインの斑点は外す（体の形が変わるため） */bo.geometry=lg;bo.scale.set(1,1,1);bo.position.y=B0;for(const c of bo.children){if(c.geometry===old)c.geometry=lg;if(c.material===OUT){c.scale.set(1.03,1.018,1.03);c.position.y=-.012}}
+  const texPeel=cTex(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<700;i++){const cx=tr()*w,cy=tr()*h,r=.7+tr()*1.3;for(const ox of[-w,0,w]){x.fillStyle=`rgba(200,140,0,${.05+tr()*.05})`;x.beginPath();x.arc(cx+ox,cy,r,0,7);x.fill()}}});
+  const bm=f.userData.mat;bm.userData.noSp=1;/* 三面図の皮はつやなし */bm.map=texPeel;bm.bumpMap=texPeel;bm.bumpScale=.006;
+  const top=B0+H;
+  /* 茎：上のこぶから少し曲がって出る、先の丸い濃い緑の茎 */const mSt=TM(0x3f8a2a),mLf=TM(0x5aa836);mLf.emissive=new THREE.Color(0x0a1806);/* 三面図の葉は陰が浅い */
+  {const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(0,top-.03,0),new THREE.Vector3(0,top+.04,-.005),new THREE.Vector3(.03,top+.08,-.03),new THREE.Vector3(.07,top+.09,-.06)]);const g=new THREE.TubeGeometry(cv,12,.042,10,false);const st=new THREE.Mesh(g,mSt);st.castShadow=true;f.add(st);const so=new THREE.Mesh(g,OUT);so.scale.setScalar(1);st.add(so);{const og=new THREE.TubeGeometry(cv,12,.055,10,false);so.geometry=og}
+   const cap=part(f,geoS,mSt,[.044,.044,.044],[.07,top+.09,-.06],.2);const cap0=part(f,geoS,mSt,[.06,.03,.06],[0,top-.025,0],.15)}
+  /* 葉：幅の広い卵形で先がとがる。葉脈は描かない（三面図どおり）。少し反って先が垂れる */
+  {const lp=new THREE.Shape();lp.moveTo(0,0);lp.bezierCurveTo(.05,-.1,.26,-.15,.44,-.1);lp.bezierCurveTo(.54,-.07,.62,-.02,.68,.04);lp.bezierCurveTo(.56,.15,.34,.21,.16,.16);lp.bezierCurveTo(.05,.12,0,.05,0,0);
+   const g=new THREE.ExtrudeGeometry(lp,{depth:.022,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:2,curveSegments:16});g.translate(0,0,-.011);{const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i);P.setZ(i,P.getZ(i)+Math.sin(x/.66*Math.PI)*.045-x*x*.08)}g.computeVertexNormals()}
+   const pv=new THREE.Group();pv.position.set(.07,top+.09,-.06);pv.rotation.set(0,Math.PI/4,0);f.add(pv);const tilt=new THREE.Group();tilt.rotation.set(0,0,.24);tilt.scale.setScalar(1.25);pv.add(tilt);/* 左うしろ斜め上へ */
+   const lf=new THREE.Mesh(g,mLf);lf.castShadow=true;tilt.add(lf);const lo=new THREE.Mesh(g,OUT);lo.scale.set(1.025,1.06,1.4);lf.add(lo);PM.lemonLeaf=pv}
+  /* 目：三面図の目を描き写す。外側が高く内側へ下がる上のふち、暗い茶→こはく色、下に炎の形の光、上に白いつや */
+  const eyeTex=cTex(256,256,(x,w,h)=>{x.clearRect(0,0,w,h);const sh=()=>{x.beginPath();x.moveTo(44,22);x.bezierCurveTo(100,30,180,70,220,118);x.bezierCurveTo(236,180,212,240,140,248);x.bezierCurveTo(70,250,30,200,26,130);x.bezierCurveTo(24,80,30,40,44,22);x.closePath()};
+   x.save();sh();x.clip();const g=x.createLinearGradient(0,60,0,244);g.addColorStop(0,'#2b1405');g.addColorStop(.35,'#3d1c06');g.addColorStop(.62,'#7a3a0a');g.addColorStop(.85,'#b8620e');g.addColorStop(1,'#d07a10');x.fillStyle=g;x.fillRect(0,0,w,h);
+   const rg=x.createRadialGradient(128,214,4,128,200,70);rg.addColorStop(0,'rgba(255,160,20,.9)');rg.addColorStop(1,'rgba(255,120,0,0)');x.fillStyle=rg;x.fillRect(0,0,w,h);
+   /* 炎 */const fg=x.createLinearGradient(0,150,0,240);fg.addColorStop(0,'#ff9a10');fg.addColorStop(.6,'#ffc830');fg.addColorStop(1,'#fff2a0');x.fillStyle=fg;x.beginPath();x.moveTo(118,150);x.bezierCurveTo(124,172,150,180,152,204);x.bezierCurveTo(156,232,132,242,118,240);x.bezierCurveTo(96,238,88,220,94,204);x.bezierCurveTo(98,194,104,192,106,184);x.bezierCurveTo(112,192,114,198,116,200);x.bezierCurveTo(112,184,112,166,118,150);x.fill();
+   x.fillStyle='rgba(255,250,210,.95)';x.beginPath();x.moveTo(120,196);x.bezierCurveTo(132,206,136,222,124,232);x.bezierCurveTo(112,228,110,212,120,196);x.fill();x.restore();
+   x.fillStyle='#fff';x.beginPath();x.ellipse(110,118,13,24,-.1,0,7);x.fill();
+   sh();x.strokeStyle='#231004';x.lineWidth=9;x.lineJoin='round';x.stroke()});eyeTex.wrapS=eyeTex.wrapT=THREE.ClampToEdgeWrapping;eyeTex.anisotropy=4;
+  const mE=new THREE.MeshBasicMaterial({map:eyeTex,transparent:true,alphaTest:.35});HMAT.eyes=[mE];HMAT.lem=HMAT.eyes;
+  /* 体の表面にぴったり沿う曲面に貼る（横から見ても浮かない） */
+  const decal=(cx,cy,w,hh,seg)=>{const g=new THREE.PlaneGeometry(w,hh,seg,seg),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=cx+P.getX(i),y=cy+P.getY(i),r=rAt((y-B0)/H)+.006,z=Math.sqrt(Math.max(0,r*r-x*x));P.setXYZ(i,x,y,z)}g.computeVertexNormals();return g};
+  const ty=B0+.635*H,ew=.23,eh=.29,ex=.205;for(const s of[-1,1]){const g=decal(s*ex,ty,ew,eh,10);if(s>0){/* 右目は左右反転 */const U=g.attributes.uv;for(let i=0;i<U.count;i++)U.setX(i,1-U.getX(i))}const e=new THREE.Mesh(g,mE);e.renderOrder=1;f.add(e)}
+  /* 口：小さな笑い。体の表面に沿う細い弧 */{const my=B0+.565*H,pts2=[];for(let i=0;i<=16;i++){const u=i/16,x=(u-.5)*.13,y=my-Math.sin(u*Math.PI)*.035,r=rAt((y-B0)/H)+.008;pts2.push(new THREE.Vector3(x,y,Math.sqrt(r*r-x*x)))}const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2),20,.011,6,false);const mo=new THREE.Mesh(g,mFace);f.add(mo);for(const e of[0,16]){const d=part(f,geoS,mFace,[.012,.012,.012],[pts2[e].x,pts2[e].y,pts2[e].z],0)}}
+  /* 輪切りレモンの輪：外径0.68H・内径は体にそう。表は輪切りの模様（皮・白いわた・14の房・中心の白）、外周は厚い皮、角は丸い */
+  const ringY=B0+.45*H,RI=rAt(.45)+.005,RO=.72*H,TH=.12;
+  const sliceTex=cTex(512,512,(x,w,h)=>{const c=256,k=256/RO;x.fillStyle='#fff6d2';x.fillRect(0,0,w,h);x.fillStyle='#f2c01a';x.beginPath();x.arc(c,c,RO*k,0,7);x.fill();x.fillStyle='#fff6d2';x.beginPath();x.arc(c,c,(RO-.045)*k,0,7);x.fill();
+   const n=14,r0=(RI+.05)*k,r1=(RO-.11)*k,gap=.15;for(let i=0;i<n;i++){const a0=i/n*6.283+gap*.5,a1=(i+1)/n*6.283-gap*.5;const g=x.createRadialGradient(c,c,r0,c,c,r1);g.addColorStop(0,'#f8d636');g.addColorStop(1,'#f3c61c');x.fillStyle=g;x.beginPath();const rr=10;x.arc(c,c,r1,a0+.02,a1-.02);x.lineTo(c+Math.cos(a1)*r0,c+Math.sin(a1)*r0);x.arc(c,c,r0,a1-.03,a0+.03,true);x.closePath();x.lineJoin='round';x.lineWidth=8;x.strokeStyle='#f6d030';x.stroke();x.fill();
+    x.fillStyle='rgba(255,255,235,.5)';for(let q=0;q<5;q++){const a=a0+(a1-a0)*(.25+tr()*.5),r=r0+(r1-r0)*(.25+tr()*.6);x.beginPath();x.ellipse(c+Math.cos(a)*r,c+Math.sin(a)*r,5,2.4,a,0,7);x.fill()}}
+   x.fillStyle='#fff9e2';x.beginPath();x.arc(c,c,(RI+.02)*k,0,7);x.fill()});sliceTex.wrapS=sliceTex.wrapT=THREE.ClampToEdgeWrapping;sliceTex.anisotropy=4;
+  const mFace2=TM(0xffffff);mFace2.map=sliceTex;const mRind=TM(0xf4c51e),mIn=TM(0xfff4c8);
+  const sl=new THREE.Group();sl.position.y=ringY;sl.rotation.x=.22;f.add(sl);PM.slice=sl;const spin=new THREE.Group();sl.add(spin);
+  /* 断面が角の丸い長方形の回転体（外周の皮と面を一体に） */
+  {const rc=.03,pr=[];const arc=(cx,cy,a0,a1)=>{for(let i=0;i<=6;i++){const a=a0+(a1-a0)*i/6;pr.push(new THREE.Vector2(cx+Math.cos(a)*rc,cy+Math.sin(a)*rc))}};pr.push(new THREE.Vector2(RI,-TH/2));arc(RO-rc,-TH/2+rc,-Math.PI/2,0);arc(RO-rc,TH/2-rc,0,Math.PI/2);pr.push(new THREE.Vector2(RI,TH/2));
+   const rg=new THREE.LatheGeometry(pr,72),rim=new THREE.Mesh(rg,mRind);rim.castShadow=true;spin.add(rim);const ro=new THREE.Mesh(rg,OUT);ro.scale.set(1.025,1.35,1.025);spin.add(ro)}
+  for(const yy of[TH/2+.001,-TH/2-.001]){const fc=new THREE.Mesh(new THREE.RingGeometry(RI,RO-.03,96,1),mFace2);fc.rotation.x=yy>0?-Math.PI/2:Math.PI/2;fc.position.y=yy;spin.add(fc)}
+  {const inn=new THREE.Mesh(new THREE.CylinderGeometry(RI,RI,TH,64,1,true),mIn);mIn.side=THREE.DoubleSide;spin.add(inn)}
+  /* 電気：輪のふちを走る小さな火花（明滅） */const spk=[];for(let i=0;i<4;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color:0xfff4a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(.3);spin.add(s);spk.push(s)}PM.spk=spk;PM.sliceR=RO;HMAT.eyes.push(mFace2,mRind,mIn,mSt,mLf);/* 輪・茎・葉の後ろに隠れた体に、隠れた時用の影絵を出さない（輪が透けて見えないように） */
   f.userData.face=null}
  b.add(PM.lf);PM.lf.position.set(0,1.3,0);PM.lf.scale.setScalar(1.3);
  const mY1=TM(0xb4ec5c),mY2=TM(0xd6fa86),mVein=TM(0x78b83a);HMAT.leaf=[mY1,mY2];
@@ -1006,7 +1018,7 @@ const PM={g:new THREE.Group(),bd:new THREE.Group(),lf:new THREE.Group(),feet:[],
 /* ---- 状態 ---- */
 function setGrowth(n){PM.f0.visible=n<2;PM.f2.visible=n===2;PM.f3.visible=n===3;PM.g2.visible=n===1;PM.bud.visible=n<1;PM.lf.position.y=n>=2?(n===3?1.33:1.22):1.3;PM.lf.visible=n<3;/* 0.16.7：レモンフルッツは自分の茎と葉を持つ */PM.lf.scale.setScalar(n>=2?.75:1.3);$('spBtn').classList.toggle('on',n>=3)}
 PM.g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshToonMaterial)o.material.userData.ch=1});/* 0.16.7：主人公もキャラクターの印 */
-window.__heroReady=1;
+window.__heroReady=1;heroLook(!!LK.on);
 let zoomK=1,G=null,state='title',luLock=0,shakeT=0,shakeD=.3,shakeA=0,shakeX=1,shakeZ=0,saveT=0;
 /* 画面のゆれ：一方向へ短く1回だけ減衰する（ランダムに毎フレーム動かさない）。重なった時は強い方だけ。「揺れ：なし」では一切動かさない */
 function shake(dur,amp){if(!cfg.shake)return;if(shakeT>0&&shakeA*(shakeT/shakeD)>=amp)return;const a=Math.random()*6.283;shakeD=dur;shakeT=dur;shakeA=amp;shakeX=Math.cos(a);shakeZ=Math.sin(a)}
@@ -1455,7 +1467,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.16.7',b:26,date:'2026-12-07'};
+const BUILD={v:'0.16.8',b:27,date:'2026-12-08'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -1992,7 +2004,7 @@ function syncView(dt){const p=G?G.p:{x:0,z:0,fx:0,fz:1,inv:0,mv:0};const mv=p.mv
   if(Math.random()<dt*1.6)puff('g',p.x+rand(-.6,.6),by+Math.random()*.6,p.z+rand(-.6,.6),Math.random()<.5?0xfff36a:0xffffff,2,1.8,.22,.16);
   if(mv>.2&&Math.random()<dt*16){const tx=p.x-(G.p.vx||0)*.06+rand(-.35,.35),tz=p.z-(G.p.vz||0)*.06+rand(-.35,.35);puff('g',tx,.35+Math.random()*.5,tz,Math.random()<.6?0xfff36a:0xbfefff,1,.3,.35,.12,0)}
   if(mv>.2&&Math.random()<dt*2.5){const a=Math.random()*6.283;bolt(p.x,by-.2,p.z,p.x+Math.cos(a)*.9,.15,p.z+Math.sin(a)*.9,{w:.025,n:4,life:.07})}}}
- {const dn=state==='down'?1:0;PM.dn=(PM.dn||0)+(dn-(PM.dn||0))*(dt?Math.min(1,dt*6):1);PM.bd.rotation.z=PM.dn*1.1;PM.bd.position.y-=PM.dn*.3}if(PM.slice&&PM.f3.visible){const sp=PM.slice.children[0];sp.rotation.y+=dt*(1.8+mv*2.5);/* いつも回って電気をためる */if(PM.spk)PM.spk.forEach((q,i)=>{if(Math.random()<dt*3){const a=Math.random()*6.283;q.position.set(Math.cos(a)*.9,.05,Math.sin(a)*.9);q.userData.t=.16}q.userData.t=Math.max(0,(q.userData.t||0)-dt);q.material.opacity=q.userData.t>0?.9*(q.userData.t/.16):0})}if(PM.ring){PM.ring.rotation.y+=dt*(.6+mv*2);PM.ring.rotation.z=Math.sin(PM.t*.5)*.06}PM.sq=Math.max(0,(PM.sq||0)-dt);const sq=PM.sq*1.2;PM.bd.scale.set(1+(mv>.1?0:Math.sin(PM.t*.6)*.015)+sq,1-(mv>.1?Math.abs(w)*.05:Math.sin(PM.t*.6)*.02)-sq,1+sq);
+ {const dn=state==='down'?1:0;PM.dn=(PM.dn||0)+(dn-(PM.dn||0))*(dt?Math.min(1,dt*6):1);PM.bd.rotation.z=PM.dn*1.1;PM.bd.position.y-=PM.dn*.3}if(PM.slice&&PM.f3.visible){const sp=PM.slice.children[0];sp.rotation.y+=dt*(1.8+mv*2.5);/* いつも回って電気をためる */if(PM.spk)PM.spk.forEach((q,i)=>{if(Math.random()<dt*3){const a=Math.random()*6.283;q.position.set(Math.cos(a)*PM.sliceR,.05,Math.sin(a)*PM.sliceR);q.userData.t=.16}q.userData.t=Math.max(0,(q.userData.t||0)-dt);q.material.opacity=q.userData.t>0?.9*(q.userData.t/.16):0})}if(PM.ring){PM.ring.rotation.y+=dt*(.6+mv*2);PM.ring.rotation.z=Math.sin(PM.t*.5)*.06}PM.sq=Math.max(0,(PM.sq||0)-dt);const sq=PM.sq*1.2;PM.bd.scale.set(1+(mv>.1?0:Math.sin(PM.t*.6)*.015)+sq,1-(mv>.1?Math.abs(w)*.05:Math.sin(PM.t*.6)*.02)-sq,1+sq);
  {const z=PM.zf||0;if(PM.f3&&PM.f3.children[0]){PM.f3.children[0].material.emissive.setRGB(z*2.2,z*2,z*.6)}PM.zf=Math.max(0,z-dt)}PM.rc=Math.max(0,PM.rc-dt*10);PM.bd.position.z=-PM.rc*.07;PM.bd.rotation.x=mv*.12;
  PM.feet.forEach((f,i)=>{const sg=(i===0||i===3)?1:-1;f.position.z=f.userData.b[1]+sg*w*.08*mv;f.position.y=.05+Math.max(0,sg*w)*.05*mv});
  PM.lf.rotation.z=Math.sin(PM.t*.7)*.15;PM.lf.rotation.x=-mv*.35;
