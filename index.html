@@ -1087,7 +1087,7 @@ function mkNut2(){if(NUT2)return NUT2;const H=1,g=new THREE.Group(),bd=new THREE
   gg.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));if(sgn<0){const I=gg.index.array;for(let k=0;k<I.length;k+=3){const t=I[k];I[k]=I[k+1];I[k+1]=t}}gg.computeVertexNormals();
   /* 輪郭：法線の向きに少しふくらませた裏面 */const og=gg.clone(),OP=og.attributes.position,ON=og.attributes.normal;for(let i=0;i<OP.count;i++)OP.setXYZ(i,OP.getX(i)+ON.getX(i)*.013,OP.getY(i)+ON.getY(i)*.013,OP.getZ(i)+ON.getZ(i)*.013);return[gg,og]};
  mLf.vertexColors=true;mLf.color.setHex(0xffffff);mLf.side=THREE.FrontSide;mLf.map=null;
- const leaves=[];for(const s of[-1,1]){const pv=new THREE.Group();pv.position.set(0,.125,.005);pv.userData.s=s;sp2.add(pv);const tl=new THREE.Group();tl.rotation.order='ZXY';tl.rotation.set(-.72,0,s*.28);/* 外へ少し上がり、面は前寄りに */pv.add(tl);
+ const leaves=[];for(const s of[-1,1]){const pv=new THREE.Group();pv.position.set(0,.125,.005);pv.userData.s=s;sp2.add(pv);const tl=new THREE.Group();tl.rotation.order='ZXY';tl.rotation.set(.1,0,s*.28);/* 0.17.5：葉の広い面は上向き（ほんの少しだけ前へ）。外へ少し上がる */pv.add(tl);
   const[gg,og]=lfG(s);const lf=new THREE.Mesh(gg,mLf);lf.castShadow=true;tl.add(lf);const lo=new THREE.Mesh(og,OUT);lf.add(lo);leaves.push(pv)}
  g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshToonMaterial)o.material.userData.ch=1});HMAT.eyes.push(mE,mC);
  g.userData={bd,sp:sp2,leaves,t:0,rc:0,H};NUT2=g;return g}
@@ -1591,7 +1591,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.17.4',b:33,date:'2026-12-08'};
+const BUILD={v:'0.17.5',b:34,date:'2026-12-08'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
