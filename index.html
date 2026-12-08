@@ -133,6 +133,20 @@ body.fin1::after,body.fin2::after,body.fin3::after{content:'';position:fixed;ins
 .info .ic{width:22px;height:22px}
 #title{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;background:linear-gradient(90deg,#1f3312b0,#1f331200 40%,#1f331200 62%,#1f331290)}
 #title.off{display:none}
+/* 0.17.0：キャラクター図鑑 */
+#zk{position:fixed;inset:0;z-index:5;display:none;color:#2a3a1a;pointer-events:none}#zk.on{display:block}
+#zk .zkL{position:absolute;left:max(8px,env(safe-area-inset-left));top:8px;bottom:8px;width:150px;overflow-y:auto;pointer-events:auto;display:flex;flex-direction:column;gap:3px;touch-action:pan-y;padding-right:2px}
+#zk .zkL h4{margin:2px 0 0;font-size:10.5px;color:#5a6a4a}
+#zk .zkL button{flex:none;text-align:left;min-height:26px;padding:2px 8px;border-radius:10px;border:2px solid #c8d4b4;background:#ffffffd8;color:#2a3a1a;font:inherit;font-size:12.5px;font-weight:700;line-height:1.15}
+#zk .zkL button.on{border-color:#2f5a1c;background:#4f9a34;color:#fff}
+#zk .zkHd{position:absolute;top:6px;left:calc(max(8px,env(safe-area-inset-left)) + 162px);right:calc(max(8px,env(safe-area-inset-right)) + 172px);text-align:center;pointer-events:none}
+#zk .zkHd small{display:block;font-size:11px;color:#6a5a2a}#zk .zkHd b{display:block;font-size:19px;line-height:1.2}#zk .zkHd span{display:block;font-size:11px;line-height:1.3;color:#4a5a3a;max-height:2.7em;overflow:hidden}
+#zkStage{position:absolute;top:62px;bottom:6px;left:calc(max(8px,env(safe-area-inset-left)) + 158px);right:calc(max(8px,env(safe-area-inset-right)) + 168px);pointer-events:auto;touch-action:none;cursor:grab}
+#zk .zkR{position:absolute;right:max(8px,env(safe-area-inset-right));top:6px;bottom:6px;width:160px;pointer-events:auto;overflow-y:auto}
+#zk .zkR .btn{min-height:40px;margin:0 0 4px}#zk .zkR p{margin:5px 0 2px;font-size:11px;font-weight:700;color:#4a5a3a}#zk .zkR p.zkHint{font-weight:400;margin-top:8px}
+.zkSeg{display:flex;gap:3px}.zkSeg button{flex:1;min-height:32px;padding:0 2px;border-radius:9px;border:2px solid #2f5a1c;background:#fff;color:#2f5a1c;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}.zkSeg button.on{background:#4f9a34;color:#fff}
+#zkLook button{font-size:10.5px}
+body.zkOn #spBtn,body.zkOn #hud{display:none!important}
 .tbox{display:flex;gap:20px;align-items:center;justify-content:space-between;width:100%;max-width:900px}
 .logo{flex:0 1 38%;text-align:left}
 .logo h1{animation:tbob 3.6s ease-in-out infinite;transform-origin:20% 80%}@keyframes tbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1deg)}}/* 0.16.3：タイトルの待機アニメ（ひかえめ） */
@@ -401,11 +415,16 @@ body.bnr #toast{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)}
 
 <div id="title" class="safe"><div class="tbox">
  <div class="logo"><h1>ミノッタ！</h1><p>地域1 試作（6ステージ）<br>左半分をなぞって移動、右半分をなぞって照準と攻撃。<br>PC：WASDで移動、矢印キーで攻撃、Escでポーズ。</p></div>
- <div class="tbtns"><button class="btn" id="bNew"><span class="ic" data-ic="sprout"></span>はじめから</button><button class="btn sub" id="bCont"><span class="ic" data-ic="play"></span>つづきから</button><p id="contInfo" style="font-size:12px;margin:4px 0 0;text-shadow:0 1px 0 #0008"></p>
+ <div class="tbtns"><button class="btn" id="bNew"><span class="ic" data-ic="sprout"></span>はじめから</button><button class="btn sub" id="bCont"><span class="ic" data-ic="play"></span>つづきから</button><button class="btn sub" id="bZk"><span class="ic" data-ic="star"></span>キャラクター図鑑</button><p id="contInfo" style="font-size:12px;margin:4px 0 0;text-shadow:0 1px 0 #0008"></p>
  <div id="upd" style="display:none"><span id="updT">新しい版があります</span><button class="btn" id="bUpd"><span class="ic" data-ic="sprout"></span>更新</button></div></div>
  <div id="verT"></div>
 </div></div>
 
+<div id="zk"><div class="zkL" id="zkList"></div><div class="zkHd"><small id="zkTag"></small><b id="zkNm"></b><span id="zkLine"></span></div><div id="zkStage"></div>
+<div class="zkR"><button class="btn sub" id="zkBack">もどる</button><div id="zkDev"><p>向き</p><div class="zkSeg" id="zkView"><button data-v="0">正面</button><button data-v="1">側面</button><button data-v="2">背面</button></div>
+<p>動き</p><div class="zkSeg" id="zkMode"><button data-v="idle">待機</button><button data-v="move">移動</button><button data-v="atk">攻撃</button></div>
+<p>質感</p><div class="zkSeg" id="zkLook"><button data-v="1">ステージ1</button><button data-v="0">ステージ2〜6</button></div>
+<p class="zkHint">ドラッグで回す・ピンチ／ホイールで拡大</p></div></div></div>
 <div id="atkFx"></div><div id="gStart" aria-label="ゲームスタート"><div class="gsDim"></div><div class="gsFx" id="gsFx"></div><div class="gsIn"><div class="gsT" id="gsT">ゲームスタート！</div><div class="gsR" id="gsR">地域1「芽吹きの野」</div></div><div class="gsTap">タップで次へ</div></div><div class="ov safe" id="ovAtk"><div class="panel atkp" style="width:min(760px,100%)">
  <h2 class="atkHd">最初の力を選んでください<small>このランで使う基本攻撃です（ランの途中では変わりません）</small></h2>
  <div class="cards" id="atkCards"></div>
@@ -1383,6 +1402,46 @@ function galStart(){if(!G)return;hideAll();resetInput();G.gal={i:-1,gs:G.p.gs||0
 function galCut(e){const[k,v]=e;if(k==='hero'){G.p.gs=v;if(v>=2)G.p.fruit='lemon';setGrowth(v);return{id:'hero'+v,kind:'hero',tag:HTAG[v],kindN:HERO[v],ind:heroInd(v),line:HEROS[v],x:G.p.x,z:G.p.z,y:v>=3?1.25:1,sc:1.35}}const t=v,boss=/boss$/.test(t),fin=t==='fboss';return{id:'foe_'+t,kind:boss?'boss':'foe',tag:fin?'最終戦':boss?'中ボス出現':(ET[t].strong?'はじめて出会う 大型の敵':'はじめて出会う敵'),kindN:ET[t].name,ind:'',line:FOEL[t]||'',y:boss?1.4:.6,ref:t,sc:boss?(fin?3.9:3.4):Math.max(.9,(ET[t].r||.5)*1.6)}}
 function galNext(d){const g=G.gal;if(!g)return;cutBack();g.i+=d;if(g.i>=GAL.length||g.i<0)return galEnd();const c=galCut(GAL[g.i]);G.cut=Object.assign({t:0,gal:1,prev:g.prev},c);state='cutin';showCut(G.cut);$('galN').textContent=`${g.i+1} / ${GAL.length}`}
 function galEnd(){const g=G.gal;if(!g)return;cutBack();G.gal=null;G.cut=null;G.p.gs=g.gs;G.p.fruit=g.fr;setGrowth(g.gs);$('cutin').className='';document.body.classList.remove('cutting','galm');state='play';pause()}
+/* ---- 0.17.0：キャラクター図鑑（タイトルから）。ゲームと同じ作り方の模型・同じ動きの処理をそのまま使うので、
+   ここで直した見た目はゲーム全体にもそのまま出る。確認用の操作（向き・動き・質感）は #zkDev にまとめてあり、ZK_DEV=false で隠せる。
+   ゲームのデータ（中断データ・設定・既読）は読み書きしない ---- */
+const ZK_DEV=true;
+const ZKL=[['hero',0],['hero',1],['hero',2],['hero',3],['foe','basic'],['foe','tank'],['foe','charger'],['foe','thrower'],['foe','thief'],['foe','boss'],['foe','fboss']];
+let ZK=null;const ZC=new THREE.PerspectiveCamera(28,1,.05,200);
+const zkBg=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,150,10,128,150,200);g.addColorStop(0,'#fbf8ee');g.addColorStop(.6,'#eef0e2');g.addColorStop(1,'#d6dcc8');x.fillStyle=g;x.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);return t})();
+const zkName=e=>e[0]==='hero'?HERO[e[1]]:ET[e[1]==='fboss'?'boss':e[1]]&&(e[1]==='fboss'?'ネグサレノヌシ':ET[e[1]].name);
+function zkOpen(){if(state!=='title'||ZK)return;const g=newRun();g.p.fx=0;g.p.fz=1;ZK={i:0,yaw:.5,pitch:.14,zoom:1,mode:'idle',ac:0,at:0,en:null,G:g,lk:!!LK.on,look:true};
+ state='zukan';resetInput();document.body.classList.add('zkOn');$('title').classList.add('off');$('zk').classList.add('on');$('zkDev').style.display=ZK_DEV?'':'none';
+ $('zkList').innerHTML=ZKL.map((e,i)=>(i===0?'<h4>主人公</h4>':i===4?'<h4>敵</h4>':i===9?'<h4>ボス</h4>':'')+`<button data-i="${i}">${zkName(e)}</button>`).join('');
+ applyLook(true);zkSeg();zkPick(0)}
+function zkClose(){const Z=ZK;if(!Z)return;cutBack();for(const f of Z.G.vfx)if(f.m.parent)f.m.parent.remove(f.m);ZK=null;setGrowth(0);PM.slice&&PM.slice.rotation.set(0,0,0);applyLook(Z.lk);
+ document.body.classList.remove('zkOn');$('zk').classList.remove('on');$('title').classList.remove('off');state='title';resetInput();refreshTitle()}
+function zkPick(i){const Z=ZK;if(!Z)return;cutBack();for(const f of Z.G.vfx)if(f.m.parent)f.m.parent.remove(f.m);Z.G.vfx.length=0;Z.en=null;Z.i=i;Z.ac=0;const[k,v]=ZKL[i];let c;
+ if(k==='hero'){Z.G.p.gs=v;Z.G.p.fruit='lemon';setGrowth(v);PM.slice&&PM.slice.rotation.set(0,0,0);c={kind:'hero'};$('zkTag').textContent=HTAG[v]+(v>=2?'・レモリン':'');$('zkLine').textContent=HEROS[v]}
+ else{const fin=v==='fboss',e=mkEnemy(fin?'boss':v,0,0);S.remove(e.m);if(e.ring)S.remove(e.ring);if(fin){finDeco(e);e.final=1}Z.en=e;c={kind:/boss$/.test(v)?'boss':'foe',en:e,ref:v};$('zkTag').textContent=fin?'最終ボス':v==='boss'?'中ボス':ET[v].strong?'大型の敵':'敵';$('zkLine').textContent=FOEL[v]||''}
+ $('zkNm').textContent=zkName(ZKL[i]);cutPut(c);const sv=cutSub;if(!sv)return;sv.obj.rotation.set(0,0,0);sv.hm=0;sv.wm=0;CS.background=zkBg;
+ for(const b of $('zkList').querySelectorAll('button'))b.classList.toggle('on',+b.dataset.i===i);zkSeg()}
+function zkSeg(){const Z=ZK;if(!Z)return;const y=((Z.yaw%6.283)+6.283)%6.283,vw=y<.4||y>5.88?0:Math.abs(y-1.571)<.4?1:Math.abs(y-3.1416)<.4?2:-1;
+ for(const b of $('zkView').children)b.classList.toggle('on',+b.dataset.v===vw);for(const b of $('zkMode').children)b.classList.toggle('on',b.dataset.v===Z.mode);for(const b of $('zkLook').children)b.classList.toggle('on',+b.dataset.v===(Z.look?1:0))}
+/* 攻撃の動き：ゲームの敵と同じ状態（ため→攻撃→戻り）をくり返す */
+function zkFoeSt(e,dt){const Z=ZK,T=e.T,t=e.type;if(Z.mode==='move'){e.st='chase';return}if(Z.mode==='idle'){e.st=T.ai?'idle':'rec';e.t=0;return}Z.ac+=dt;
+ if(t==='basic'||t==='tank'){const W=T.wind,Rc=T.rec,c=Z.ac%(W+Rc+.5);if(c<W){e.st='wind';e.t=W-c}else if(c<W+Rc){e.st='rec';e.t=Rc-(c-W)}else{e.st='rec';e.t=0}}
+ else if(t==='charger'){const c=Z.ac%2.3;if(c<1.2){e.st='wind';e.t=1.2-c}else if(c<1.7){e.st='dash';e.t=0}else e.st='idle'}
+ else if(t==='thrower'){const c=Z.ac%1.8;if(c<1){e.st='wind';e.t=1-c}else e.st='idle'}
+ else if(t==='boss'){const c=Z.ac%2.4;if(c<1.1){e.st='windC';e.t=1.1-c}else if(c<1.7){e.st='dashC';e.t=0}else e.st='idle'}
+ else e.st='chase'/* カッサラは攻撃せず逃げるだけ */}
+function zkTick(dt){const Z=ZK,v=cutSub;if(!Z||!v)return;resetInput();const g0=G;G=Z.G;try{G.time+=dt;G.p.mv=Z.mode==='move'?1:0;
+ if(Z.en){zkFoeSt(Z.en,dt);animEnemy(Z.en,dt)}
+ else{if(Z.mode==='atk'){Z.at-=dt;if(Z.at<=0){PM.rc=1;Z.at=.3}}
+  C.position.copy(ZC.position).sub(v.obj.position).divideScalar(v.obj.scale.x||1);const n0=G.vfx.length;syncView(dt);/* 体のまわりの電気は模型の子にして一緒に写す */for(let i=n0;i<G.vfx.length;i++){const f=G.vfx[i];S.remove(f.m);v.obj.add(f.m)}
+  v.obj.position.copy(v.base);v.obj.rotation.set(0,0,0);v.obj.visible=true}
+ for(let i=G.vfx.length-1;i>=0;i--){const f=G.vfx[i];f.t+=dt;const k=f.t/f.d;if(f.upd)f.upd(f.m,k);if(k>=1){if(f.m.parent)f.m.parent.remove(f.m);f.m.traverse(o=>{if(o.material&&o.userData.own)o.material.dispose();if(o.geometry&&o.userData.ownG)o.geometry.dispose()});G.vfx.splice(i,1)}}
+ }finally{G=g0}}
+function zkRender(){const Z=ZK,v=cutSub;if(!Z||!v)return;const r=$('zkStage').getBoundingClientRect(),cw=innerWidth,ch=innerHeight;if(r.width<10)return;
+ const o=v.obj;{const bb=cutBox(o);v.hm=Math.max(v.hm||0,bb.max.y);v.wm=Math.max(v.wm||0,bb.max.x-bb.min.x,bb.max.z-bb.min.z)}
+ const H=Math.max(v.h,v.hm),W=Math.max(v.w,v.wm),asp=cw/ch,th=Math.tan(ZC.fov*Math.PI/360),d=Math.max((H*1.32/2)/(th*r.height/ch),(W*1.22/2)/(th*asp*r.width/cw))/Z.zoom;
+ const ty=H*.48,cp=Math.cos(Z.pitch);ZC.aspect=asp;ZC.position.set(Math.sin(Z.yaw)*cp*d,ty+Math.sin(Z.pitch)*d,Math.cos(Z.yaw)*cp*d);ZC.lookAt(0,ty,0);
+ ZC.setViewOffset(cw,ch,cw/2-(r.left+r.width/2),ch/2-(r.top+r.height/2),cw,ch);ZC.updateProjectionMatrix();R.setViewport(0,0,cw,ch);R.render(CS,ZC)}
 function showCut(c){cutPut(c);const el=$('cutin');el.className='on '+c.kind;el.querySelector('.tag').textContent=c.tag;el.querySelector('.kind b').textContent=c.kindN;const ind=el.querySelector('.ind');ind.style.display=c.ind?'':'none';ind.querySelector('b').textContent=c.ind||'';el.querySelector('.line').textContent=c.line;void el.offsetWidth;el.classList.add('go');document.body.classList.add('cutting');se(c.kind==='boss'?'warnBig':c.kind==='hero'?'level':'warn');if(c.kind==='boss'){shake(.45,.18)}}
 function endCut(){if(state!=='cutin')return;const c=G.cut;if(c&&c.gal){galNext(1);return}cutBack();if(G.cutQ&&G.cutQ.length){const n=G.cutQ.shift();G.cut=Object.assign({t:0},n);G.cut.prev=c.prev;showCut(G.cut);return}G.cut=null;$('cutin').className='';document.body.classList.remove('cutting');state=c.prev==='play'||c.prev==='resuming'?'play':c.prev;if(state==='play'){G.p.inv=Math.max(G.p.inv,.4);G.safe=Math.max(G.safe||0,.6)}}
 function heroIntro(){const n=G.p.gs||0;startCut({id:'hero'+n+(n>=2?G.p.fruit||'':''),kind:'hero',tag:HTAG[n],kindN:HERO[n],ind:heroInd(n),line:HEROS[n],x:G.p.x,z:G.p.z,y:G.p.gs>=3?1.25:1,sc:1.35})}
@@ -1467,7 +1526,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.16.9',b:28,date:'2026-12-08'};
+const BUILD={v:'0.17.0',b:29,date:'2026-12-08'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -2077,7 +2136,7 @@ function titleIdle(dt){if(document.hidden)return;const hx=PM.g.position.x,hz=PM.
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(state==='title')titleIdle(dt);if(SPL&&(state!=='play'||!G||G.p.life<=0))sprayOff(false);else sprayTick(dt);/* 0.16.2：持続音は攻撃終了・一時停止・ダウン・リトライ・クリア・画面切替で必ず止める */if(state==='cutin')resetInput();/* カットイン中は移動・照準の入力を受けない */
  if(state==='lvpre'&&G.lvp)lvPreTick(dt);if(state==='cutin'){G.cut.t+=dt;$('cutin').classList.toggle('ready',G.cut.t>.45)}/* 自動では閉じない。タップで次へ */
  if(state==='play'){const d0=HS>0?dt*.12:dt;HS=Math.max(0,HS-dt);update(d0);for(let k=1;k<(window.__qaSpeed|0)&&state==='play';k++)update(.05)}else if(state==='resuming'){G.rt-=dt;if(G.rt<=0){state='play';G.p.inv=Math.max(G.p.inv,.35)}}
- if(G&&state!=='title')hud();syncView(state==='play'||state==='title'||state==='resuming'||state==='cutin'||state==='lvpre'||state==='gstart'?dt:0);if(state==='gstart')gsTick(dt);timeU.value=now/1000;R.render(S,C);cutRender(dt);drawUI(state==='play'?dt:0);perf(dt);requestAnimationFrame(loop)}
+ if(G&&state!=='title')hud();if(state==='zukan'){timeU.value=now/1000;zkTick(dt);zkRender()}else{syncView(state==='play'||state==='title'||state==='resuming'||state==='cutin'||state==='lvpre'||state==='gstart'?dt:0);if(state==='gstart')gsTick(dt);timeU.value=now/1000;R.render(S,C);cutRender(dt)}drawUI(state==='play'?dt:0);perf(dt);requestAnimationFrame(loop)}
 /* iPhoneで画面下に背景色の帯が出ないよう、表示中の高さ（px）を画面・描画面・HUDにそのまま入れる。
    ホーム画面から開いたときやツールバーの出入りで100%の高さが実際より短くなることがあるため */
 function fitVH(){const h=innerHeight,w=innerWidth;for(const el of [document.documentElement,document.body,$('cv'),$('ui'),$('hud')]){if(!el)continue;el.style.height=h+'px';el.style.width=w+'px'}return h}
@@ -2093,7 +2152,15 @@ function confirmBox(t,b,yes){$('cfT').textContent=t;$('cfB').textContent=b;confi
 on('cfNo',()=>hide('ovConfirm'));on('cfYes',()=>{hide('ovConfirm');confirmBox.yes&&confirmBox.yes()});
 function fs(){const d=document.documentElement;try{const r=(d.requestFullscreen||d.webkitRequestFullscreen);if(r&&!document.fullscreenElement){const x=r.call(d);if(x&&x.catch)x.catch(()=>{})}}catch(e){}}
 on('bNew',()=>{fs();if(store.get(SAVE))confirmBox('はじめから遊びますか？','中断データは上書きされます。',newGame);else newGame()});
-on('bCont',()=>{fs();restore()});on('bUpd',()=>{$('bUpd').disabled=true;$('updT').textContent='更新しています…';doUpdate(updInfo)});
+on('bCont',()=>{fs();restore()});on('bZk',()=>{fs();zkOpen()});on('zkBack',zkClose);
+$('zkList').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&ZK)zkPick(+b.dataset.i)});
+$('zkView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;ZK.yaw=[0,Math.PI/2,Math.PI][+b.dataset.v];ZK.pitch=.06;zkSeg()});
+$('zkMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;ZK.mode=b.dataset.v;ZK.ac=0;zkSeg()});
+$('zkLook').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;ZK.look=b.dataset.v==='1';applyLook(ZK.look);zkSeg()});
+{const st=$('zkStage'),P=new Map();let pd=0;st.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{st.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
+ st.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!ZK||!q)return;e.preventDefault();if(P.size===1){ZK.yaw-=(e.clientX-q.x)*.012;ZK.pitch=clamp(ZK.pitch+(e.clientY-q.y)*.008,-.3,1.2);zkSeg()}q.x=e.clientX;q.y=e.clientY;if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)ZK.zoom=clamp(ZK.zoom*d/pd,.6,3.5);pd=d}});
+ const up=e=>{P.delete(e.pointerId);pd=0};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ st.addEventListener('wheel',e=>{e.preventDefault();if(ZK)ZK.zoom=clamp(ZK.zoom*Math.exp(-e.deltaY*.0015),.6,3.5)},{passive:false})}on('bUpd',()=>{$('bUpd').disabled=true;$('updT').textContent='更新しています…';doUpdate(updInfo)});
 /* 0.16.5：押した瞬間（指が触れた時）に止める。移動・攻撃・必殺技より先に受け取り、スティックには渡さない。続けて押しても1回だけ */$('pauseBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const b=$('pauseBtn');b.classList.add('pr');setTimeout(()=>b.classList.remove('pr'),160);if(performance.now()-(b._t||0)<350)return;b._t=performance.now();if(live()){se('pick');pause()}},{capture:true,passive:false});on('pauseBtn',e=>{if(performance.now()-($('pauseBtn')._t||0)>600)pause()});on('pCont',resume);
 function sub(t,html){$('psT').textContent=t;$('psB').innerHTML=html;$('pMain').style.display='none';$('pSub').style.display='';$('pSub').parentElement.classList.add('subm');$('psB').scrollTop=0}
 on('pBack',()=>{$('pMain').style.display='';$('pSub').style.display='none';$('pSub').parentElement.classList.remove('subm')});
@@ -2127,7 +2194,7 @@ $('mainSk').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagat
 $('spBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!castSpecial()&&G&&G.p.gs>=3){const b=$('spBtn');b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
 on('rTitle',toTitle);
 
-window.minotta={applyLook,LK,get LOOK(){return LOOK},gsNext,openStart,get GS(){return GS},setGrowth,setupStage,mkSpawn,finDeco,rootWarn,STU,get S(){return S},/* 0.16.2 SE */get AC(){return AC},unlockAudio,se,SEGAP,get VOX(){return VOX},VMAX,get SPL(){return SPL},stopLoops,get seLog(){return seLog},set seLog(v){seLog=v},get CUTPOSE(){return CUTPOSE},LINE,get CGL(){return CGL},sr,startWave,cutBox,get cutSub(){return cutSub},CS,CC,noEn,mkOrb,elec,zapE,ZAP,occBy,get OBSL(){return OBS.length},get shk(){return{t:shakeT,a:shakeA}},shake,stageHoles,get HOK(){return HOK},TOT,selAtk,goAtk,finalWin,holeBits,HG,boom,get cfg(){return cfg},openLevelUp,rsText,needExp,get sprayG(){return sprayG},AX,AZ,freeAt,startCut,endCut,heroIntro,foeIntro,lemonTest,castSpecial,pickAtk,ripen,ATK,get FORM(){return FORM},get hurt(){return hurtPlayer},stickZones,get C(){return C},R,get G(){return G},get state(){return state},S,newGame,retry,save,restore,hurtPlayer,choose,stageClear,banner,startStage,PM,mkEnemy,OBS,SP,UPS,ET,ICONS,STAGES,BUILD,get update(){return update}};
+window.minotta={applyLook,LK,get LOOK(){return LOOK},gsNext,openStart,get GS(){return GS},setGrowth,setupStage,mkSpawn,finDeco,rootWarn,STU,get S(){return S},/* 0.16.2 SE */get AC(){return AC},unlockAudio,se,SEGAP,get VOX(){return VOX},VMAX,get SPL(){return SPL},stopLoops,get seLog(){return seLog},set seLog(v){seLog=v},get CUTPOSE(){return CUTPOSE},LINE,get CGL(){return CGL},sr,startWave,cutBox,get cutSub(){return cutSub},CS,CC,noEn,mkOrb,elec,zapE,ZAP,occBy,get OBSL(){return OBS.length},get shk(){return{t:shakeT,a:shakeA}},shake,stageHoles,get HOK(){return HOK},TOT,selAtk,goAtk,finalWin,holeBits,HG,boom,get cfg(){return cfg},openLevelUp,rsText,needExp,get sprayG(){return sprayG},AX,AZ,freeAt,startCut,endCut,heroIntro,foeIntro,lemonTest,castSpecial,pickAtk,ripen,ATK,get FORM(){return FORM},get hurt(){return hurtPlayer},stickZones,get C(){return C},R,get G(){return G},get state(){return state},S,newGame,retry,save,restore,hurtPlayer,choose,stageClear,banner,startStage,PM,mkEnemy,OBS,SP,UPS,ET,ICONS,STAGES,BUILD,get update(){return update},zk:{open:()=>zkOpen(),close:()=>zkClose(),pick:i=>zkPick(i),get Z(){return ZK},get sub(){return cutSub},L:ZKL}};
 for(const el of document.querySelectorAll('.ov,#title'))jbify(el);jbWatch();resize();refreshTitle();titleVersionCheck();requestAnimationFrame(loop);
 }
 </script>
