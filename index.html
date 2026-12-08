@@ -989,7 +989,7 @@ const PM={g:new THREE.Group(),bd:new THREE.Group(),lf:new THREE.Group(),feet:[],
     x.fillStyle='rgba(255,255,235,.5)';for(let q=0;q<5;q++){const a=a0+(a1-a0)*(.25+tr()*.5),r=r0+(r1-r0)*(.25+tr()*.6);x.beginPath();x.ellipse(c+Math.cos(a)*r,c+Math.sin(a)*r,5,2.4,a,0,7);x.fill()}}
    x.fillStyle='#fff9e2';x.beginPath();x.arc(c,c,(RI+.02)*k,0,7);x.fill()});sliceTex.wrapS=sliceTex.wrapT=THREE.ClampToEdgeWrapping;sliceTex.anisotropy=4;
   const mFace2=TM(0xffffff);mFace2.map=sliceTex;const mRind=TM(0xf4c51e),mIn=TM(0xfff4c8);
-  const sl=new THREE.Group();sl.position.y=ringY;sl.rotation.x=.22;f.add(sl);PM.slice=sl;const spin=new THREE.Group();sl.add(spin);
+  const sl=new THREE.Group();sl.position.y=ringY;sl.rotation.x=0;f.add(sl);PM.slice=sl;const spin=new THREE.Group();sl.add(spin);
   /* 断面が角の丸い長方形の回転体（外周の皮と面を一体に） */
   {const rc=.03,pr=[];const arc=(cx,cy,a0,a1)=>{for(let i=0;i<=6;i++){const a=a0+(a1-a0)*i/6;pr.push(new THREE.Vector2(cx+Math.cos(a)*rc,cy+Math.sin(a)*rc))}};pr.push(new THREE.Vector2(RI,-TH/2));arc(RO-rc,-TH/2+rc,-Math.PI/2,0);arc(RO-rc,TH/2-rc,0,Math.PI/2);pr.push(new THREE.Vector2(RI,TH/2));
    const rg=new THREE.LatheGeometry(pr,72),rim=new THREE.Mesh(rg,mRind);rim.castShadow=true;spin.add(rim);const ro=new THREE.Mesh(rg,OUT);ro.scale.set(1.025,1.35,1.025);spin.add(ro)}
@@ -1467,7 +1467,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.16.8',b:27,date:'2026-12-08'};
+const BUILD={v:'0.16.9',b:28,date:'2026-12-08'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -2004,7 +2004,7 @@ function syncView(dt){const p=G?G.p:{x:0,z:0,fx:0,fz:1,inv:0,mv:0};const mv=p.mv
   if(Math.random()<dt*1.6)puff('g',p.x+rand(-.6,.6),by+Math.random()*.6,p.z+rand(-.6,.6),Math.random()<.5?0xfff36a:0xffffff,2,1.8,.22,.16);
   if(mv>.2&&Math.random()<dt*16){const tx=p.x-(G.p.vx||0)*.06+rand(-.35,.35),tz=p.z-(G.p.vz||0)*.06+rand(-.35,.35);puff('g',tx,.35+Math.random()*.5,tz,Math.random()<.6?0xfff36a:0xbfefff,1,.3,.35,.12,0)}
   if(mv>.2&&Math.random()<dt*2.5){const a=Math.random()*6.283;bolt(p.x,by-.2,p.z,p.x+Math.cos(a)*.9,.15,p.z+Math.sin(a)*.9,{w:.025,n:4,life:.07})}}}
- {const dn=state==='down'?1:0;PM.dn=(PM.dn||0)+(dn-(PM.dn||0))*(dt?Math.min(1,dt*6):1);PM.bd.rotation.z=PM.dn*1.1;PM.bd.position.y-=PM.dn*.3}if(PM.slice&&PM.f3.visible){const sp=PM.slice.children[0];sp.rotation.y+=dt*(1.8+mv*2.5);/* いつも回って電気をためる */if(PM.spk)PM.spk.forEach((q,i)=>{if(Math.random()<dt*3){const a=Math.random()*6.283;q.position.set(Math.cos(a)*PM.sliceR,.05,Math.sin(a)*PM.sliceR);q.userData.t=.16}q.userData.t=Math.max(0,(q.userData.t||0)-dt);q.material.opacity=q.userData.t>0?.9*(q.userData.t/.16):0})}if(PM.ring){PM.ring.rotation.y+=dt*(.6+mv*2);PM.ring.rotation.z=Math.sin(PM.t*.5)*.06}PM.sq=Math.max(0,(PM.sq||0)-dt);const sq=PM.sq*1.2;PM.bd.scale.set(1+(mv>.1?0:Math.sin(PM.t*.6)*.015)+sq,1-(mv>.1?Math.abs(w)*.05:Math.sin(PM.t*.6)*.02)-sq,1+sq);
+ {const dn=state==='down'?1:0;PM.dn=(PM.dn||0)+(dn-(PM.dn||0))*(dt?Math.min(1,dt*6):1);PM.bd.rotation.z=PM.dn*1.1;PM.bd.position.y-=PM.dn*.3}if(PM.slice&&PM.f3.visible){const sp=PM.slice.children[0];sp.rotation.y+=dt*(1.8+mv*2.5);/* いつも回って電気をためる */{const tg=.3*Math.min(1,mv);/* 止まると水平、進むと前へ傾く（173指定） */PM.slice.rotation.x+=(tg-PM.slice.rotation.x)*Math.min(1,dt*5)}if(PM.spk)PM.spk.forEach((q,i)=>{if(Math.random()<dt*3){const a=Math.random()*6.283;q.position.set(Math.cos(a)*PM.sliceR,.05,Math.sin(a)*PM.sliceR);q.userData.t=.16}q.userData.t=Math.max(0,(q.userData.t||0)-dt);q.material.opacity=q.userData.t>0?.9*(q.userData.t/.16):0})}if(PM.ring){PM.ring.rotation.y+=dt*(.6+mv*2);PM.ring.rotation.z=Math.sin(PM.t*.5)*.06}PM.sq=Math.max(0,(PM.sq||0)-dt);const sq=PM.sq*1.2;PM.bd.scale.set(1+(mv>.1?0:Math.sin(PM.t*.6)*.015)+sq,1-(mv>.1?Math.abs(w)*.05:Math.sin(PM.t*.6)*.02)-sq,1+sq);
  {const z=PM.zf||0;if(PM.f3&&PM.f3.children[0]){PM.f3.children[0].material.emissive.setRGB(z*2.2,z*2,z*.6)}PM.zf=Math.max(0,z-dt)}PM.rc=Math.max(0,PM.rc-dt*10);PM.bd.position.z=-PM.rc*.07;PM.bd.rotation.x=mv*.12;
  PM.feet.forEach((f,i)=>{const sg=(i===0||i===3)?1:-1;f.position.z=f.userData.b[1]+sg*w*.08*mv;f.position.y=.05+Math.max(0,sg*w)*.05*mv});
  PM.lf.rotation.z=Math.sin(PM.t*.7)*.15;PM.lf.rotation.x=-mv*.35;
