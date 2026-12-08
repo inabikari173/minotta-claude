@@ -1052,7 +1052,7 @@ function mkNut2(){if(NUT2)return NUT2;const H=1,g=new THREE.Group(),bd=new THREE
  /* 殻のふちの高さ（θ=0が正面）。くぼみ：正面0°（深いV）・±50°・±100°・±150° */
  const CU=[[0,.17],[90,.42],[150,.43],[210,.43],[270,.42],[360,.17]];
  const edge=th=>{let d=((th*180/Math.PI)%360+360)%360;for(let i=0;i<CU.length-1;i++)if(d>=CU[i][0]&&d<=CU[i+1][0]){const u=(d-CU[i][0])/(CU[i+1][0]-CU[i][0]),a=CU[i][1],b=CU[i+1][1],front=i===0||i===CU.length-2;return a+(b-a)*u+(front?.14:.08)*Math.pow(Math.sin(u*Math.PI),.8)}return .45};
- const NA=144,NV=30,K=1.032,shellG=new THREE.BufferGeometry(),sp=[],suv=[],sc=[],six=[];const cA=new THREE.Color(0xdc9a4c),cB=new THREE.Color(0xf0b466),cH=new THREE.Color(0xf8cc88);
+ const NA=144,NV=30,K=1.07,shellG=new THREE.BufferGeometry(),sp=[],suv=[],sc=[],six=[];const cA=new THREE.Color(0xdc9a4c),cB=new THREE.Color(0xf0b466),cH=new THREE.Color(0xf8cc88);
  for(let i=0;i<=NA;i++){const th=i/NA*Math.PI*2,h=edge(th);for(let j=0;j<=NV;j++){const t=h*j/NV,r=rAt(t)*K;const x=Math.sin(th)*r,z=Math.cos(th)*r;sp.push(x,t*H,z);suv.push(i/NA*4,t);const c=cA.clone().lerp(cB,Math.min(1,t/.35));/* 左上前に明るみ */const k=Math.max(0,(-Math.sin(th)*.4+Math.cos(th)*.7))*Math.max(0,1-Math.abs(t-.3)*3);c.lerp(cH,Math.min(.35,k*.35));sc.push(c.r,c.g,c.b)}}
  for(let i=0;i<NA;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1;six.push(a,b,a+1,b,b+1,a+1)}
  shellG.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));shellG.setAttribute('uv',new THREE.Float32BufferAttribute(suv,2));shellG.setAttribute('color',new THREE.Float32BufferAttribute(sc,3));shellG.setIndex(six);shellG.computeVertexNormals();
@@ -1060,7 +1060,7 @@ function mkNut2(){if(NUT2)return NUT2;const H=1,g=new THREE.Group(),bd=new THREE
  const texShell=cTex(256,128,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<70;i++){const px=tr()*w,py=tr()*h*.3,l=h*(.4+tr()*.7);x.strokeStyle=`rgba(120,60,12,${.04+tr()*.06})`;x.lineWidth=1+tr()*2;x.beginPath();x.moveTo(px,py);x.bezierCurveTo(px+(tr()-.5)*6,py+l*.3,px+(tr()-.5)*6,py+l*.7,px+(tr()-.5)*4,py+l);x.stroke()}/* 縦の筋（硬い殻の繊維） */for(let i=0;i<40;i++){const px=tr()*w,py=tr()*h,l=8+tr()*20;x.strokeStyle=`rgba(255,235,190,${.08+tr()*.08})`;x.lineWidth=.8;x.beginPath();x.moveTo(px,py);x.lineTo(px+(tr()-.5)*2,py+l);x.stroke()}/* 明るい筋 */for(let i=0;i<160;i++){x.fillStyle=`rgba(110,55,10,${.05+tr()*.06})`;x.beginPath();x.arc(tr()*w,tr()*h,.6+tr()*1.2,0,7);x.fill()}});texShell.wrapS=texShell.wrapT=THREE.RepeatWrapping;
  const mShell=TM(0xffffff);mShell.vertexColors=true;mShell.map=texShell;mShell.bumpMap=texShell;mShell.bumpScale=.009;mShell.side=THREE.DoubleSide;const shell=new THREE.Mesh(shellG,mShell);shell.castShadow=true;bd.add(shell);{const o=new THREE.Mesh(shellG,OUT);o.scale.set(1.032,1.015,1.032);o.position.y=-.01;shell.add(o)}
  /* 殻の厚み：ふちに沿った細い帯（上から見ると殻のふちが見える）。濃い茶色の線にもなる */
- {const rp=[],ri=[];for(let i=0;i<=NA;i++){const th=i/NA*Math.PI*2,h=edge(th),r=rAt(h);for(const [k,dy] of [[.985,0],[K+.012,0],[K+.012,-.022]]){rp.push(Math.sin(th)*r*k,h*H+dy,Math.cos(th)*r*k)}}
+ {const rp=[],ri=[];for(let i=0;i<=NA;i++){const th=i/NA*Math.PI*2,h=edge(th),r=rAt(h);for(const [k,dy] of [[.99,0],[K+.01,-.004],[K+.016,-.03]]){rp.push(Math.sin(th)*r*k,h*H+dy,Math.cos(th)*r*k)}}
   for(let i=0;i<NA;i++)for(let j=0;j<2;j++){const a=i*3+j,b=a+3;ri.push(a,b,a+1,b,b+1,a+1)}const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));rg.setIndex(ri);rg.computeVertexNormals();const rim=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({color:0x8a4a1c,side:THREE.DoubleSide}));bd.add(rim)}
  /* 顔（体の表面に沿わせて貼る） */
  const decal=(cx,ty,w,hh,seg,lift)=>{const gg=new THREE.PlaneGeometry(w,hh,seg,seg),P=gg.attributes.position;for(let i=0;i<P.count;i++){const x=cx+P.getX(i),y=ty*H+P.getY(i),r=rAt(y/H)+(lift||.006),z=Math.sqrt(Math.max(0,r*r-x*x));P.setXYZ(i,x,y,z)}gg.computeVertexNormals();return gg};
@@ -1080,7 +1080,7 @@ function mkNut2(){if(NUT2)return NUT2;const H=1,g=new THREE.Group(),bd=new THREE
  const lfTex=cTex(128,96,(x,w,h)=>{x.fillStyle='#d4e23c';x.fillRect(0,0,w,h);const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,200,.25)');gr.addColorStop(1,'rgba(90,140,0,.18)');x.fillStyle=gr;x.fillRect(0,0,w,h);x.strokeStyle='#4f7a0c';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(w*.3,h*.48);x.quadraticCurveTo(w*.55,h*.36,w*.8,h*.5);x.stroke()});
  mLf.map=lfTex;const lp=new THREE.Shape();const L=.42,Wd=.15;lp.moveTo(0,0);lp.bezierCurveTo(.06,Wd*.9,.24,Wd*1.25,.34,Wd*.8);lp.bezierCurveTo(.4,Wd*.45,.43,Wd*.1,L,0);lp.bezierCurveTo(.43,-Wd*.12,.4,-Wd*.5,.34,-Wd*.8);lp.bezierCurveTo(.24,-Wd*1.25,.06,-Wd*.9,0,0);
  const lg=new THREE.ExtrudeGeometry(lp,{depth:.03,bevelEnabled:true,bevelThickness:.014,bevelSize:.01,bevelSegments:2,curveSegments:18});lg.translate(0,0,-.015);{const P=lg.attributes.position,U=lg.attributes.uv;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i);U.setXY(i,x/L,(y+Wd*1.25)/(Wd*2.5));/* 少し反って、ふちが上がる */P.setZ(i,P.getZ(i)+y*y*2.2+Math.sin(x/L*Math.PI)*.02)}lg.computeVertexNormals()}
- const leaves=[];for(const s of[-1,1]){const pv=new THREE.Group();pv.position.set(0,.13,.005);pv.rotation.set(0,s<0?Math.PI:0,0);sp2.add(pv);const tl=new THREE.Group();tl.rotation.order='ZXY';tl.rotation.set(-.8,0,.24);pv.add(tl);/* 正面と上の両方から葉の面が見える向き */const lf=new THREE.Mesh(lg,mLf);lf.castShadow=true;tl.add(lf);const lo=new THREE.Mesh(lg,OUT);lo.scale.set(1.035,1.08,1.12);lf.add(lo);leaves.push(pv)}
+ const leaves=[];for(const s of[-1,1]){const pv=new THREE.Group();pv.position.set(0,.13,.005);pv.rotation.set(0,s<0?Math.PI:0,0);sp2.add(pv);const tl=new THREE.Group();tl.rotation.order='ZXY';tl.rotation.set(s<0?.8:-.8,0,.24);/* 左右とも同じ向き（前寄り）に面を向ける。ねじらない */pv.add(tl);/* 正面と上の両方から葉の面が見える向き */const lf=new THREE.Mesh(lg,mLf);lf.castShadow=true;tl.add(lf);const lo=new THREE.Mesh(lg,OUT);lo.scale.set(1.035,1.08,1.12);lf.add(lo);leaves.push(pv)}
  g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshToonMaterial)o.material.userData.ch=1});HMAT.eyes.push(mE,mC);
  g.userData={bd,sp:sp2,leaves,t:0,rc:0,H};NUT2=g;return g}
 /* 図鑑での動き：待機は呼吸、移動はぴょこぴょこ跳ねる、攻撃は撃つ反動 */
@@ -1583,7 +1583,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.17.2',b:31,date:'2026-12-08'};
+const BUILD={v:'0.17.3',b:32,date:'2026-12-08'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
