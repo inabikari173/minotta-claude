@@ -424,7 +424,7 @@ body.bnr #toast{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)}
 <div id="zk"><div class="zkL" id="zkList"></div><div class="zkHd"><small id="zkTag"></small><b id="zkNm"></b><span id="zkLine"></span><em id="zkDsg"></em></div><div id="zkStage"></div>
 <div class="zkR"><button class="btn sub" id="zkBack">もどる</button><div id="zkDev"><p>向き</p><div class="zkSeg" id="zkView"><button data-v="0">正面</button><button data-v="1">側面</button><button data-v="2">背面</button></div>
 <p>動き</p><div class="zkSeg" id="zkMode"><button data-v="idle">待機</button><button data-v="move">移動</button><button data-v="atk">攻撃</button></div>
-<div id="zkNutR"><p>デザイン</p><div class="zkSeg" id="zkNut"><button data-v="1">新デザイン</button><button data-v="0">前の形</button></div></div><p>質感</p><div class="zkSeg" id="zkLook"><button data-v="1">ステージ1</button><button data-v="0">ステージ2〜6</button></div>
+<div id="zkNutR"><p>デザイン</p><div class="zkSeg" id="zkNut"><button data-v="1">新デザイン</button><button data-v="0">前の形</button></div></div>
 <p class="zkHint">ドラッグで回す・ピンチ／ホイールで拡大</p></div></div></div>
 <div id="atkFx"></div><div id="gStart" aria-label="ゲームスタート"><div class="gsDim"></div><div class="gsFx" id="gsFx"></div><div class="gsIn"><div class="gsT" id="gsT">ゲームスタート！</div><div class="gsR" id="gsR">地域1「芽吹きの野」</div></div><div class="gsTap">タップで次へ</div></div><div class="ov safe" id="ovAtk"><div class="panel atkp" style="width:min(760px,100%)">
  <h2 class="atkHd">最初の力を選んでください<small>このランで使う基本攻撃です（ランの途中では変わりません）</small></h2>
@@ -1096,20 +1096,33 @@ function mkNut2(){if(NUT2)return NUT2;const H=1,g=new THREE.Group(),bd=new THREE
 /* 0.17.6：全フルーツ共通の未熟体（新デザイン・図鑑でだけ確認中）。中心にクリーム色のコア（本体）、それを包む透明な黄緑のゼリー状のエネルギー体。
    ゼリーはふちほど濃い緑で、外周は濃い緑の線、左上につや。顔は中のコアの前の面（ゼリー越しに見える）。てっぺんに小さなこぶの台座と、ナッツより育った双葉（とがった葉・葉脈1本） */
 let UN2=null;
-function mkUnripe2(){if(UN2)return UN2;const R=.5,g=new THREE.Group(),bd=new THREE.Group();g.add(bd);const cy=R;/* 大きさ：新ナッツのベージュの本体（高さ1・幅およそ1.08）をコアの大きさにして、ゼリーがそれを包む */const KS=.52/(R*.6),bi=new THREE.Group();bi.scale.setScalar(KS);bd.add(bi);
+function mkUnripe2(o){const ZV=!(o&&o.game);if(UN2&&ZV)return UN2;/* 0.17.9：ZV＝図鑑用（ゼリーの反射と厚みを新しくした版）。ゲーム用は0.17.7のまま */const R=.5,g=new THREE.Group(),bd=new THREE.Group();g.add(bd);const cy=R;/* 大きさ：新ナッツのベージュの本体（高さ1・幅およそ1.08）をコアの大きさにして、ゼリーがそれを包む */const KS=.52/(R*.6),bi=new THREE.Group();bi.scale.setScalar(KS);bd.add(bi);
  /* コア（本体）：中心が明るい淡い黄色、ふちは少し濃い黄色。うすい金色の輪郭 */
  const cg=new THREE.SphereGeometry(R*.6,40,28);{const P=cg.attributes.position,cs=[],a=new THREE.Color(0xfff8d0),b=new THREE.Color(0xf6dc78);for(let i=0;i<P.count;i++){const y=P.getY(i)/(R*.6),z=P.getZ(i)/(R*.6);const c=a.clone().lerp(b,Math.min(1,Math.max(0,(1-z)*.45+(-y)*.25)));cs.push(c.r,c.g,c.b)}cg.setAttribute('color',new THREE.Float32BufferAttribute(cs,3))}
  const mCore=new THREE.ShaderMaterial({vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'varying vec3 vN;varying vec3 vV;void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));vec3 c=mix(vec3(1.,.99,.86),vec3(1.,.9,.5),smoothstep(.2,.98,f));gl_FragColor=vec4(c,1.);}'});/* 中心ほど明るく光るクリーム色（光の向きに左右されない） */const core=new THREE.Mesh(cg,mCore);core.position.y=cy;bi.add(core);
- {const o=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({color:0xe8c24a,side:THREE.BackSide}));o.scale.setScalar(1.035);core.add(o)}
+ if(ZV){/* 図鑑用：コアは線で囲まず、ふちがゼリーの色へなじむ（ゼリー越しに見えている柔らかい境界） */mCore.fragmentShader='varying vec3 vN;varying vec3 vV;void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));vec3 c=mix(vec3(1.,.985,.84),vec3(.99,.9,.52),smoothstep(.15,.85,f));c=mix(c,vec3(.86,.9,.5),smoothstep(.72,1.,f)*.75);gl_FragColor=vec4(c,1.);}'}
+ else{const o=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({color:0xe8c24a,side:THREE.BackSide}));o.scale.setScalar(1.035);core.add(o)}
  /* ゼリー：ふちほど濃く不透明になる（正面から見ると中のコアが透けて見え、外周は濃い緑の線になる） */
  const mJ=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{},vertexShader:'varying vec3 vN;varying vec3 vV;varying vec3 vW;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vW=normalize((modelMatrix*vec4(normal,0.)).xyz);gl_Position=projectionMatrix*mv;}',
   fragmentShader:'varying vec3 vN;varying vec3 vV;varying vec3 vW;void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));vec3 c=mix(vec3(.8,.93,.4),vec3(.56,.8,.2),smoothstep(.3,.92,f));c-=vec3(.04,.02,.03)*max(0.,-vW.y);float a=mix(.14,.88,pow(f,1.25));if(f>.955){c=vec3(.3,.52,.1);a=1.;}gl_FragColor=vec4(c,a);}'});
  const jg=new THREE.SphereGeometry(R,56,40);const jelly=new THREE.Mesh(jg,mJ);jelly.position.y=cy;jelly.renderOrder=2;bi.add(jelly);
+ if(ZV){/* 0.17.9 図鑑用ゼリー：外周ほど色が濃く不透明、中央へなめらかに透明。反射は白い模様を貼らず、決まった光源（左上手前）からの柔らかく細長い反射を面の向きで計算する（回しても同じ光の反射としてつながる）。主反射1つと、ごく弱い補助反射1つ。色はゼリーを含んだ淡いクリーム黄緑 */
+  jelly.material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec3 vN;varying vec3 vV;varying vec3 vW;varying vec3 vP;varying vec3 vC;varying float vJr;void main(){vec4 wp=modelMatrix*vec4(position,1.);vP=wp.xyz;vC=modelMatrix[3].xyz;vJr=length(modelMatrix[0].xyz)*'+R.toFixed(3)+';vec4 mv=viewMatrix*wp;vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vW=normalize((modelMatrix*vec4(normal,0.)).xyz);gl_Position=projectionMatrix*mv;}',
+   fragmentShader:'varying vec3 vN;varying vec3 vV;varying vec3 vW;varying vec3 vP;varying vec3 vC;varying float vJr;void main(){vec3 N=normalize(vW),Vw=normalize(cameraPosition-vP);float f=1.-abs(dot(normalize(vN),normalize(vV)));'+
+   'vec3 c=mix(vec3(.8,.92,.42),vec3(.46,.7,.16),smoothstep(.25,.95,f));float a=mix(.12,.92,pow(f,1.3));'+
+   /* 厚み：外周の少し内側に、ゼリーの奥行きの帯（わずかに濃い）*/'c*=1.-.07*smoothstep(.5,.8,f)*(1.-smoothstep(.88,.97,f));a+=.06*smoothstep(.45,.75,f)*(1.-smoothstep(.85,.95,f));'+
+   'float e=smoothstep(.9,.935,f);c=mix(c,vec3(.25,.45,.09),e);/* 外周の細い濃い緑の線 */a=mix(a,1.,e);'+
+   'vec3 L=normalize(vec3(-.55,.75,.6)),H=normalize(L+Vw),T=normalize(cross(H,vec3(.35,.25,1.)));float sp=0.;for(int k=-2;k<=2;k++){vec3 h=normalize(H+T*float(k)*.085);sp=max(sp,smoothstep(.9,.985,dot(N,h))*(1.-abs(float(k))*.15));}'+
+   'vec3 L2=normalize(vec3(.6,-.35,.45));float s2=smoothstep(.965,.997,dot(N,normalize(L2+Vw)))*.3;float S=max(sp,s2)*(1.-e);'+
+   /* コアの顔の上では反射を弱める（目が白くかすまない） */'float jr=vJr,dc=length(cross(-Vw,vC-vP));S*=1.-.55*(1.-smoothstep(.5*jr,.66*jr,dc));'+
+   'c=mix(c,vec3(1.,1.,.9),S*.92);a=a+(1.-a)*S*.8;gl_FragColor=vec4(c,min(a,1.));}'});
+  /* コアとゼリーの間の薄い層：コアのまわりがほんのり明るくにじみ、奥行きと屈折を感じさせる（中央は透明なので顔はかすまない） */
+  const hl=new THREE.Mesh(new THREE.SphereGeometry(R*.7,40,28),new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'varying vec3 vN;varying vec3 vV;void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));float a=smoothstep(.45,.85,f)*(1.-smoothstep(.9,1.,f))*.32;gl_FragColor=vec4(.98,.95,.66,a);}'}));hl.position.y=cy;hl.renderOrder=1.5;bi.add(hl);}
  /* つや：左上の大きな弧と小さな点、右下の小さな光 */
  const shine=(ax,ay,w,h,rot,op)=>{const t=cTex(64,64,(x,W,H)=>{const gr=x.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.7,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.beginPath();x.ellipse(32,32,30,30,0,0,7);x.fill()});const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:op,side:THREE.DoubleSide});
   const gg=new THREE.PlaneGeometry(w,h,6,6),P=gg.attributes.position;const dir=new THREE.Vector3(Math.sin(ax)*Math.cos(ay),Math.sin(ay),Math.cos(ax)*Math.cos(ay)).normalize(),up=new THREE.Vector3(0,1,0),rt=new THREE.Vector3().crossVectors(up,dir).normalize(),u2=new THREE.Vector3().crossVectors(dir,rt);
   for(let i=0;i<P.count;i++){const px=P.getX(i),py=P.getY(i),cr=Math.cos(rot),sr=Math.sin(rot),qx=px*cr-py*sr,qy=px*sr+py*cr;const v=dir.clone().multiplyScalar(R).addScaledVector(rt,qx).addScaledVector(u2,qy).normalize().multiplyScalar(R*1.004);P.setXYZ(i,v.x,v.y+cy,v.z)}gg.computeVertexNormals();const s=new THREE.Mesh(gg,m);s.renderOrder=4;bi.add(s);return s};
- shine(-.5,.55,.5,.14,.7,1);shine(-.72,.3,.22,.07,1.1,.9);shine(-.8,.28,.06,.06,0,1);shine(.66,-.58,.1,.045,.6,.85);shine(-.2,.8,.12,.04,.3,.75);
+ if(!ZV){shine(-.5,.55,.5,.14,.7,1);shine(-.72,.3,.22,.07,1.1,.9);shine(-.8,.28,.06,.06,0,1);shine(.66,-.58,.1,.045,.6,.85);shine(-.2,.8,.12,.04,.3,.75)}/* 図鑑用は貼った光をやめ、ゼリーの材質で反射を出す */
  /* 顔：中のコアの前の面に沿わせる。ゼリーより先に描くので、顔もゼリー越しに見える */
  const Rc=R*.6,decal=(cx,cyy,w,h)=>{const gg=new THREE.PlaneGeometry(w,h,8,8),P=gg.attributes.position;for(let i=0;i<P.count;i++){const x=cx+P.getX(i),y=cyy+P.getY(i),z=Math.sqrt(Math.max(0,(Rc*1.012)**2-x*x-y*y));P.setXYZ(i,x,y+cy,z)}gg.computeVertexNormals();return gg};
  /* 目は新ナッツと同じ（茶色から下が金色、白い光） */
@@ -1252,7 +1265,7 @@ function mush2Anim(dt,mode,gg){const g=gg||MUSH2;if(!g)return;const u=g.userData
 
 /* 0.17.7：新ナッツと新しい未熟体をゲームの主人公に入れる（図鑑の見本とは別の個体）。
    隠れた時の影絵は体のおよその形の玉で出す。被弾の光は葉やこぶの色にも出す */
-{const k1=NUT2,k2=UN2;NUT2=null;UN2=null;PM.n0=mkNut2();PM.u2=mkUnripe2();NUT2=k1;UN2=k2;
+{const k1=NUT2,k2=UN2;NUT2=null;UN2=null;PM.n0=mkNut2();PM.u2=mkUnripe2({game:1});NUT2=k1;UN2=k2;
  PM.nfl=[];for(const m of[PM.n0,PM.u2]){m.visible=false;PM.bd.add(m);m.traverse(o=>{if(o.isMesh){o.castShadow=true;const t=o.material;if(t&&t.emissive&&!PM.nfl.includes(t)){t.userData.e0=t.emissive.getHex();PM.nfl.push(t)}}})}
  {const x=new THREE.Mesh(new THREE.SphereGeometry(.54,24,16),PM.xrM);x.scale.y=.95;x.position.y=.5;x.renderOrder=20;PM.n0.userData.bd.add(x)}
  {const R=PM.u2.userData.H/2,x=new THREE.Mesh(new THREE.SphereGeometry(R,24,16),PM.xrM);x.position.y=R;x.renderOrder=20;PM.u2.userData.bd.add(x)}}
@@ -1648,7 +1661,7 @@ function zkPick(i){const Z=ZK;if(!Z)return;cutBack();for(const f of Z.G.vfx)if(f
  $('zkNm').textContent=Z.nut2&&ZKL[i][1]===2?'未熟体（共通）':zkName(ZKL[i]);cutPut(c);const sv=cutSub;if(!sv)return;sv.obj.rotation.set(0,0,0);sv.hm=0;sv.wm=0;CS.background=zkBg;
  for(const b of $('zkList').querySelectorAll('button'))b.classList.toggle('on',+b.dataset.i===i);const dz=i===0||i===2||i===4;$('zkNutR').style.display=dz?'':'none';$('zkNut').children[1].textContent=i===4?'今の形':'前の形';const nw=i===4?Z.foeNew:Z.nutNew,dg=$('zkDsg');dg.style.display=dz?'':'none';dg.textContent=nw?'表示中：新デザイン'+(i===4?'（図鑑だけ）':''):'表示中：'+(i===4?'今の形（ゲームと同じ）':'前の形');dg.className=nw?'nw':'';zkSeg()}
 function zkSeg(){const Z=ZK;if(!Z)return;const y=((Z.yaw%6.283)+6.283)%6.283,vw=y<.4||y>5.88?0:Math.abs(y-1.571)<.4?1:Math.abs(y-3.1416)<.4?2:-1;
- for(const b of $('zkView').children)b.classList.toggle('on',+b.dataset.v===vw);for(const b of $('zkMode').children)b.classList.toggle('on',b.dataset.v===Z.mode);for(const b of $('zkLook').children)b.classList.toggle('on',+b.dataset.v===(Z.look?1:0));for(const b of $('zkNut').children)b.classList.toggle('on',+b.dataset.v===((Z.i===4?Z.foeNew:Z.nutNew)?1:0))}
+ for(const b of $('zkView').children)b.classList.toggle('on',+b.dataset.v===vw);for(const b of $('zkMode').children)b.classList.toggle('on',b.dataset.v===Z.mode);for(const b of $('zkNut').children)b.classList.toggle('on',+b.dataset.v===((Z.i===4?Z.foeNew:Z.nutNew)?1:0))}
 /* 攻撃の動き：ゲームの敵と同じ状態（ため→攻撃→戻り）をくり返す */
 function zkFoeSt(e,dt){const Z=ZK,T=e.T,t=e.type;if(Z.mode==='move'){e.st='chase';return}if(Z.mode==='idle'){e.st=T.ai?'idle':'rec';e.t=0;return}Z.ac+=dt;
  if(t==='basic'||t==='tank'){const W=T.wind,Rc=T.rec,c=Z.ac%(W+Rc+.5);if(c<W){e.st='wind';e.t=W-c}else if(c<W+Rc){e.st='rec';e.t=Rc-(c-W)}else{e.st='rec';e.t=0}}
@@ -1753,7 +1766,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.17.8',b:37,date:'2026-12-09'};
+const BUILD={v:'0.17.9',b:38,date:'2026-12-09'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -2384,7 +2397,7 @@ $('zkList').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('zkView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;ZK.yaw=[0,Math.PI/2,Math.PI][+b.dataset.v];ZK.pitch=.06;zkSeg()});
 $('zkMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;ZK.mode=b.dataset.v;ZK.ac=0;zkSeg()});
 $('zkNut').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;if(ZK.i===4)ZK.foeNew=b.dataset.v==='1';else ZK.nutNew=b.dataset.v==='1';zkPick(ZK.i)});
-$('zkLook').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!ZK)return;ZK.look=b.dataset.v==='1';applyLook(ZK.look);zkLit(true);zkSeg()});
+/* 0.17.9：図鑑の「ステージ1／ステージ2〜6」切替は削除（ステージ1だけ先に新しい描画にした時の比較用だったため）。図鑑はいつも共通の確認用ライティング・表示条件 */
 {const st=$('zkStage'),P=new Map();let pd=0;st.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{st.setPointerCapture(e.pointerId)}catch(x){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const[a,b]=[...P.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
  st.addEventListener('pointermove',e=>{const q=P.get(e.pointerId);if(!ZK||!q)return;e.preventDefault();if(P.size===1){ZK.yaw-=(e.clientX-q.x)*.012;ZK.pitch=clamp(ZK.pitch+(e.clientY-q.y)*.008,-.3,1.2);zkSeg()}q.x=e.clientX;q.y=e.clientY;if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)ZK.zoom=clamp(ZK.zoom*d/pd,.6,3.5);pd=d}});
  const up=e=>{P.delete(e.pointerId);pd=0};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
