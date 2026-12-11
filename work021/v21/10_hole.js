@@ -48,7 +48,7 @@ const HR={H:[],k:[],ug:null};
  const uK={value:new Array(SP.length).fill(0)},uT={value:0};HR.uK=uK;HR.uT=uT;
  const mat=new THREE.MeshLambertMaterial({vertexColors:true});
  mat.onBeforeCompile=sh=>{sh.uniforms.uK=uK;sh.uniforms.uT=uT;sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>\nattribute float aH;attribute float aI;uniform float uK[${SP.length}];varying float vGl;`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvGl=aI*uK[int(aH+.5)];`);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGl;uniform float uT;').replace('vec3 outgoingLight = ','totalEmissiveRadiance+=vec3(.36,.1,.42)*vGl*(.8+.2*sin(uT*2.2));vec3 outgoingLight = ')};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGl;uniform float uT;').replace('vec3 outgoingLight = ','totalEmissiveRadiance+=vec3(.22,.06,.26)*vGl*(.8+.2*sin(uT*2.2));vec3 outgoingLight = ')};
  const mesh=new THREE.Mesh(g,mat);mesh.receiveShadow=true;mesh.castShadow=false;S.add(mesh);HR.mesh=mesh;
  /* 闇のオーラ：穴ごとの円盤（1回の描画）。内側から漏れる黒紫、地面に沿う影のゆらぎ、周りの土へ弱い紫 */
  const ap=[],aa=[],ah=[],ai=[];SP.forEach(([x,z],hi)=>{const s=2.9,b=ap.length/3;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v])=>{ap.push(x+u*s,.03,z+v*s);aa.push(u,v);ah.push(hi)});ai.push(b,b+2,b+1,b,b+3,b+2)});
@@ -61,12 +61,12 @@ const HR={H:[],k:[],ug:null};
    float rr=r+(fl-.5)*.12;
    float inner=smoothstep(.42,.22,rr);float halo=smoothstep(1.,.35,rr)*smoothstep(.18,.4,rr);
    vec3 dark=vec3(.07,.02,.09),pur=vec3(.42,.14,.5);
-   float aDark=inner*.55+halo*.28*(.55+.45*fl);float aPur=halo*smoothstep(.75,.38,rr)*(.35+.65*fl);
-   vec3 c=mix(dark,pur,clamp(aPur*1.4,0.,.7));float a=clamp((aDark+aPur*.35)*vK,0.,.85);gl_FragColor=vec4(c,a);}`});
+   float aDark=inner*.3+halo*.2*(.55+.45*fl);float aPur=halo*smoothstep(.75,.38,rr)*(.35+.65*fl);
+   vec3 c=mix(dark,pur,clamp(aPur*1.4,0.,.7));float a=clamp((aDark+aPur*.3)*vK,0.,.5);gl_FragColor=vec4(c,a);}`});
  const amesh=new THREE.Mesh(ag,am);amesh.renderOrder=3;amesh.frustumCulled=false;S.add(amesh);HR.aura=amesh;
  const _sh=showHoles;showHoles=function(set){_sh(set);const ix=[];set.forEach(i=>{const r=HR.ranges[i];if(r)for(let q=r[0];q<r[1];q++)ix.push(HR.all[q])});HR.mesh.geometry.setIndex(ix);for(let i=0;i<SP.length;i++)if(!set.has(i)){uK.value[i]=0;HR.k[i]=0}};
  /* 強さ：有効な穴は常に基礎の強さ。出現直前・出現中（HG.k）は明るさ・広がり・脈動を強め、出たあとは基礎へ戻る。役目を終えた穴（HG.sp）は消える */
  V21F.push(dt=>{uT.value+=dt;const t=uT.value,on=G&&(state==='play'||state==='paused'||state==='levelup'||state==='cutin'||state==='resuming'||state==='down');
   for(let i=0;i<SP.length;i++){const h=HG[i];if(!h||!HOK.has(i)){uK.value[i]=0;continue}const sp=h.sp||0,act=h.k||0;
-   const target=on?(.55+act*(.75+.25*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}})}
+   const target=on?(.42+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}})}
 /* 出現直前のもやを少し広げる（明るい発光は使わない） */

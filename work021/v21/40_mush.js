@@ -1,11 +1,11 @@
 /* ==== 0.21 #6 自然なキノコ：傘・軸・厚み・根元・接地を自然に。2〜5本の群れ、落ち着いた色、背景物なので輪郭線なし ==== */
 {const lath=(pr,n)=>new THREE.LatheGeometry(pr.map(([r,y])=>new THREE.Vector2(r,y)),n);
  /* 軸：根元がふくらみ土に埋まる。上へ細く、傘の下で少し広がる。下は土で汚れた色 */
- const gS=(()=>{const g=lath([[0,-.04],[1.45,-.04],[1.5,.02],[1.25,.08],[1.02,.18],[.9,.35],[.84,.6],[.82,.85],[.9,.97],[0,1]],7),P=g.attributes.position,cl=[];
+ const gS=(()=>{const g=lath([[0,-.04],[1.45,-.04],[1.3,.07],[1.0,.2],[.86,.5],[.84,.85],[.92,.98],[0,1]],10),P=g.attributes.position,cl=[];
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x),k=1+.06*Math.sin(a*3+y*5);P.setXYZ(i,x*k,y,z*k);const t=Math.max(0,Math.min(1,y));const c=t<.15?.55+t*2.2:.9+.1*t;cl.push(c,c*.96,c*.88)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.computeVertexNormals();return g})();
  /* 傘：中央が少し盛り上がり、ふちは厚みがあって内側へ巻く。裏はひだの色で暗い */
- const gC=(()=>{const g=lath([[0,.5],[.22,.49],[.45,.44],[.68,.34],[.86,.2],[.98,.06],[1.02,-.02],[.96,-.07],[.86,-.05],[.62,-.02],[.35,.0],[.12,-.01],[0,-.01]].reverse(),12),P=g.attributes.position,cl=[];
+ const gC=(()=>{const g=lath([[0,.5],[.4,.45],[.72,.31],[.93,.12],[1.02,-.02],[.94,-.07],[.62,-.03],[.25,-.01],[0,-.01]].reverse(),18),P=g.attributes.position,cl=[];
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x),r=Math.hypot(x,z),w=1+.05*Math.sin(a*5)+.03*Math.sin(a*11);P.setXYZ(i,x*w,y+.03*Math.sin(a*3)*r,z*w);
    const under=y<-.005&&r<.97;const c=under?[.6,.53,.44]:[1-.12*(1-y*2)*.5,1-.12*(1-y*2)*.6,1-.12*(1-y*2)*.8];cl.push(...c)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.computeVertexNormals();return g})();
@@ -20,7 +20,7 @@
   if((o.count===LK.st.length&&near(v,LK.st[0].p,.05))||(o.count===LK.cp.length&&near(v,LK.cp[0].p,.05))||(o.count===LK.ms.length&&near(v,LK.ms[0].p,.05))||(o.count===LK.mc.length&&near(v,LK.mc[0].p,.05)))zero(o);
   else if(g===geoSL&&o.count===LK.cp.length*5&&near(v,LK.cp[0].p,LK.cp[0].s[0]*1.2))zero(o)});
  /* 群れをつくる：主のキノコ（当たり判定のある大きいものは同じ位置・同じ大きさ）＋小さな仲間1〜4本 */
- const SL=[],CL=[];const okAt=(x,z)=>!SP.some(h=>Math.hypot(x-h[0],z-h[1])<2.4);
+ const SL=[],CL=[];const okAt=(x,z)=>!SP.some(h=>Math.hypot(x-h[0],z-h[1])<3.2)&&!(typeof OBS!=="undefined"&&OBS.some(b=>b.r<2.5&&Math.hypot(x-b.x,z-b.z)<b.r+.35));/* 0.21.1：穴の縁・石の当たり判定と重ならない */
  const one=(x,z,s,lean,ry,ci)=>{const h=1.35*s*rs2(.85,1.15),rad=.2*s*rs2(.8,1.2),cr=.9*s*rs2(.85,1.12),open=rs2(.55,1);
   const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(lean*Math.cos(ry),0,lean*Math.sin(ry)));
   SL.push({m:new THREE.Matrix4().compose(new THREE.Vector3(x,0,z),q,new THREE.Vector3(rad,h,rad)),c:STEM[ci%STEM.length]});

@@ -8,7 +8,7 @@ const XD={/* 目[横,縦]・口[横,縦]・体の前傾・弾み */
  joy:{e:[1.06,.48],m:[1.18,1.45],lean:-.04,bob:.07},
  crisis:{e:[.93,1.12],m:[.72,.55],lean:.04,bob:0,shake:.012},
  grow:{e:[1.16,1.24],m:[1.2,1.5],lean:-.08,bob:.04},
- down:{e:[1.08,.12],m:[.8,.45],lean:.2,bob:0}};
+ down:{e:[1.06,.42],m:[.8,.45],lean:-.22,bob:0}};/* 0.21.1：ダウンは後ろへ倒れ、目を半分開けて顔が見える */
 const XP={down:6,grow:6,hurt:5,joy:4,attack:3,crisis:2,normal:1};
 const HX={L:[],
  reg(g,o){if(!g||g.userData.hx)return g;const F=[];g.traverse(x=>{if(x.isMesh&&x.material&&x.material.isMeshBasicMaterial&&x.material.map&&x.material.alphaTest>0)F.push(x)});
@@ -24,7 +24,7 @@ const HX={L:[],
  tick(dt){for(const s of this.L){const g=s.g;if(!g.visible||!g.parent)continue;let vis=true;for(let p=g;p;p=p.parent)if(!p.visible){vis=false;break}if(!vis)continue;
   if(s.skip&&s.skip())continue;s.t+=dt;
   let ex='normal';if(s.exT>0){s.exT-=dt;ex=s.ex}const base=s.src?s.src(s):'normal';if(XP[base]>=XP[ex]||s.exT<=0)ex=XP[base]>XP[ex]||s.exT<=0?base:ex;
-  s.lastEx=ex;const D=XD[ex]||XD.normal,K=s.k,f=1-Math.exp(-dt*(ex==='hurt'?22:10));for(let i=0;i<2;i++){K.e[i]+=(D.e[i]-K.e[i])*f;K.m[i]+=(D.m[i]-K.m[i])*f}K.lean+=(D.lean-K.lean)*f;K.bob+=((D.bob||0)-K.bob)*f;
+  s.lastEx=ex;if(s.mx&&s.mxEx!==ex){s.mxEx=ex;try{s.mx(ex)}catch(x){}}const D=XD[ex]||XD.normal,K=s.k,f=1-Math.exp(-dt*(ex==='hurt'?22:10));for(let i=0;i<2;i++){K.e[i]+=(D.e[i]-K.e[i])*f;K.m[i]+=(D.m[i]-K.m[i])*f}K.lean+=(D.lean-K.lean)*f;K.bob+=((D.bob||0)-K.bob)*f;
   /* 瞬き：2.5〜6秒のランダムな間隔、ときどき二度。別の表情の間は止める。表情が終わったら閉じ目を残さない */
   let bl=0;const canBlink=ex==='normal'||ex==='crisis';if(canBlink){s.bl-=dt;if(s.bl<=0&&s.bk<=0){s.bk=.16;s.dbl=Math.random()<.22?1:0;s.bl=2.5+Math.random()*3.5}}else{s.bk=0;s.dbl=0;s.bl=Math.max(s.bl,.8)}
   if(s.bk>0){s.bk-=dt;const u=1-s.bk/.16;bl=Math.sin(Math.min(1,Math.max(0,u))*Math.PI);if(s.bk<=0&&s.dbl){s.dbl=0;s.bk=.2;s.bl=Math.max(s.bl,1.2)}}
@@ -32,7 +32,7 @@ const HX={L:[],
   if(s.body){g.rotation.x=s.r0+K.lean;const sh=D.shake?Math.sin(s.t*60)*D.shake:0;g.position.y=s.y0+Math.abs(Math.sin(s.t*7))*K.bob;g.position.x=s.x0+sh}}}};
 /* ゲーム中の主人公の状態から表情を決める：ダウン・変身 ＞ 被弾 ＞ 喜び ＞ 攻撃・集中 ＞ 危機 ＞ 通常 */
 const HXG={life:null,gs:null,fireK:0,joyT:0,growT:0,hurtT:0,st:''};
-function hxGame(){if(!G||!G.p)return'normal';const p=G.p;if(state==='down'||p.life<=0)return'down';if(HXG.growT>0)return'grow';if(HXG.hurtT>0)return'hurt';if(HXG.joyT>0)return'joy';if(HXG.fireK>.5)return'attack';if(p.life<ML()*.3)return'crisis';return'normal'}
+function hxGame(){if(!G||!G.p||state==='zukan'||state==='title')return'normal';const p=G.p;if(state==='down'||p.life<=0)return'down';if(HXG.growT>0)return'grow';if(HXG.hurtT>0)return'hurt';if(HXG.joyT>0)return'joy';if(HXG.fireK>.5)return'attack';if(p.life<ML()*.3)return'crisis';return'normal'}
 V21F.push(dt=>{if(G&&G.p&&state!=='title'){const p=G.p;
   if(HXG.life!=null&&p.life<HXG.life-.01&&state==='play')HXG.hurtT=.38;HXG.life=p.life;
   if(HXG.gs!=null&&(p.gs||0)>HXG.gs){HXG.growT=1.1;HXG.joyT=2}HXG.gs=p.gs||0;

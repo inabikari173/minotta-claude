@@ -67,30 +67,37 @@ setLbl(bn,'はじめる');setLbl(bc,'つづきから');setLbl(bz,'キャラク�
 const TN=[];let tnT=0;const PEB=[];
 function tnMake(){if(TN.length)return;const k1=NUT2;const make=()=>{NUT2=null;const g=mkNut2();NUT2=k1;nutWake(g,99);g.traverse(o=>{if(o.isMesh)o.castShadow=true});S.add(g);return g};
  const pm=new THREE.MeshLambertMaterial({color:0x9a9284});[[-1.3,-2.4,.34],[.2,-1.0,.26],[-3.3,-1.2,.3]].forEach(([x,z,s])=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),pm);m.scale.set(s*1.25,s*.7,s);m.position.set(x,s*.35,z);m.castShadow=true;m.receiveShadow=true;S.add(m);PEB.push(m)});
- const start=[[-3.4,-2.6],[-1.9,-.9],[-.3,-2.9],[.4,-1.4]];for(let i=0;i<4;i++){const g=make();g.position.set(start[i][0],0,start[i][1]);g.rotation.y=Math.random()*6.28;g.scale.setScalar(.8+((i*37)%10)/120);TN.push({g,i,rx:0,rd:1,rk:'',rset:[RX[i%6],RX[(i+2)%6],RX[(i+4)%6]].concat(i%2?['joy']:[]),act:'idle',t:Math.random()*1.5+.3*i,tx:0,tz:0,tgt:null,sp:1.2+.25*i,mode:'idle'})}}
+ const start=[[-3.4,-2.6],[-1.9,-.9],[-.3,-2.9],[.4,-1.4]];for(let i=0;i<4;i++){const g=make();if(g.userData)g.userData.t=(g.userData.t||0)+i*1.37+Math.random()*2;g.position.set(start[i][0],0,start[i][1]);g.rotation.y=Math.random()*6.28;g.scale.setScalar(.8+((i*37)%10)/120);TN.push({g,i,rx:0,rd:1,rk:'',rset:[RX[i%6],RX[(i+2)%6],RX[(i+4)%6]].concat(i%2?['joy']:[]),act:'idle',t:Math.random()*1.5+.3*i,tx:0,tz:0,tgt:null,sp:1.2+.25*i,mode:'idle'})}}
 const AREA={x0:-4.6,x1:.8,z0:-3.9,z1:-.7};
 const rndIn=()=>[AREA.x0+Math.random()*(AREA.x1-AREA.x0),AREA.z0+Math.random()*(AREA.z1-AREA.z0)];
 const ACTS=['walk','hop','look','approach','chase','face','rest'];
-function tnPick(n){const others=TN.filter(o=>o!==n);let a=ACTS[Math.floor(Math.random()*ACTS.length)];
- /* 同じ行動ばかりにならないよう、直前と同じなら選び直す */if(a===n.last)a=ACTS[(ACTS.indexOf(a)+1+Math.floor(Math.random()*3))%ACTS.length];n.last=a;n.act=a;n.tgt=null;
- if(a==='walk'){[n.tx,n.tz]=rndIn();n.t=6}else if(a==='hop'){n.t=1.6+Math.random()*1.2;n.hp=0}else if(a==='look'){const p=PEB[Math.floor(Math.random()*PEB.length)];n.tgt=p;n.tx=p.position.x+(Math.random()-.5)*.6;n.tz=p.position.z+1.0;n.t=7}
+/* 0.21.1 #10：4体の性格。0＝好奇心（石を見に行く）、1＝元気（跳ねる・追いかける）、2＝のんびり（休む・見つめる）、3＝散歩好き（歩き回る） */
+const PERS=[{walk:2,hop:1,look:5,approach:2,chase:0,face:1,rest:1},{walk:2,hop:4,look:1,approach:1,chase:3,face:1,rest:0},{walk:1,hop:0,look:1,approach:1,chase:0,face:3,rest:5},{walk:5,hop:1,look:2,approach:2,chase:1,face:0,rest:1}];
+const wpick=w=>{let t=0;for(const k in w)t+=w[k];let r=Math.random()*t;for(const k in w){r-=w[k];if(r<=0)return k}return 'walk'};
+const clearAt=(n,x,z,rr)=>{for(const o of TN)if(o!==n&&Math.hypot(o.g.position.x-x,o.g.position.z-z)<rr)return false;for(const p of PEB)if(Math.hypot(p.position.x-x,p.position.z-z)<p.scale.x+.7)return false;return true};
+function tnPick(n){const others=TN.filter(o=>o!==n);let a=wpick(PERS[n.i%4]);
+ /* 同じ行動ばかりにならないよう、直前と同じなら選び直す */if(a===n.last&&Math.random()<.7)a=wpick(PERS[n.i%4]);if(a==='hop'&&!clearAt(n,n.g.position.x,n.g.position.z,1.5))a='rest';/* 跳ぶ前に着地点（その場）が空いているか確かめる */if(a==='chase'&&others.some(o=>o.act==='chase'))a='walk';/* 追いかけっこは同時に1組だけ */n.last=a;n.act=a;n.tgt=null;
+ if(a==='walk'){for(let k=0;k<8;k++){[n.tx,n.tz]=rndIn();if(clearAt(n,n.tx,n.tz,1.4))break}n.t=6}else if(a==='hop'){n.t=1.6+Math.random()*1.2;n.hp=0}else if(a==='look'){const p=PEB[Math.floor(Math.random()*PEB.length)];n.tgt=p;n.tx=p.position.x+(Math.random()-.5)*.6;n.tz=p.position.z+1.0;n.t=7}
  else if(a==='approach'||a==='chase'){n.tgt=others[Math.floor(Math.random()*others.length)];n.t=a==='chase'?4.5:6;if(a==='chase'&&n.tgt.act!=='walk'){n.tgt.act='walk';[n.tgt.tx,n.tgt.tz]=rndIn();n.tgt.t=5}}
  else if(a==='face'){const o=others.reduce((b,o)=>Math.hypot(o.g.position.x-n.g.position.x,o.g.position.z-n.g.position.z)<Math.hypot(b.g.position.x-n.g.position.x,b.g.position.z-n.g.position.z)?o:b,others[0]);n.tgt=o;n.t=2.5+Math.random()*1.5}
  else if(a==='rest'){n.t=3+Math.random()*3}}
 const yawTo=(n,x,z,dt,k=6)=>{const g=n.g,ty=Math.atan2(x-g.position.x,z-g.position.z);let d=ty-g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));g.rotation.y+=d*Math.min(1,dt*k);return Math.abs(d)};
-const moveTo=(n,x,z,dt,stop=.15)=>{const g=n.g,dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d<stop)return true;yawTo(n,x,z,dt);const s=Math.min(d,n.sp*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s;n.mode='move';return false};
+const moveTo=(n,x,z,dt,stop=.15)=>{const g=n.g,dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d<stop)return true;yawTo(n,x,z,dt);const s=Math.min(d,n.sp*dt),nx=g.position.x+dx/d*s,nz=g.position.z+dz/d*s;
+ /* 0.21.1：進む先に他の個体がいたら、そこで待つ（重なって押し合わない） */for(const o of TN){if(o===n)continue;const od=Math.hypot(o.g.position.x-nx,o.g.position.z-nz);if(od<1.15&&od<Math.hypot(o.g.position.x-g.position.x,o.g.position.z-g.position.z)){n.mode='idle';n.blk=(n.blk||0)+dt;if(n.blk>1.2){n.blk=0;n.t=0}return false}}n.blk=0;g.position.x=nx;g.position.z=nz;n.mode='move';return false};
 function tnTick(dt){if(!TN.length)return;
  for(const n of TN){const g=n.g;n.mode='idle';if(n.rx>0){tnReact(n,dt);nut2Anim(dt,n.mode,g);continue}n.t-=dt;let done=n.t<=0;
   if(n.act==='walk'){if(moveTo(n,n.tx,n.tz,dt))done=true}
-  else if(n.act==='hop'){n.hp+=dt;const ph=(n.hp*2.2)%1;g.position.y=Math.sin(ph*Math.PI)*.35;g.rotation.y+=dt*1.2;n.mode=ph<.5?'move':'idle'}
+  else if(n.act==='hop'){n.hp+=dt;const ph=(n.hp*1.8)%1;g.position.y=Math.sin(ph*Math.PI)*.32;g.rotation.y+=dt*1.0;n.mode=ph<.5?'move':'idle';if(done&&ph>.08&&ph<.95){done=false;n.t=.01}/* 空中では終わらせず、着地してから次へ */}
   else if(n.act==='look'){if(moveTo(n,n.tx,n.tz,dt,.2)){yawTo(n,n.tgt.position.x,n.tgt.position.z,dt);if(!n.lk){n.lk=1;n.t=Math.min(n.t,2.2+Math.random())}}}
   else if(n.act==='approach'){const o=n.tgt.g;if(moveTo(n,o.position.x,o.position.z,dt,1.35)){yawTo(n,o.position.x,o.position.z,dt);if(!n.lk){n.lk=1;n.t=Math.min(n.t,1.6)}}}
-  else if(n.act==='chase'){const o=n.tgt.g;n.sp=2.1;moveTo(n,o.position.x,o.position.z,dt,1.3)}
-  else if(n.act==='face'){const o=n.tgt.g;yawTo(n,o.position.x,o.position.z,dt,4);g.position.y=Math.max(0,Math.sin(n.t*7))*.06}
+  else if(n.act==='chase'){const o=n.tgt.g;n.sp=2.1;moveTo(n,o.position.x,o.position.z,dt,1.45)}
+  else if(n.act==='face'){const o=n.tgt.g;yawTo(n,o.position.x,o.position.z,dt,3)}
   
   if(n.act!=='hop'&&n.act!=='face')g.position.y=Math.max(0,g.position.y-dt*2);
   g.position.x=Math.max(AREA.x0,Math.min(AREA.x1,g.position.x));g.position.z=Math.max(AREA.z0,Math.min(AREA.z1,g.position.z));
-  /* ぶつからないように少し離れる */for(const o of TN){if(o===n)continue;const dx=g.position.x-o.g.position.x,dz=g.position.z-o.g.position.z,d=Math.hypot(dx,dz);if(d<1.25&&d>1e-4){g.position.x+=dx/d*(1.25-d)*.5;g.position.z+=dz/d*(1.25-d)*.5}}
+  /* ぶつからないように離れる（なめらかに：一度に押し戻さず、震えを出さない）。石の中にも入らない */{const kk=Math.min(1,dt*10);for(const o of TN){if(o===n)continue;const dx=g.position.x-o.g.position.x,dz=g.position.z-o.g.position.z,d=Math.hypot(dx,dz);if(d<1.25&&d>1e-4){const m=(1.25-d)*.5*kk;g.position.x+=dx/d*m;g.position.z+=dz/d*m}}
+   for(const p of PEB){const rr=p.scale.x+.42,dx=g.position.x-p.position.x,dz=g.position.z-p.position.z,d=Math.hypot(dx,dz);if(d<rr&&d>1e-4){g.position.x=p.position.x+dx/d*rr;g.position.z=p.position.z+dz/d*rr}}
+   if(Math.abs(g.position.y)<.004)g.position.y=0}
   nut2Anim(dt,n.mode,g);{const bd=g.userData.bd;if(n.act==='look'&&n.lk){n.lt=Math.min(1,(n.lt||0)+dt*3);bd.rotation.x=.32*n.lt}else n.lt=0;if(n.act==='rest'){n.rs=Math.min(1,(n.rs||0)+dt*2);bd.scale.y*=1-.12*n.rs;bd.position.y-=.04*n.rs}else n.rs=0}
   if(done){n.lk=0;n.sp=1.2+.25*n.i;tnPick(n)}}}
 /* ---------- 起動画面のナッツ：タッチ・クリックで、触れた1体だけが短く反応する（ゲームの進行・保存・数値には関係しない） ---------- */
@@ -119,5 +126,16 @@ function tnFrame(){const on=state==='title';if(on&&!TN.length){try{tnMake()}catc
 /* ---------- ゲームスタートの短い案内 ---------- */
 try{const gi=document.querySelector('#gStart .gsIn');if(gi&&!$('gsHint')){const h=document.createElement('div');h.id='gsHint';h.textContent='ボタンを押すと主人公が目覚めます。攻撃を選んだら戦闘開始です';h.style.cssText='margin-top:6px;font:700 13px sans-serif;color:#fff6dc;text-shadow:0 1px 2px #000a';gi.appendChild(h)}}catch(e){}
 try{delete window.minotta;delete window.V21DBG;delete window.ST1DBG}catch(e){window.minotta=undefined}
+if(window.minotta)window.__TN={TN,PEB};
 window.COMPANY=true;
 })();
+
+/* ---------- 0.21.1 #13：会社版の初回だけ、左スティックに「移動」、右に「攻撃」を約2.5秒表示（操作はそのままできる。リトライ・つづきからでは出さない） ---------- */
+{let pend=0;const _ng2=newGame;newGame=function(){pend=!cfg.coStk;return _ng2.apply(this,arguments)};
+ const st=document.createElement('style');st.textContent='.coStk{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-100%);padding:7px 14px;border-radius:14px;background:#fffaf0;color:#3a2410;font-weight:900;font-size:17px;box-shadow:0 3px 0 #2a5418,0 6px 14px #0006;border:3px solid #3f7a26;animation:coStk 2.6s ease both;white-space:nowrap}.coStk::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#3f7a26;border-bottom:0}.coStk i{font-style:normal;margin:0 4px;color:#3f7a26}@keyframes coStk{0%{opacity:0;transform:translate(-50%,-80%)}10%{opacity:1;transform:translate(-50%,-100%)}85%{opacity:1}100%{opacity:0}}';document.head.appendChild(st);
+ const show=()=>{for(const [id,tx] of [['sL','<i>◀</i>移動'],['sR','攻撃<i>▶</i>']]){const s=$(id);if(!s)continue;const r=s.getBoundingClientRect();const d=document.createElement('div');d.className='coStk';d.innerHTML=tx;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top-8)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}};
+ V21F.push(()=>{if(pend&&state==='play'){pend=0;cfg.coStk=1;store.set(CFG,cfg);setTimeout(show,250)}})}
+
+/* ---------- 0.21.1 #5：進化画面の表記の食い違いを解消。カードは「実の種類」を選ぶ画面で、選ぶとすぐ主人公形態Aになる（形態Bは後のステージで熟した姿）。
+   以前は実の名前が「形態B（仮）」に置き換わり、形態Bを選んだのに形態Aになるように読めた ---------- */
+try{const _oe=openEvo;openEvo=function(){const r=_oe.apply(this,arguments);try{const c=document.querySelector('#evoB .card[data-f="lemon"]');if(c){const h=c.querySelector('h3');if(h)h.textContent='実の種類A（仮）';const n=document.createElement('p');n.className='coEvoN';n.textContent='選ぶとすぐ形態A（仮）に。あとで形態B（仮）に熟す';n.style.cssText='font-size:11px;margin:4px 0 0;color:#3f7a26;font-weight:800';c.insertBefore(n,c.querySelector('small'));const sm=c.querySelector('small');if(sm)sm.innerHTML='スペシャル<br>必殺技A（仮）'}}catch(e){}return r}}catch(e){}

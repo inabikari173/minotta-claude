@@ -22,3 +22,5 @@ lvBg=function(){const fx=$('ovLevel').querySelector('.lvfx');if(!fx)return;fx.qu
  const N=22;for(let i=0;i<N;i++){const a=i/N*6.283+R()*.25,r=18+R()*26,k=R(),cls=k<.5?'':k<.8?'d':'s',w=cls==='s'?2:(3+R()*4),hh=cls==='s'?(9+R()*8):w;
   h+=`<i class="lv2P ${cls}" style="width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px;margin:${(-hh/2).toFixed(1)}px 0 0 ${(-w/2).toFixed(1)}px;${cls==='s'?`rotate:${(a*57.3+90).toFixed(0)}deg;`:''}--x:${(Math.cos(a)*r).toFixed(1)}vmin;--y:${(Math.sin(a)*r).toFixed(1)}vmin;--t:${(1.3+R()*.8).toFixed(2)}s;--dl:${(.05+R()*.25).toFixed(2)}s;--o:${(.3+R()*.35).toFixed(2)}"></i>`}
  fx.insertAdjacentHTML('beforeend',h)};
+/* 0.21.1 #4：「能力を1つ選んでください」を一段太く（500→700）。すべてのレベルアップ画面に適用 */
+{const st=document.createElement('style');st.textContent='#ovLevel .panel>p{font-weight:700!important}';document.head.appendChild(st)}

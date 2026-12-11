@@ -1,1 +1,1 @@
-window.V21DBG={HX,XD,get GS(){return GS},get C(){return C},get HR(){return HR},HG,SP,get HOK(){return HOK}};
+window.V21DBG={get openEvo(){return openEvo},get HQ(){return HQ},get hitE(){return hitE},get HF(){return HF},HX,XD,get GS(){return GS},get C(){return C},get HR(){return HR},HG,SP,get HOK(){return HOK}};

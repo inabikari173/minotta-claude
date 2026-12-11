@@ -74,11 +74,11 @@ const s1Ed=(x,z)=>Math.max(Math.abs(x)-AX,Math.abs(z)-AZ);
 
 /* ---- 小石：丸み、欠け、層、湿った下側、土への半埋まり（山の岩を縮めた形にしない） ---- */
 function s1Peb(det,seed,o={}){let q=seed*7919+17;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,det),P=g.attributes.position,cache={};
- const sx=1,sy=.5+R()*.28,sz=.7+R()*.28,ph=[R()*9,R()*9,R()*9];const chip=o.chip??(R()<.6);const cn=new SV3(R()-.5,.2+R()*.5,R()-.5).normalize(),cd=.62+R()*.15;
- for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(3)+','+y.toFixed(3)+','+z.toFixed(3);let p=cache[key];if(!p){let r=1+.055*Math.sin(x*1.7+ph[0])*Math.cos(z*1.9+ph[1])+.03*Math.sin(y*3.1+x*2.3+ph[2]);let px=x*r,py=y*r,pz=z*r;
+ const sx=1,sy=o.flat?.24+R()*.1:.5+R()*.28,sz=o.flat?.75+R()*.2:.7+R()*.28,ph=[R()*9,R()*9,R()*9];const chip=o.chip??(R()<.6);const cn=new SV3(R()-.5,.2+R()*.5,R()-.5).normalize(),cd=.62+R()*.15;
+ for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(3)+','+y.toFixed(3)+','+z.toFixed(3);let p=cache[key];if(!p){let r=1+.055*Math.sin(x*1.7+ph[0])*Math.cos(z*1.9+ph[1])+.03*Math.sin(y*3.1+x*2.3+ph[2])+(o.ang?(R()-.5)*.26:0);/* 0.21.1：角のある石は頂点ごとに大きくずらし、面を平らに残す */let px=x*r,py=y*r,pz=z*r;
    /* 欠け：1か所だけ平らに割れて、角はすぐ丸まる */if(chip){const s=px*cn.x+py*cn.y+pz*cn.z;if(s>cd-.1){const e=s>cd?(s-cd)*.8+.05*(1-Math.exp(-(s-cd)*9)):.05*Math.pow((s-cd+.1)/.1,2)*.5;px-=cn.x*e;py-=cn.y*e;pz-=cn.z*e}}
    py*=sy;px*=sx;pz*=sz;if(py<-sy*.45)py=-sy*.45+(py+sy*.45)*.3;p=cache[key]=[px,py,pz]}P.setXYZ(i,p[0],p[1],p[2])}
- g.computeVertexNormals();{const N=g.attributes.normal,acc={},kf=i=>P.getX(i).toFixed(3)+','+P.getY(i).toFixed(3)+','+P.getZ(i).toFixed(3);for(let i=0;i<P.count;i++){const k=kf(i),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=N.getX(i);a[1]+=N.getY(i);a[2]+=N.getZ(i)}for(let i=0;i<P.count;i++){const a=acc[kf(i)],l=Math.hypot(...a)||1;N.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}}
+ g.computeVertexNormals();if(!o.ang){const N=g.attributes.normal,acc={},kf=i=>P.getX(i).toFixed(3)+','+P.getY(i).toFixed(3)+','+P.getZ(i).toFixed(3);for(let i=0;i<P.count;i++){const k=kf(i),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=N.getX(i);a[1]+=N.getY(i);a[2]+=N.getZ(i)}for(let i=0;i<P.count;i++){const a=acc[kf(i)],l=Math.hypot(...a)||1;N.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}}
  /* 色：層（ゆるく傾いた縞）、乾いた上側は明るく、土に近い下側は湿って暗い。ときどき苔 */const base=new THREE.Color(o.c??0xffffff),ax=new SV3(R()-.5,1.4,R()-.5).normalize(),band=8+R()*8,bp=R()*6,wet=new THREE.Color(0x5a4c3e),moss=new THREE.Color(0x667d40),mo=o.moss?.6:0;
  s1Col(g,(c,x,y,z,ny)=>{const t=(x*ax.x+y*ax.y+z*ax.z)*band+bp;const strata=.93+.07*Math.sin(t)+.05*Math.sin(t*2.7+1.3);c.copy(base).multiplyScalar(strata*(.82+.22*clamp((y+sy*.3)/(sy*.9),0,1)));const w=clamp((-y-sy*.05)/(sy*.3),0,1);if(w>0)c.lerp(wet,w*.5);if(mo&&ny>.55){const m=clamp((ny-.55)*2.4,0,1)*clamp(.4+Math.sin(x*3+ph[0])*Math.cos(z*2.6)*.8,0,1);c.lerp(moss,m*mo)}});
  g.computeBoundingSphere();return g}
@@ -115,7 +115,7 @@ function st1Build(){if(ST1.built)return;ST1.built=true;const t0=performance.now(
 
  /* ---------- 小石：主人公（直径約1）より大きい石を、今の当たり判定の位置に。まわりに砂利を寄せる ---------- */
  const PC=[0x8d877c,0x9a8f7a,0x7e8084,0x8f7868,0x86827a,0x9c9484];
- const gBig=[s1Peb(3,1,{chip:true}),s1Peb(3,2,{chip:false}),s1Peb(3,3,{chip:true,moss:1})],gMid=[s1Peb(2,4),s1Peb(2,5,{chip:true}),s1Peb(2,6)],gGrv=[s1Peb(1,7),s1Peb(1,8,{chip:true})];
+ const gBig=[s1Peb(3,1,{chip:true}),s1Peb(1,2,{ang:true,chip:true}),s1Peb(3,3,{chip:true,moss:1,flat:true})],gMid=[s1Peb(2,4),s1Peb(1,5,{ang:true,chip:true}),s1Peb(2,6,{flat:true,chip:true})]/* 0.21.1 #15：丸い石・角のある石・平たい石・欠けた石を混ぜる */,gGrv=[s1Peb(1,7),s1Peb(1,8,{chip:true})];
  const LB=[[],[],[]],LM=[[],[],[]],LG=[[],[]];
  const bigPeb=(x,z,sx,sy,sz,ry,sink)=>{const v=Math.floor(s1r()*3),y=s1H(x,z);LB[v].push({p:[x,y-sy*(sink??.18),z],s:[sx,sy,sz],r:[s1x(-.05,.05),ry,s1x(-.05,.05)],c:s1p(PC)});occ(x,z,Math.max(sx,sz)*.85);blob(x+.15,z+.2,sx*2.5,sz*2.5,ry)};
  const midPeb=(x,z,s,ry)=>{if(nearHole(x,z,3.2))return;const v=Math.floor(s1r()*3),y=s1H(x,z),sy=s*s1x(.8,1.1);LM[v].push({p:[x,y-sy*.12,z],s:[s,sy,s*s1x(.85,1.1)],r:[s1x(-.1,.1),ry??s1r()*6.28,s1x(-.1,.1)],c:s1p(PC)});occ(x,z,s*.8);if(s>.35)blob(x+.08,z+.1,s*2.4,s*2.4,0)};
@@ -146,7 +146,7 @@ function st1Build(){if(ST1.built)return;ST1.built=true;const t0=performance.now(
 
  /* ---------- 根：幹の根元から戦場へ。太い根から細い根へ分かれ、先は細く、土に潜る（同じ根を並べない） ---------- */
  const RG=[],RPTS=[];
- const rootFrom=(x0,z0,ang,len,r0,depth,seed)=>{const pts=[];let x=x0,z=z0,a=ang;const n=6;for(let k=0;k<=n;k++){const t=k/n;const yy=r0*(.15-.55*t)-(k===n?r0*.9:0);pts.push(new SV3(x,s1H(x,z)+yy,z));a+=s1x(-.32,.32);x+=Math.cos(a)*len/n;z+=Math.sin(a)*len/n}
+ const rootFrom=(x0,z0,ang,len,r0,depth,seed)=>{const pts=[];let x=x0,z=z0,a=ang;const n=6;for(let k=0;k<=n;k++){const t=k/n;const yy=r0*(.15-.55*t)-(k===n?r0*.9:0);if(k>0&&nearHole(x,z,3.6)){/* 0.21.1 #12：根は敵の穴の手前で土に潜る（穴の上を通らない） */if(pts.length)pts[pts.length-1].y-=r0*.9;break}pts.push(new SV3(x,s1H(x,z)+yy,z));a+=s1x(-.32,.32);x+=Math.cos(a)*len/n;z+=Math.sin(a)*len/n}if(pts.length<3)return;
   const rf=(t,c)=>{let r=(r0*.12+(r0-r0*.12)*Math.pow(1-t,1.5))*(1+.06*Math.sin(t*23+seed));const d=s1Ed(c.x,c.z);if(d<-.4)r=Math.min(r,.3);return r};
   const g=s1Tube(pts,rf,{rs:9,dens:2.2,seed});RG.push(g);const cv=g.userData.cv;for(let t=0;t<=1;t+=.04){const c=cv.getPointAt(t);RPTS.push([c.x,c.z,rf(t,c)])}
   /* 根に沿った接地の影 */for(let t=.05;t<.9;t+=.08){const c=cv.getPointAt(t),tg=cv.getTangentAt(t),r=rf(t,c);blob(c.x+.1,c.z+.12,r*3.2,len/7+r,Math.atan2(tg.x,tg.z))}
@@ -183,9 +183,9 @@ function st1Build(){if(ST1.built)return;ST1.built=true;const t0=performance.now(
   for(let i=0;i<NL;i++)for(let j=0;j<NW;j++){const a=i*(NW+1)+j,b=a+NW+1;idx.push(a,b,a+1,b,b+1,a+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(idx);g.computeVertexNormals();
   /* 葉柄 */const st=new THREE.CylinderGeometry(.008,.014,.16,4);st.rotateZ(Math.PI/2);st.translate(-.56,.02,0);s1Col(st,c=>c.setRGB(.7,.7,.7));return s1Merge([g,st])};
  const gLeaf=[leafGeo(0),leafGeo(1),leafGeo(2)],LL=[[],[],[]];const LCOL=[0x9a6a3a,0xae8442,0x8a4c30,0xa48e6a,0x93975a,0x7e5a34,0xb8963e];
- const leaf=(x,z,s)=>{if(nearHole(x,z,3.2))return;const k=Math.floor(s1r()*3),y=s1H(x,z)+.02;LL[k].push({p:[x,y,z],s:[s,s*s1x(.8,1.3),s],r:[s1x(-.06,.06),s1r()*6.28,s1x(-.06,.06)],c:s1p(LCOL)});return 1};
+ const leaf=(x,z,s)=>{if(nearHole(x,z,3.2))return;for(const L of [LB,LM])for(const V of L)for(const q of V){if(Math.hypot(x-q.p[0],z-q.p[2])<s*.55+Math.max(q.s[0],q.s[2])*.8)return}/* 0.21.1 #15：石が落ち葉を突き抜けないよう、石の近くには葉を置かない */const k=Math.floor(s1r()*3),y=s1H(x,z)+.02;LL[k].push({p:[x,y,z],s:[s,s*s1x(.8,1.3),s],r:[s1x(-.06,.06),s1r()*6.28,s1x(-.06,.06)],c:s1p(LCOL)});return 1};
  for(const [x,z,r] of TRK)for(let k=0;k<22;k++){const a=s1r()*6.28,d=r*s1x(1.1,2.3);leaf(x+Math.cos(a)*d,z+Math.sin(a)*d,s1x(2,3.6))}
- for(const [ex,ez,nx,nz] of EPT){const n=1+Math.floor(s1r()*3);for(let k=0;k<n;k++){const out=s1x(-.3,3.5),x=ex+nx*out+(nz?s1x(-3,3):0),z=ez+nz*out+(nx?s1x(-3,3):0);if(free(x,z,.6))leaf(x,z,s1x(1.8,3.2))}}
+ for(const [ex,ez,nx,nz] of EPT){const n=1+Math.floor(s1r()*3);for(let k=0;k<n;k++){const out=s1x(2.8,5)/* 0.21.1 #1：外周の大きな葉は境界の外側へ（境界の土手・苔・石が見えるように） */,x=ex+nx*out+(nz?s1x(-3,3):0),z=ez+nz*out+(nx?s1x(-3,3):0);if(free(x,z,.6))leaf(x,z,s1x(1.8,3.2))}}
  for(let i=0;i<22;i++){let x,z,tr=0;do{x=s1x(-AX+2,AX-2);z=s1x(-AZ+2,AZ-2);tr++}while(tr<20&&(Math.hypot(x-st[0],z-st[1])<7||!free(x,z,1.2)));leaf(x,z,s1x(1.7,2.8))}
  /* 小枝：細い先細りの棒に、小さな分かれ */const twigGeo=(seed)=>{const g1=s1Tube([new SV3(-1,0,0),new SV3(-.2,.03,.05*seed),new SV3(1,0,-.04)],t=>.07*(1-.6*t),{rs:6,dens:5,seed});const g2=s1Tube([new SV3(.1,.02,0),new SV3(.45,.04,.18*(seed?1:-1)),new SV3(.75,.03,.32*(seed?1:-1))],t=>.035*(1-.7*t),{rs:5,dens:6,seed:seed+1});const g=s1Merge([g1,g2]);s1Col(g,c=>c.setHex(0x7a5a3c));return g};
  const gTwig=[twigGeo(0),twigGeo(1)],TW=[[],[]];const twig=(x,z,s)=>{if(nearHole(x,z,3.2))return;TW[Math.floor(s1r()*2)].push({p:[x,s1H(x,z)+.04*s,z],s:[s,s,s],r:[0,s1r()*6.28,s1x(-.04,.04)],c:s1p([0xffffff,0xe6d8c8,0xcfc0ae])})};
@@ -201,7 +201,8 @@ function st1Build(){if(ST1.built)return;ST1.built=true;const t0=performance.now(
  const pLong=(p,c,n,ox=0,oz=0)=>{for(let i=0;i<n;i++){const a=i/n*6.28+s1r()*.8;s1Blade(p,c,{x:ox+Math.cos(a)*.06,z:oz+Math.sin(a)*.06,h:s1x(.45,.75),w:s1x(.04,.06),lean:s1x(.3,.55),bend:s1x(.05,.2),ang:a,seg:4})}};
  const pFern=(p,c,nf,np,ox=0,oz=0)=>{for(let f=0;f<nf;f++){const a=f/nf*6.28+s1r()*.6,L=s1x(.55,.85),cs=Math.cos(a),sn=Math.sin(a);s1Blade(p,c,{x:ox,z:oz,h:L*.55,w:.012,lean:L*.7,ang:a,seg:3});for(let k=1;k<=np;k++){const t=k/(np+1),ll=L*.7*t*t,x=ox+cs*ll,z=oz+sn*ll,y=L*.55*t*(1-.35*t);for(const sg of[-1,1]){const tp=[],tc=[];s1Blade(tp,tc,{x,z,h:.02*(1-t),w:.03*(1.1-t),lean:.15*(1.1-t),ang:a+sg*1.25,seg:2,leaf:1,c0:.6});for(let qq=1;qq<tp.length;qq+=3)tp[qq]+=y;p.push(...tp);c.push(...tc)}}}};
  const GGs=[s1MkG((p,c)=>{pFern(p,c,4,4);pLong(p,c,2,.22,.1)}),s1MkG((p,c)=>{pLong(p,c,4);pFine(p,c,5,.16,-.1)})];const GV=[[],[]];
- const veg=(x,z,s)=>{if(nearHole(x,z,3.2))return;if(s1Ed(x,z)<-.35&&z>0)return;/* 手前（南）側の戦場内には置かない */const k=s1r()<.55?0:1;const south=z>AZ-1&&Math.abs(z)-AZ>Math.abs(x)-AX;GV[k].push({p:[x,s1H(x,z)-.03,z],s:s*(south?.75:1.35),r:[s1x(-.06,.06),s1r()*6.28,s1x(-.06,.06)],c:s1p([0x6e9a48,0x5f8a40,0x7aa652,0x88a85a])})};
+ const inPeb=(x,z,m)=>{for(const L of [LB,LM])for(const V of L)for(const q of V){if(Math.hypot(x-q.p[0],z-q.p[2])<Math.max(q.s[0],q.s[2])*(m||.95))return true}return false};
+ const veg=(x,z,s)=>{if(nearHole(x,z,3.2))return;if(inPeb(x,z))return;/* 0.21.1 #15：石の中から草を生やさない */if(s1Ed(x,z)<-.35&&z>0)return;/* 手前（南）側の戦場内には置かない */const k=s1r()<.55?0:1;const south=z>AZ-1&&Math.abs(z)-AZ>Math.abs(x)-AX;GV[k].push({p:[x,s1H(x,z)-.03,z],s:s*(south?.75:1.35),r:[s1x(-.06,.06),s1r()*6.28,s1x(-.06,.06)],c:s1p([0x6e9a48,0x5f8a40,0x7aa652,0x88a85a])})};
  for(const [ex,ez,nx,nz] of EPT){const n=4+Math.floor(s1r()*7),cx0=ex+nx*s1x(.4,2.5),cz0=ez+nz*s1x(.4,2.5);for(let k=0;k<n;k++){const a=s1r()*6.28,d=s1x(0,2.2);veg(cx0+Math.cos(a)*d*(nx?0.6:1.6),cz0+Math.sin(a)*d*(nz?0.6:1.6),s1x(.8,1.3))}}
  for(const [x,z,r] of RPTS)if(s1r()<.18){const a=s1r()*6.28;veg(x+Math.cos(a)*(r+.3),z+Math.sin(a)*(r+.3),s1x(.6,1))}
  for(const q of LB.flat())if(s1r()<.7){for(let k=0;k<2;k++){const a=s1r()*6.28,d=Math.max(q.s[0],q.s[2])*s1x(.9,1.2);veg(q.p[0]+Math.cos(a)*d,q.p[2]+Math.sin(a)*d,s1x(.6,.95))}}
@@ -241,6 +242,7 @@ function st1Build(){if(ST1.built)return;ST1.built=true;const t0=performance.now(
  gLeaf.forEach((g,v)=>s1Inst(g,mLeaf,LL[v],{cs:24}));gTwig.forEach((g,v)=>s1Inst(g,mPebS,TW[v],{cs:24,small:1}));s1Inst(gHusk,mPebS,HU,{cs:24,small:1});
  if(DR.length)s1Inst(new THREE.SphereGeometry(1,12,8),mDrop,DR,{cs:60,small:1,recv:false,ro:2});
  const mVeg=s1WindMat(.8);GGs.forEach((g,v)=>s1Inst(g,mVeg,GV[v],{cs:20}));
+ {/* 0.21.1：重なりの検査結果（確認用） */const A={rootNearHole:0,vegInPeb:0,leafOnPeb:0,pebInHole:0};for(const q of RPTS)if(nearHole(q[0],q[1],2.8))A.rootNearHole++;for(const V of GV)for(const q of V)if(inPeb(q.p[0],q.p[2],.9))A.vegInPeb++;for(const V of LL)for(const q of V){for(const L of [LB,LM])for(const W of L)for(const p of W)if(Math.hypot(q.p[0]-p.p[0],q.p[2]-p.p[2])<q.s[0]*.5+Math.max(p.s[0],p.s[2])*.6)A.leafOnPeb++}for(const L of [LB,LM])for(const W of L)for(const p of W)if(nearHole(p.p[0],p.p[2],2.6))A.pebInHole++;ST1.aud=A}
  ST1.ms=performance.now()-t0;console.log('ST1 built',JSON.stringify({t:Math.round(ST1.ms),meshes:ST1.set.length,peb:LB.flat().length+LM.flat().length,grv:LG.flat().length,leaf:LL.flat().length,veg:GV.flat().length}))}
 
 /* =================== 表示の切り替え =================== */
