@@ -7,9 +7,9 @@
 import sys, os, json, shutil, re
 
 PREFIX = "minotta-claude:"          # localStorage のキーの頭につける
-APP_NAME = "ミノッタ！C"            # ホーム画面に出る名前
+APP_NAME = "3Dゲーム試作"  # home screen name (generic, no proper nouns)
 APP_ID = "minotta-claude"           # manifest id
-SCOPE = "/minotta-claude/"          # GitHub Pages のパス（リポジトリ名）
+SCOPE = "./"  # relative to manifest, independent of repo name
 
 src, dst = sys.argv[1], sys.argv[2]
 os.makedirs(dst, exist_ok=True)
@@ -50,7 +50,7 @@ open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write(html)
 # 3) manifest
 mp = os.path.join(src, "manifest.webmanifest")
 m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
-m.update({"id": APP_ID, "name": "ミノッタ！（Claude版）", "short_name": APP_NAME,
+m.update({"id": APP_ID, "name": APP_NAME, "short_name": APP_NAME,
           "start_url": SCOPE, "scope": SCOPE, "display": m.get("display", "fullscreen"),
           "orientation": m.get("orientation", "landscape")})
 json.dump(m, open(os.path.join(dst, "manifest.webmanifest"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
