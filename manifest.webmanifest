@@ -1,8 +1,8 @@
 {
- "name": "ミノッタ！（Claude版）",
- "short_name": "ミノッタ！C",
- "start_url": "/minotta-claude/",
- "scope": "/minotta-claude/",
+ "name": "3Dゲーム試作",
+ "short_name": "3Dゲーム試作",
+ "start_url": "./",
+ "scope": "./",
  "display": "fullscreen",
  "orientation": "landscape",
  "background_color": "#2c4a26",

@@ -4,12 +4,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="ミノッタ！C">
+<meta name="apple-mobile-web-app-title" content="3Dゲーム試作">
 <meta name="theme-color" content="#2c4a26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ミノッタ！試作</title>
+<title>3Dゲーム試作</title>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 明るく素朴な、植物と果物の世界のゲーム（人の作った物は出さない）。IDEA: 葉っぱの札・果汁のゲージ・花びら。PICTURE: 3D戦場。
@@ -412,10 +412,10 @@ body.bnr #toast{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)}
 <div id="coach"></div>
 <div id="cutin"><div class="spot"></div><div class="stage"></div><div class="pan"><small class="tag"></small><div class="row kind"><i>種類名</i><b></b></div><div class="row ind"><i>個体名</i><b></b></div><div class="line"></div></div><span class="nx">タップで次へ ▶</span><div id="galBar"><span id="galN"></span><button class="btn sub" id="galEnd">終了</button><button class="btn sub" id="galNx">次へ ▶</button></div></div>
 <button id="spBtn" aria-label="スペシャル"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="31" fill="none" stroke="#2a160acc" stroke-width="9"/><circle id="spG" cx="36" cy="36" r="31" fill="none" stroke="#ffe14a" stroke-width="5.5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 36 36)"/></svg><span class="sl"></span><span class="cap">スペシャル</span></button>
-<div id="bossBar"><b>ネグサレグモ</b><div class="bar"><i id="bossI"></i></div></div>
+<div id="bossBar"><b>敵ボスA（仮）</b><div class="bar"><i id="bossI"></i></div></div>
 
 <div id="title" class="safe"><div class="tbox">
- <div class="logo"><h1>ミノッタ！</h1><p>地域1 試作（6ステージ）<br>左半分をなぞって移動、右半分をなぞって照準と攻撃。<br>PC：WASDで移動、矢印キーで攻撃、Escでポーズ。</p></div>
+ <div class="logo"><h1>3Dゲーム試作</h1><p>地域1 試作（6ステージ）<br>左半分をなぞって移動、右半分をなぞって照準と攻撃。<br>PC：WASDで移動、矢印キーで攻撃、Escでポーズ。</p></div>
  <div class="tbtns"><button class="btn" id="bNew"><span class="ic" data-ic="sprout"></span>はじめから</button><button class="btn sub" id="bCont"><span class="ic" data-ic="play"></span>つづきから</button><button class="btn sub" id="bZk"><span class="ic" data-ic="star"></span>キャラクター図鑑</button><p id="contInfo" style="font-size:12px;margin:4px 0 0;text-shadow:0 1px 0 #0008"></p>
  <div id="upd" style="display:none"><span id="updT">新しい版があります</span><button class="btn" id="bUpd"><span class="ic" data-ic="sprout"></span>更新</button></div></div>
  <div id="verT"></div>
@@ -426,7 +426,7 @@ body.bnr #toast{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)}
 <p>動き</p><div class="zkSeg" id="zkMode"><button data-v="idle">待機</button><button data-v="move">移動</button><button data-v="atk">攻撃</button><button data-v="wake" id="zkWake">目覚め</button></div>
 <div id="zkNutR"><p>デザイン</p><div class="zkSeg" id="zkNut"><button data-v="1">新デザイン</button><button data-v="0">前の形</button></div></div>
 <p class="zkHint">ドラッグで回す・ピンチ／ホイールで拡大</p></div></div></div>
-<div id="atkFx"></div><div id="gStart" aria-label="ゲームスタート"><div class="gsDim"></div><div class="gsFx" id="gsFx"></div><div class="gsIn"><div class="gsT" id="gsT">ゲームスタート！</div><div class="gsR" id="gsR">地域1「芽吹きの野」</div></div><div class="gsTap"><button class="btn" id="gsGo">ゲームスタート</button></div><div id="gsEx">！</div></div><div class="ov safe" id="ovAtk"><div class="panel atkp" style="width:min(760px,100%)">
+<div id="atkFx"></div><div id="gStart" aria-label="ゲームスタート"><div class="gsDim"></div><div class="gsFx" id="gsFx"></div><div class="gsIn"><div class="gsT" id="gsT">ゲームスタート！</div><div class="gsR" id="gsR">地域1「エリア1（仮）」</div></div><div class="gsTap"><button class="btn" id="gsGo">ゲームスタート</button></div><div id="gsEx">！</div></div><div class="ov safe" id="ovAtk"><div class="panel atkp" style="width:min(760px,100%)">
  <h2 class="atkHd">最初の力を選んでください<small>このランで使う基本攻撃です（ランの途中では変わりません）</small></h2>
  <div class="cards" id="atkCards"></div>
  <div class="atkGoRow"><div id="atkPv"><span id="atkHint">カードをタップしてくらべてね。決めたら右のボタンで出発</span></div><button class="btn" id="atkGo" disabled>えらんでね</button></div>
@@ -479,7 +479,7 @@ body.bnr #toast{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 84px)}
 {
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const SAVE='minotta_proto_v1',CFG='minotta_cfg_v1';
+const SAVE='minotta_co_save_v1',CFG='minotta_co_cfg_v1';
 const cfg=Object.assign({shake:true,map:false,se:true},store.get(CFG)||{});
 
 /* ---- 仮の数値（正式バランスではない） ---- */
@@ -732,7 +732,7 @@ const RKP=[];/* 戦場内の石（根はこの下をくぐる） */const nearH=(
  for(let i=0;i<130;i++){const side=rr();let x,z;if(side<.45){x=rs(-AX-26,AX+26);z=rs(-AZ-4,-AZ-24)}else if(side<.85){x=(rr()<.5?-1:1)*rs(AX+4,AX+22);z=rs(-AZ-20,AZ+8)}else{x=rs(-AX-26,AX+26);z=rs(AZ+9,AZ+20)}tree(x,z,rs(.9,1.6))}
  const bush=[];for(let i=0;i<200;i++){const t=(i+rs(-.45,.45))/200*Math.PI*2,j=rs(-.8,1.4),x=Math.cos(t)*(AX+3.2+j)*1.02,z=Math.sin(t)*(AZ+3.2+j)*1.08;bush.push({p:[clamp(x,-AX-3.6,AX+4),.4-rs(0,.2),clamp(z,-AZ-3.6,AZ+4)],s:rr()<.2?rs(1.1,1.5):rs(.55,1.05),c:green[Math.floor(rr()*4)]})}
  const tm=seeThru(new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad}));
- const mBark=seeThru(TMt(0xffffff,texBark,.06));inst(geoTrunk,mBark,trunks,1);inst(geoTrunk,mBark,snag,1);inst(new THREE.CircleGeometry(1,14),new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad,map:texRings}),cut);inst(geoSLL,tm,moss);inst(geoPl0b,mBlob,blobs);inst(geoSL,tm,leaves.concat(bush,hedge),1);inst(geoSL,tm,hb,1);inst(geoSL,tm,fruits,1);
+ const mBark=seeThru(TMt(0xffffff,texBark,.06));LK.tr={nLeaves:leaves.length,trunks:inst(geoTrunk,mBark,trunks,1),snag:inst(geoTrunk,mBark,snag,1),cut:inst(new THREE.CircleGeometry(1,14),new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad,map:texRings}),cut),moss:inst(geoSLL,tm,moss),blobs:inst(geoPl0b,mBlob,blobs),leaves:inst(geoSL,tm,leaves.concat(bush,hedge),1),hb:inst(geoSL,tm,hb,1),fruits:inst(geoSL,tm,fruits,1)};
  const grass=[];for(let i=0;i<1500;i++){const x=rs(-AX-28,AX+28),z=rs(-AZ-25,AZ+19);if(Math.abs(Math.abs(x)-AX-1.2)<.6||Math.abs(Math.abs(z)-AZ-1.2)<.6)continue;if(rr()<.45||nearH(x,z,2.7))continue;const h=rs(.28,.6),w=rs(.3,.55);grass.push({p:[x,h/2-.02,z],s:[w,h,w],r:[rs(-.15,.15),rr()*6.28,rs(-.15,.15)],c:[0x5aa83c,0x79c24e,0x4f9a34,0x8ccf5a][Math.floor(rr()*4)]})}
  const gmat=new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad});gmat.onBeforeCompile=sh=>{sh.uniforms.uT=timeU;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat ph=instanceMatrix[3].x*.45+instanceMatrix[3].z*.3;transformed.x+=sin(uT*1.8+ph)*.22*(position.y+.5);transformed.z+=cos(uT*1.3+ph)*.12*(position.y+.5);\n#endif')};gmat.side=THREE.DoubleSide;geoTufts.forEach((g,k)=>LK.old.push(inst(g,gmat,grass.filter((_,i)=>i%3===k))));LK.gmat=gmat;
  const fl=[],FL=[0xffffff,0xffd1e6,0xfff27a,0xffb0b0,0xd9c2ff];for(let i=0;i<700;i++){const x=rs(-AX-26,AX+26),z=rs(-AZ-24,AZ+18),inside=Math.abs(x)<AX&&Math.abs(z)<AZ;if(inside&&rr()<.75||nearH(x,z,2.7))continue;const c=FL[Math.floor(rr()*FL.length)];
@@ -764,8 +764,8 @@ const RKP=[];/* 戦場内の石（根はこの下をくぐる） */const nearH=(
    const a0=a.clone().addScaledVector(dir,cv.rad(t)*.3),mid=a.clone().lerp(b,.5).add(new THREE.Vector3(rs(-.5,.5),0,rs(-.5,.5))),cv2=rootTube([a0,mid,b],Math.min(.3,cv.rad(t)*.6),.06,barkTD,rr()<.5?1:0,rr()*6);soilB(cv2,.15,.9,.12,.9);/* 枝は親の根の側面から、親より細く生える（節の玉は作らない） */
    if(rr()<.7){const t2=rs(.35,.7),c=cv2.getPointAt(t2),tg2=cv2.getTangentAt(t2),s3=rr()<.5?1:-1,e=c.clone().add(new THREE.Vector3(-tg2.z*s3,0,tg2.x*s3).multiplyScalar(rs(.8,1.6)).addScaledVector(tg2,.6));rootTube([c,c.clone().lerp(e,.5),e],Math.min(.12,cv2.rad(t2)*.6),.03,barkTD,0,0)}
    t+=rs(.1,.22)}}
- inst(geoPl0b,mBlobR,rsh);
- LK.old.push(inst(new THREE.SphereGeometry(1,10,6),new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad}),mound));LK.mound=mound;inst(geoB,new THREE.MeshBasicMaterial({color:0xffffff}),crk);
+ LK.rsh=inst(geoPl0b,mBlobR,rsh);
+ LK.old.push(inst(new THREE.SphereGeometry(1,10,6),new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad}),mound));LK.mound=mound;LK.crk=inst(geoB,new THREE.MeshBasicMaterial({color:0xffffff}),crk);
  const tm2=seeThru(new THREE.MeshToonMaterial({color:0xffffff,gradientMap:grad})),st=[],cp=[],dots=[],gl=[],gb=[];
  for(let i=0;i<26;i++){const a=rr()*6.28,rad=Math.sqrt(rr())*GROVE[2],x=GROVE[0]+Math.cos(a)*rad,z=GROVE[1]+Math.sin(a)*rad*.8,big=rr()<.35,s=big?rs(1.8,2.6):rs(.6,1.1);if(Math.abs(x)>AX-2||Math.abs(z)>AZ-2||nearH(x,z,2.4+s*.5))continue;
   const ry=rr()*6.28,ox=Math.cos(ry)*.9*.28*s,oz=-Math.sin(ry)*.9*.28*s;st.push({p:[x,s*.75,z],s:[.28*s,1.5*s,.28*s],r:[0,ry,0],c:0xfff3e0});const cc=[0x9b7ae0,0x6fc4e8,0xff8fb8][i%3];cp.push({p:[x+ox,s*1.42,z+oz],s:[s*.95,s*.6,s*.95],r:[0,ry,0],c:cc});gl.push({p:[x+ox,s*1.42,z+oz],s:[s*.92,1,s*.92],c:new THREE.Color(cc).multiplyScalar(.6).getHex()});gb.push({p:[x,.03,z],s:[2.3*s,2.3*s,1],r:[-Math.PI/2,0,0]});for(let k=0;k<5;k++){const b=rr()*6.28;dots.push({p:[x+ox+Math.cos(b)*s*.5,s*1.42+s*.5,z+oz+Math.sin(b)*s*.5],s:.13*s,c:0xffffff})}
@@ -809,7 +809,7 @@ const RKP=[];/* 戦場内の石（根はこの下をくぐる） */const nearH=(
  const add=(...ms)=>{for(const m of ms){m.visible=false;LK.hq.push(m)}};
  const rk=[],rkb=[],peb=[];for(const q of LK.rock){const [x,y,z]=q.p,s=q.s;rk.push({p:[x,s[1]*.16,z],s:[s[0]*1.05,s[1]*1.05,s[2]*1.05],r:q.r,c:0xffffff});rkb.push({p:[x+.06,.022,z+.08],s:[s[0]*2.6,s[2]*2.6,1],r:[-Math.PI/2,0,0]});if(Math.abs(x)<AX&&Math.abs(z)<AZ)for(let k=0;k<3;k++){const a=hr()*6.28,d=Math.max(s[0],s[2])*hs(1.1,1.6);peb.push({p:[x+Math.cos(a)*d,.02,z+Math.sin(a)*d],s:[hs(.05,.11),hs(.05,.09),hs(.05,.1)],r:[0,hr()*3,0],c:0xffffff})}}
  const bigR=[],bigB=[];for(const q of LK.stumps){if(q.moss)continue;const [x,,z]=q.p;bigR.push({p:[x,.24,z],s:[1.25,1.0,1.15],r:q.r,c:0xffffff,v:q.v})}for(const q of LK.pebb)peb.push({p:[q.p[0],.03,q.p[2]],s:q.s,r:q.r,c:0xffffff});
- [0,1,2,3].forEach(v=>add(inst(gR[v],mRockH,rk.filter((_,i)=>i%4===v),1)));add(inst(geoPl0b,mBlob,rkb));[0,1,2].forEach(v=>add(inst(gRM[v],mRockHS,bigR.filter(q=>q.v===v),1)));add(inst(gRP,mRockH,peb));
+ LK.iRock=LK.hq.length;[0,1,2,3].forEach(v=>add(inst(gR[v],mRockH,rk.filter((_,i)=>i%4===v),1)));add(inst(geoPl0b,mBlob,rkb));[0,1,2].forEach(v=>add(inst(gRM[v],mRockHS,bigR.filter(q=>q.v===v),1)));add(inst(gRP,mRockH,peb));LK.iRockE=LK.hq.length;
  /* ---- 草：葉に厚み（中央で折れたV字の断面）、根元は暗く先は明るい。束の形を5種類（細長・短く密・弓なり・広い葉のロゼット・小さな葉の群れ）。生える量は場所でむらを作る ---- */
  const mkG=(n,hs0,ws,ls,leaf,sg)=>{const pos=[],nor=[],col=[];const bl=(ox,oz,h,w,lean,ang,sh)=>{const seg=sg||(leaf?4:3),L=[];const cs=Math.cos(ang),sn=Math.sin(ang),sx=-sn,sz=cs;for(let i=0;i<=seg;i++){const t=i/seg,ww=leaf?w*Math.pow(Math.sin(Math.PI*Math.min(1,t*.92+.08)),.7):w*Math.pow(1-t,.85),cx=ox+cs*lean*t*t,cz=oz+sn*lean*t*t,y=h*t*(leaf?1-.45*t:1),fold=ww*(leaf?.35:.5);
     L.push([[cx+sx*ww-cs*fold*.4,y-fold*.25,cz+sz*ww-sn*fold*.4],[cx,y+fold*.15,cz],[cx-sx*ww-cs*fold*.4,y-fold*.25,cz-sz*ww-sn*fold*.4],t])}
@@ -834,124 +834,66 @@ const RKP=[];/* 戦場内の石（根はこの下をくぐる） */const nearH=(
  const gCapH=(()=>{const g=geoCap.clone(),P=g.attributes.position,cl=[];for(let i=0;i<P.count;i++){const y=P.getY(i),c=.74+.3*clamp(y,0,1);cl.push(c,c,c)}g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));return g})();
  const mStemH=seeThru(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:0})),mCapH=seeThru(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:0}));
  const wq=L=>L.map(q=>Object.assign({},q,{c:0xf7f3ea}));/* 軸は白っぽく（暖色の光で肌色に見えないように） */add(inst(gStemH,mStemH,wq(LK.st),1),inst(gCapH,mCapH,LK.cp,1),inst(gStemH,mStemH,wq(LK.ms),1),inst(gCapH,mCapH,LK.mc,1));
- /* ---- 根に沿った土の盛り上がり：緑の楕円でなく、土と苔の色で低くなだらかに ---- */{const MCs=[0x7c7a4a,0x737548,0x6c7a44,0x7a7247];add(inst(new THREE.SphereGeometry(1,10,6),new THREE.MeshLambertMaterial({color:0xffffff}),LK.mound.map((q,i)=>Object.assign({},q,{s:[q.s[0],q.s[1]*.6,q.s[2]],c:MCs[i%4]}))))}
+ /* ---- 根に沿った土の盛り上がり：緑の楕円でなく、土と苔の色で低くなだらかに ---- */LK.iMound=LK.hq.length;{const MCs=[0x7c7a4a,0x737548,0x6c7a44,0x7a7247];add(inst(new THREE.SphereGeometry(1,10,6),new THREE.MeshLambertMaterial({color:0xffffff}),LK.mound.map((q,i)=>Object.assign({},q,{s:[q.s[0],q.s[1]*.6,q.s[2]],c:MCs[i%4]}))))}
  /* ---- 若芽（従来の円柱の芽を、2枚葉の芽に） ---- */{const L=[];for(let i=0;i<LK.sp.length;i+=2){const q=LK.sp[i];L.push({p:[q.p[0],-.02,q.p[2]],s:hs(.5,.75),r:[0,hr()*6.28,0],c:0x8cc45a})}add(inst(gG[4],gmH,L))}
  /* ---- 根：樹皮の模様と凹凸、ざらついた材質 ---- */{const mA=new THREE.MeshStandardMaterial({color:0x765639,map:texBark,bumpMap:texBark,bumpScale:.06,roughness:.95,metalness:0}),mB=new THREE.MeshStandardMaterial({color:0x5f452e,map:texBark,bumpMap:texBark,bumpScale:.06,roughness:.95,metalness:0});/* 樹皮の模様は根の長さに合わせてくり返す（長い根で模様が引き伸ばされないように） */const TC={},MC={};for(const m of LK.roots){const n=Math.max(1,Math.round(m.userData.L/2.2)),dk=m.material.color.getHex()===0x5e3e26,k=n+(dk?'d':'');if(!MC[k]){let t=TC[n];if(!t){t=TC[n]=texBark.clone();t.repeat.set(n,1);t.center.set(.5,.5);t.rotation=Math.PI/2;/* 溝が根の長さ方向に走るよう90度回す */t.needsUpdate=true}const b=dk?mB:mA;MC[k]=b.clone();MC[k].map=MC[k].bumpMap=t;MC[k].vertexColors=true}m.userData.mO=m.material;m.userData.mH=MC[k];/* 地面に近い所ほど暗く（接地のかげり）、上面は明るい */const P=m.geometry.attributes.position,cl=[];for(let i=0;i<P.count;i++){const c=.5+.55*clamp((P.getY(i)+.12)/.32,0,1);cl.push(c,c,c)}m.geometry.setAttribute('color',new THREE.Float32BufferAttribute(cl,3))}}
 }
 /* 光の切り替え。LOOK0＝従来、LOOKH＝品質サンプル */
 const fill=new THREE.DirectionalLight(0xc8d8ff,0);fill.position.set(-12,7,8);S.add(fill);
 const LOOK0={sky:SKY,sun:.72,hemi:.42,hs:0xf2f0dc,hg:0x4a6a3a,sc:0xfff0d0,fill:0,rim:.38,fn:30,ff:62},LOOKH={sky:0xbac8b2,sun:.74,hemi:.46,hs:0xeef2f2,hg:0x6e5e44,sc:0xffe4c0,fill:.2,rim:.3,fn:21,ff:60};let LOOK=LOOK0;
-function applyLook(on){on=!!on;if(LK.init&&LK.on===on)return;LK.init=1;LK.on=on;RIMU.value=on?.55:0;SPU.value=on?.13:0;if(window.__heroReady)heroLook(on);OUT.color.setHex(on?0x3c2618:0x2b1d12);/* 0.16.7：輪郭は真っ黒でなく濃い焦げ茶 */{const d=on?[78,112,156,200,234,255]:[125,195,255];grad.image={data:new Uint8Array(d),width:d.length,height:1};grad.minFilter=grad.magFilter=on?THREE.LinearFilter:THREE.NearestFilter;grad.needsUpdate=true}/* 陰影の段を細かく、なめらかに */for(const m of LK.old)m.visible=!on;for(const m of LK.hq)m.visible=on;for(const m of LK.roots)if(m.userData.mH)m.material=on?m.userData.mH:m.userData.mO;LOOK=on?LOOKH:LOOK0;hemi.color.setHex(LOOK.hs);hemi.groundColor.setHex(LOOK.hg);sun.color.setHex(LOOK.sc);fill.intensity=LOOK.fill;rim.intensity=LOOK.rim;S.fog.near=LOOK.fn;S.fog.far=LOOK.ff;sun.intensity=LOOK.sun;hemi.intensity=LOOK.hemi;S.fog.color.setHex(LOOK.sky);S.background.copy(S.fog.color);if(HQ2&&HQ2.on){hq2Vis(true);hq2Light(true)}}
+function applyLook(on){on=!!on;if(LK.init&&LK.on===on)return;LK.init=1;LK.on=on;RIMU.value=on?.55:0;SPU.value=on?.13:0;if(window.__heroReady)heroLook(on);OUT.color.setHex(on?0x3c2618:0x2b1d12);/* 0.16.7：輪郭は真っ黒でなく濃い焦げ茶 */{const d=on?[78,112,156,200,234,255]:[125,195,255];grad.image={data:new Uint8Array(d),width:d.length,height:1};grad.minFilter=grad.magFilter=on?THREE.LinearFilter:THREE.NearestFilter;grad.needsUpdate=true}/* 陰影の段を細かく、なめらかに */for(const m of LK.old)m.visible=!on;for(const m of LK.hq)m.visible=on;for(const m of LK.roots)if(m.userData.mH)m.material=on?m.userData.mH:m.userData.mO;LOOK=on?LOOKH:LOOK0;hemi.color.setHex(LOOK.hs);hemi.groundColor.setHex(LOOK.hg);sun.color.setHex(LOOK.sc);fill.intensity=LOOK.fill;rim.intensity=LOOK.rim;S.fog.near=LOOK.fn;S.fog.far=LOOK.ff;sun.intensity=LOOK.sun;hemi.intensity=LOOK.hemi;S.fog.color.setHex(LOOK.sky);S.background.copy(S.fog.color)}
 applyLook(false);
-/* ==== 0.19.0 ステージ1 高品質スタイライズド（HQ2）====
-   ステージ1の間だけ有効。「現在（0.18.0）」と「高品質」をプレイ中にタッチで切り替えて比べられる。
-   ・キャラクター、敵、ゲームシステム、カメラ、当たり判定、移動範囲は変えない（見た目の層だけ）
-   ・外部素材なし。地面・岩・根・草・キノコ・倒木・小物はすべてコードで生成（乱数シード固定で同じ配置）
-   ・色：高品質のときだけ sRGB→線形で光を計算し、なだらかな肩のトーンマッピングで白飛びを抑える（現在表示は1ピクセルも変わらない）
-   ・木漏れ日：太陽光だけを、ワールド座標の手続きマスクで弱く遮る（地面・岩・根・草・キャラクターに同じ模様）
-   ・風：共有の風（向き・時刻・ときどき通る強い風の前線）を草・木漏れ日・微粒子・キノコで共有 */
-var HQ2={chunks:[],on:false,built:false,set:[],dap:true,dust:true,low:false,perf:false,ready:false};
-/* 共有の値。ShaderLibの複製でも同じ物を指すよう、数値でなく {x,y,z,w} の入れ物で渡す
-   uDapA：x=時刻 y=強い風の強さ z=木漏れ日の濃さ w=有効(0/1)　uDapW：x,y=風向き z=前線の幅 w=前線の位置 */
-const DAPA={x:0,y:0,z:.55,w:0},DAPW={x:.83,y:.56,z:7,w:-999};
-{const SC=THREE.ShaderChunk,SL=THREE.ShaderLib;
- const G0=`
-uniform vec4 uDapA;uniform vec4 uDapW;varying vec3 vDapW;
-float dapH(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float dapN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(dapH(i),dapH(i+vec2(1.,0.)),f.x),mix(dapH(i+vec2(0.,1.)),dapH(i+1.),f.x),f.y);}
-float dapGust(vec2 q){float d=(dot(q,uDapW.xy)-uDapW.w)/uDapW.z;return uDapA.y*exp(-d*d);}
-float dapDens(vec3 p){float e=max(abs(p.x)/${AX.toFixed(1)},abs(p.z)/${AZ.toFixed(1)});return mix(.5,1.,smoothstep(.4,1.,e));}
-float dapLeaf(vec3 p){vec2 q=p.xz-vec2(.45,.55)*p.y;vec2 w=uDapW.xy;float t=uDapA.x;float ph=dapN(q*.06)*6.2832;float g=dapGust(q);
- vec2 sw=w*(sin(t*.31+ph)*.3+sin(t*.83+ph*1.9)*.1)*(1.+g*2.2)+vec2(-w.y,w.x)*sin(t*.47+ph*1.3)*.08;vec2 dr=w*t*.02;
- float a=dapN((q+sw+dr)*.32),b=dapN((q-sw*.7+dr*.6)*.78+17.);return smoothstep(.36,.7,a*.66+b*.44)*(.55+.7*dapN(q*.045+3.))*dapDens(p);}
-`;
- SC.common+=G0;
- /* ワールド座標を全シェーダーで使えるように */
- SC.project_vertex+=`
-{vec4 dw=vec4(transformed,1.);
-#ifdef USE_INSTANCING
-dw=instanceMatrix*dw;
-#endif
-vDapW=(modelMatrix*dw).xyz;}`;
- /* 高品質のときだけ：入力色をsRGB→線形に（TONE_MAPPING はトーンマッピング有効時だけ定義される） */
- const LIN=v=>`\n#ifdef TONE_MAPPING\n${v}=mix(pow(${v}*.9478673+.0521327,vec3(2.4)),${v}*.0773994,vec3(lessThanEqual(${v},vec3(.04045))));\n#endif\n`;
- SC.color_fragment+=LIN('diffuseColor.rgb');
- SC.emissivemap_fragment+=LIN('totalEmissiveRadiance');
- SL.sprite.fragmentShader=SL.sprite.fragmentShader.replace('#include <alphatest_fragment>',LIN('diffuseColor.rgb')+'#include <alphatest_fragment>');
- /* 木漏れ日：太陽（影を落とす平行光＝0番）だけを弱める */
- SC.lights_fragment_begin=SC.lights_fragment_begin.replace('getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );','getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );\n#ifdef TONE_MAPPING\nif(UNROLLED_LOOP_INDEX==0&&uDapA.w>0.)directLight.color*=1.-uDapA.z*dapLeaf(vDapW);\n#endif');
- SC.lights_lambert_vertex=SC.lights_lambert_vertex.replace('getDirectionalDirectLightIrradiance( directionalLights[ i ], geometry, directLight );','getDirectionalDirectLightIrradiance( directionalLights[ i ], geometry, directLight );\nif(UNROLLED_LOOP_INDEX==0&&uDapA.w>0.)directLight.color*=1.-uDapA.z*dapLeaf(vDapW);');
- for(const k of['lambert','phong','standard','physical','toon','basic','points'])if(SL[k])Object.assign(SL[k].uniforms,{uDapA:{value:DAPA},uDapW:{value:DAPW}});
- /* 肩だけをなだらかに丸めるトーンマッピング（色相を保ち、ふだんの明るさの色はほぼそのまま） */
- SC.tonemapping_pars_fragment=SC.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping( vec3 color ) { vec3 c=color*toneMappingExposure;float m=max(max(c.r,c.g),c.b);const float k=.68;if(m>k){float n=k+(1.-k)*(1.-exp(-(m-k)/(1.-k)));c*=n/m;}float l=dot(c,vec3(.2126,.7152,.0722));return mix(vec3(l),c,1.04); }');
-}
-/* 図鑑・カットインの別シーンは従来どおり（トーンマッピングなし）で描く。メインの描画の負荷も記録する */
-const HQI={calls:0,tris:0};{const _r=R.render.bind(R);R.render=(sc,cam)=>{if(sc!==S&&R.toneMapping){const t=R.toneMapping,e=R.outputEncoding,w=DAPA.w;R.toneMapping=0;R.outputEncoding=THREE.LinearEncoding;DAPA.w=0;_r(sc,cam);R.toneMapping=t;R.outputEncoding=e;DAPA.w=w}else{_r(sc,cam);if(sc===S){HQI.calls=R.info.render.calls;HQI.tris=R.info.render.triangles}}}}
-
-/* ---- 風：向きは一定、強さはゆっくり変わる。6〜14秒に一度、少し強い風の前線が一方向から通り抜ける ---- */
-const HWIND={t:0,next:5,on:0,front:-999,amp:0,sp:8.5};
-function windTick(dt,cxp,czp){HWIND.t+=dt;const d=DAPW;const c=cxp*d.x+czp*d.y;
- if(!HWIND.on){HWIND.next-=dt;if(HWIND.next<=0){HWIND.on=1;HWIND.front=c-26}}
- else{HWIND.front+=HWIND.sp*dt;const k=(HWIND.front-c+26)/52;HWIND.amp=Math.sin(Math.PI*clamp(k,0,1));if(k>=1){HWIND.on=0;HWIND.amp=0;HWIND.next=6+Math.random()*8}}
- DAPA.x=HQ2.low?37:HWIND.t;DAPA.y=HQ2.low?0:HWIND.amp;DAPW.w=HWIND.front}
+/* =====================================================================
+   0.20.0 ステージ1 再調整（ST1）
+   方針：0.18.0のステージ1（キノコ・出現穴・明るさ・ライティング）を基準に戻し、次だけを足す。
+   ・小さな生き物から見た森の床：主人公より大きな小石、砂利の群れ、巨大な落ち葉・小枝・種皮、水滴
+   ・画面に収まらない巨大な幹、幹から伸びて分かれる根、太い落ち枝（境界・屋根）
+   ・土が主役の地面（2つの大きさで模様を重ね、くり返しを目立たせない）と、動かない森の床の明暗
+   ・戦場のふちのすぐ外に、越えられないと分かる盛り上がりと自然物（当たり判定の線＝見た目の線）
+   消したもの：0.19.0の木漏れ日・微粒子・トーンマッピング、年輪の見える折れた木（切り株）、小さな木全体、
+   戦場を横切る長い根。見た目だけで、当たり判定・敵・ゲームの中身は変えない。
+   ===================================================================== */
+var ST1={on:false,built:false,set:[],chunks:[],small:[],low:false,perf:false,want:true,pr:0,ready:false};
+/* 描画の負荷を記録（計測表示用） */
+const S1I={calls:0,tris:0};{const _r=R.render.bind(R);R.render=(sc,cam)=>{_r(sc,cam);if(sc===S){S1I.calls=R.info.render.calls;S1I.tris=R.info.render.triangles}}}
+/* 画素比の上限：ステージ1の修正版では、端末の画素比が高いときに上限を下げられる（QAで変更可） */
+function prMax(){const d=Math.min(devicePixelRatio||1,2);if(typeof ST1==='undefined'||!ST1||!ST1.on)return d;const c=ST1.low?1.25:ST1.pr||(d>=2?1.5:d);return Math.min(d,c)}
 
 /* ---- 乱数（シード固定） ---- */
-let h2s=20261211;const h2r=()=>(h2s=(h2s*16807)%2147483647)/2147483647,h2x=(a,b)=>a+h2r()*(b-a),h2p=a=>a[Math.floor(h2r()*a.length)];
-
-/* ---- 手続きテクスチャ：つなぎ目のない値ノイズ（R=細かな粒 G=中くらいのくぼみ B=大きなむら） ---- */
-function tileNoise(N,f,seed){const L=[];let q=seed;const R2=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<f*f;i++)L.push(R2());const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const fx=x/N*f,fy=y/N*f,ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),g=(a,b)=>L[(b%f)*f+(a%f)];o[y*N+x]=(g(ix,iy)*(1-sx)+g(ix+1,iy)*sx)*(1-sy)+(g(ix,iy+1)*(1-sx)+g(ix+1,iy+1)*sx)*sy}return o}
-function fbm(N,fs,seed){const o=new Float32Array(N*N);let tot=0;fs.forEach(([f,a],k)=>{const n=tileNoise(N,f,seed+k*977);for(let i=0;i<N*N;i++)o[i]+=n[i]*a;tot+=a});for(let i=0;i<N*N;i++)o[i]/=tot;return o}
-function dataTex(N,fill){const d=new Uint8Array(N*N*4);fill(d);const t=new THREE.DataTexture(d,N,N,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
-function normalFromH(N,H,str){return dataTex(N,d=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++){const h=(a,b)=>H[((b+N)%N)*N+((a+N)%N)];const dx=(h(x+1,y)-h(x-1,y))*str,dy=(h(x,y+1)-h(x,y-1))*str,l=Math.hypot(dx,dy,1),i=(y*N+x)*4;d[i]=(-dx/l*.5+.5)*255;d[i+1]=(dy/l*.5+.5)*255;d[i+2]=(1/l*.5+.5)*255;d[i+3]=255}})}
-
-/* ---- 地面の2層：草の筆致（明暗の短い葉）と、土（小石・粒・細いひび）。グレーで描いて色は頂点色から ---- */
-let GTX=null;function groundTex(){if(GTX)return GTX;let q=91;const R5=()=>(q=(q*16807)%2147483647)/2147483647;
+let s1s=20261212;const s1r=()=>(s1s=(s1s*16807)%2147483647)/2147483647,s1x=(a,b)=>a+s1r()*(b-a),s1p=a=>a[Math.floor(s1r()*a.length)];
+const SV3=THREE.Vector3;
+/* ---- 地面の模様：草の筆致と、土（粒・小石・細いひび）。灰色で描き、色は頂点色から ---- */
+let S1T=null;function s1Tex(){if(S1T)return S1T;let q=91;const R5=()=>(q=(q*16807)%2147483647)/2147483647;
  const mk=(draw)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');draw(x,256);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t};
  const W9=(x,f)=>{for(const ox of[-256,0,256])for(const oy of[-256,0,256]){x.save();x.translate(ox,oy);f();x.restore()}};
  const GS=mk((x,N)=>{x.fillStyle='rgb(120,120,120)';x.fillRect(0,0,N,N);for(let i=0;i<40;i++){const cx=R5()*N,cy=R5()*N,r=10+R5()*30,v=R5()<.5?90:160;W9(x,()=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${v},${v},${v},.35)`);g.addColorStop(1,`rgba(${v},${v},${v},0)`);x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)})}
   for(let i=0;i<3200;i++){const cx=R5()*N,cy=R5()*N,l=3+R5()*7,a=-Math.PI/2+(R5()-.5)*1.4,v=Math.floor(60+R5()*190),w=.8+R5()*1.3;W9(x,()=>{x.strokeStyle=`rgba(${v},${v},${v},.8)`;x.lineWidth=w;x.beginPath();x.moveTo(cx,cy);x.quadraticCurveTo(cx+Math.cos(a)*l*.5+(R5()-.5)*2,cy+Math.sin(a)*l*.5,cx+Math.cos(a)*l,cy+Math.sin(a)*l);x.stroke()})}});
- const SO=mk((x,N)=>{x.fillStyle='rgb(170,170,170)';x.fillRect(0,0,N,N);for(let i=0;i<2500;i++){const v=Math.floor(110+R5()*120);x.fillStyle=`rgba(${v},${v},${v},.6)`;x.fillRect(R5()*N,R5()*N,1+R5()*1.5,1+R5()*1.5)}
-  for(let i=0;i<120;i++){const cx=R5()*N,cy=R5()*N,r=1.2+R5()*R5()*5,ro=R5()*3;W9(x,()=>{x.fillStyle='rgba(70,70,70,.55)';x.beginPath();x.ellipse(cx+.6,cy+r*.45,r*1.05,r*.75,ro,0,7);x.fill();const v=Math.floor(190+R5()*60);x.fillStyle=`rgb(${v},${v},${v})`;x.beginPath();x.ellipse(cx,cy,r,r*.7,ro,0,7);x.fill()})}
-  for(let i=0;i<14;i++){let px=R5()*N,py=R5()*N,a=R5()*6.28;W9(x,()=>{x.strokeStyle='rgba(60,60,60,.45)';x.lineWidth=1;x.beginPath();x.moveTo(px,py);let qx=px,qy=py;for(let k=0;k<5;k++){a+=(R5()-.5)*1.2;qx+=Math.cos(a)*7;qy+=Math.sin(a)*7;x.lineTo(qx,qy)}x.stroke()})}});
- return GTX={GS,SO}}
-/* ---- 自然物の材質：Standard＋三方向投影の凹凸（UVのつなぎ目なし）＋色むら。粗さは物ごとに変える ---- */
-let NTEX=null,GN=null,GA=null,ENV=null;
-function natTex(){if(NTEX)return;const N=256;const A=fbm(N,[[32,1],[64,.6],[16,.5]],11),B=fbm(N,[[8,1],[16,.6],[4,.4]],23),Cc=fbm(N,[[4,1],[2,.6]],37);
- NTEX=dataTex(N,d=>{for(let i=0;i<N*N;i++){d[i*4]=A[i]*255;d[i*4+1]=B[i]*255;d[i*4+2]=Cc[i]*255;d[i*4+3]=255}});
- /* 地面の凹凸：細かな粒＋小石の丸いふくらみ＋浅いくぼみ */const H=fbm(N,[[64,1],[32,.8],[128,.35]],51);{let q=7;const R3=()=>(q=(q*16807)%2147483647)/2147483647;for(let k=0;k<140;k++){const cx=R3()*N,cy=R3()*N,r=1.5+R3()*R3()*5,a=.5+R3()*.8;for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){const dd=Math.hypot(x,y)/r;if(dd<1){const i=((Math.floor(cy+y)+N)%N)*N+((Math.floor(cx+x)+N)%N);H[i]+=a*Math.sqrt(1-dd*dd)*.6}}}}
- GN=normalFromH(N,H,2.2);GA=dataTex(N,d=>{for(let i=0;i<N*N;i++){const v=(.8+.2*A[i]+.12*(B[i]-.5))*255;d[i*4]=d[i*4+1]=d[i*4+2]=Math.min(255,v);d[i*4+3]=255}});
- /* 環境光：空（明るい青白）・地平（暖かい薄緑）・地面（土色）のなめらかなグラデーションから作る */
- const es=new THREE.Scene(),g=new THREE.SphereGeometry(10,24,12),P=g.attributes.position,cl=[],cTop=new THREE.Color(0xd6e4ec),cHz=new THREE.Color(0xe8e4c8),cGr=new THREE.Color(0x6f6446),cc=new THREE.Color();
- for(let i=0;i<P.count;i++){const y=P.getY(i)/10;y>0?cc.copy(cHz).lerp(cTop,Math.pow(y,.6)):cc.copy(cHz).lerp(cGr,Math.pow(-y,.4));cc.convertSRGBToLinear();cl.push(cc.r,cc.g,cc.b)}
- g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));es.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
- /* 太陽の方向に柔らかい明るみ */const sm=new THREE.Mesh(new THREE.SphereGeometry(1.6,12,8),new THREE.MeshBasicMaterial({color:new THREE.Color(0xfff0d8).convertSRGBToLinear().multiplyScalar(2.2)}));sm.position.set(9,20,11).normalize().multiplyScalar(8);es.add(sm);
- const pm=new THREE.PMREMGenerator(R);ENV=pm.fromScene(es,.04).texture;pm.dispose()}
-function natMat(o){natTex();const m=new THREE.MeshStandardMaterial({color:o.c||0xffffff,vertexColors:!!o.vc,roughness:o.r??.92,metalness:0,envMap:ENV,envMapIntensity:o.env??.55,bumpMap:NTEX,bumpScale:o.b??.035,map:o.map||null,side:o.side||THREE.FrontSide});
- const sc=(o.s??1.4).toFixed(3),alb=(o.alb??.35).toFixed(3),ch=o.ch||'r';
- const s2=(o.s2??4.1).toFixed(3);m.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 vTriN;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n{vec3 tn=objectNormal;\n#ifdef USE_INSTANCING\ntn=mat3(instanceMatrix)*tn;\n#endif\nvTriN=normalize(mat3(modelMatrix)*tn);}');
-  sh.fragmentShader='varying vec3 vTriN;\n'+sh.fragmentShader.replace('#include <bumpmap_pars_fragment>','#include <bumpmap_pars_fragment>\nvec3 triW(){vec3 n=pow(abs(vTriN),vec3(4.));return n/dot(n,vec3(1.));}\nvec4 triT(float s){vec3 p=vDapW*s,w=triW();return texture2D(bumpMap,p.yz)*w.x+texture2D(bumpMap,p.zx)*w.y+texture2D(bumpMap,p.xy)*w.z;}\nvec2 triDH(){float h=triT('+sc+').r+triT('+s2+').r*.5;return vec2(dFdx(h),dFdy(h))*bumpScale*12.;}')
-   .replace('#include <color_fragment>','#include <color_fragment>\n{vec4 tt=triT('+sc+');diffuseColor.rgb*=mix(1.,.72+.56*tt.g*(.7+.6*tt.'+ch+'),'+alb+');}')
-   .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace('dHdxy_fwd()','triDH()'))};
- m.customProgramCacheKey=()=>'nat'+sc+alb+ch+s2+(o.key||'');return m}
+ const SO=mk((x,N)=>{x.fillStyle='rgb(165,165,165)';x.fillRect(0,0,N,N);for(let i=0;i<60;i++){const cx=R5()*N,cy=R5()*N,r=8+R5()*26,v=R5()<.5?120:200;W9(x,()=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${v},${v},${v},.25)`);g.addColorStop(1,`rgba(${v},${v},${v},0)`);x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2)})}
+  for(let i=0;i<2600;i++){const v=Math.floor(105+R5()*125);x.fillStyle=`rgba(${v},${v},${v},.6)`;x.fillRect(R5()*N,R5()*N,1+R5()*1.5,1+R5()*1.5)}
+  for(let i=0;i<150;i++){const cx=R5()*N,cy=R5()*N,r=1.2+R5()*R5()*5,ro=R5()*3;W9(x,()=>{x.fillStyle='rgba(70,70,70,.5)';x.beginPath();x.ellipse(cx+.6,cy+r*.45,r*1.05,r*.75,ro,0,7);x.fill();const v=Math.floor(185+R5()*60);x.fillStyle=`rgb(${v},${v},${v})`;x.beginPath();x.ellipse(cx,cy,r,r*.7,ro,0,7);x.fill()})}
+  for(let i=0;i<16;i++){let px=R5()*N,py=R5()*N,a=R5()*6.28;W9(x,()=>{x.strokeStyle='rgba(60,60,60,.4)';x.lineWidth=1;x.beginPath();x.moveTo(px,py);let qx=px,qy=py;for(let k=0;k<5;k++){a+=(R5()-.5)*1.2;qx+=Math.cos(a)*7;qy+=Math.sin(a)*7;x.lineTo(qx,qy)}x.stroke()})}});
+ return S1T={GS,SO}}
 
 /* ---- ジオメトリの道具 ---- */
-const V3=THREE.Vector3;
-function merge(gs){let n=0;for(const g of gs)n+=(g.index?g.index.count:g.attributes.position.count);const P=new Float32Array(n*3),N=new Float32Array(n*3),Cc=new Float32Array(n*3),U=new Float32Array(n*2);let o=0;
- for(const g0 of gs){const g=g0.index?g0.toNonIndexed():g0;if(!g.attributes.normal)g.computeVertexNormals();const p=g.attributes.position,nn=g.attributes.normal,c=g.attributes.color,u=g.attributes.uv;for(let i=0;i<p.count;i++,o++){P.set([p.getX(i),p.getY(i),p.getZ(i)],o*3);N.set([nn.getX(i),nn.getY(i),nn.getZ(i)],o*3);Cc.set(c?[c.getX(i),c.getY(i),c.getZ(i)]:[1,1,1],o*3);U.set(u?[u.getX(i),u.getY(i)]:[0,0],o*2)}}
+function s1Merge(gs){let n=0;for(const g of gs)n+=(g.index?g.index.count:g.attributes.position.count);const P=new Float32Array(n*3),N=new Float32Array(n*3),Cc=new Float32Array(n*3),U=new Float32Array(n*2);let o=0;
+ for(const g0 of gs){const g=g0.index?g0.toNonIndexed():g0;if(!g.attributes.normal)g.computeVertexNormals();const p=g.attributes.position,nn=g.attributes.normal,c=g.attributes.color,u=g.attributes.uv;for(let i=0;i<p.count;i++,o++){P[o*3]=p.getX(i);P[o*3+1]=p.getY(i);P[o*3+2]=p.getZ(i);N[o*3]=nn.getX(i);N[o*3+1]=nn.getY(i);N[o*3+2]=nn.getZ(i);if(c){Cc[o*3]=c.getX(i);Cc[o*3+1]=c.getY(i);Cc[o*3+2]=c.getZ(i)}else{Cc[o*3]=Cc[o*3+1]=Cc[o*3+2]=1}if(u){U[o*2]=u.getX(i);U[o*2+1]=u.getY(i)}}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(Cc,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.computeBoundingSphere();return g}
-const vcol=(g,f)=>{const P=g.attributes.position,N=g.attributes.normal,cl=[],c=new THREE.Color();for(let i=0;i<P.count;i++){f(c,P.getX(i),P.getY(i),P.getZ(i),N?N.getY(i):0,i);cl.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));return g};
+const s1Col=(g,f)=>{const P=g.attributes.position,N=g.attributes.normal,cl=[],c=new THREE.Color();for(let i=0;i<P.count;i++){f(c,P.getX(i),P.getY(i),P.getZ(i),N?N.getY(i):0,i);cl.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));return g};
 /* インスタンスを場所ごとのかたまりに分けて描く（画面外のかたまりは描かない） */
-function chunkInst(geo,mat,list,o={}){const cs=o.cs||24,B={},out=[];for(const it of list){const k=Math.floor((it.p[0]+200)/cs)+'_'+Math.floor((it.p[2]+200)/cs);(B[k]||(B[k]=[])).push(it)}
- const ob=new THREE.Object3D(),col=new THREE.Color();for(const k in B){const L=B[k],g=new THREE.BufferGeometry();for(const a in geo.attributes)g.setAttribute(a,geo.attributes[a]);if(geo.index)g.setIndex(geo.index);
-  const im=new THREE.InstancedMesh(g,mat,L.length);let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
-  L.forEach((it,i)=>{ob.position.set(it.p[0],it.p[1],it.p[2]);const s=it.s;typeof s==='number'?ob.scale.setScalar(s):ob.scale.set(s[0],s[1],s[2]);const r=it.r||[0,0,0];ob.rotation.set(r[0],r[1],r[2]);ob.updateMatrix();im.setMatrixAt(i,ob.matrix);im.setColorAt(i,col.setHex(it.c??0xffffff));for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],it.p[a]);mx[a]=Math.max(mx[a],it.p[a])}});
-  if(!geo.boundingSphere)geo.computeBoundingSphere();const pad=geo.boundingSphere.radius*(o.ms||2.5);g.boundingSphere=new THREE.Sphere(new V3((mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2),Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2+pad);
-  const pd=geo.boundingSphere.radius*(o.ms||2.5);im.userData.bb=[mn[0]-pd,mn[2]-pd,mx[0]+pd,mx[2]+pd];HQ2.chunks.push(im);
-  im.castShadow=!!o.shadow;im.receiveShadow=o.recv!==false;im.visible=false;S.add(im);HQ2.set.push(im);out.push(im)}return out}
+function s1Inst(geo,mat,list,o={}){const cs=o.cs||20,B={},out=[];for(const it of list){const k=Math.floor((it.p[0]+200)/cs)+'_'+Math.floor((it.p[2]+200)/cs);(B[k]||(B[k]=[])).push(it)}
+ const ob=new THREE.Object3D(),col=new THREE.Color();if(!geo.boundingSphere)geo.computeBoundingSphere();for(const k in B){const L=B[k],g=new THREE.BufferGeometry();for(const a in geo.attributes)g.setAttribute(a,geo.attributes[a]);if(geo.index)g.setIndex(geo.index);
+  const im=new THREE.InstancedMesh(g,mat,L.length);let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9],ms=0;
+  L.forEach((it,i)=>{ob.position.set(it.p[0],it.p[1],it.p[2]);const s=it.s;typeof s==='number'?ob.scale.setScalar(s):ob.scale.set(s[0],s[1],s[2]);const r=it.r||[0,0,0];ob.rotation.set(r[0],r[1],r[2]);ob.updateMatrix();im.setMatrixAt(i,ob.matrix);im.setColorAt(i,col.setHex(it.c??0xffffff));ms=Math.max(ms,typeof s==='number'?s:Math.max(s[0],s[1],s[2]));for(let a=0;a<3;a++){mn[a]=Math.min(mn[a],it.p[a]);mx[a]=Math.max(mx[a],it.p[a])}});
+  const pad=geo.boundingSphere.radius*ms+.5;g.boundingSphere=new THREE.Sphere(new SV3((mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2),Math.hypot(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2+pad);
+  im.userData.bb=[mn[0]-pad,mn[2]-pad,mx[0]+pad,mx[2]+pad];ST1.chunks.push(im);if(o.small)ST1.small.push(im);
+  im.castShadow=!!o.shadow;im.receiveShadow=o.recv!==false;im.visible=false;if(o.ro)im.renderOrder=o.ro;S.add(im);ST1.set.push(im);out.push(im)}return out}
+function s1Mesh(geo,mat,o={}){const m=new THREE.Mesh(geo,mat);m.castShadow=!!o.shadow;m.receiveShadow=o.recv!==false;m.visible=false;S.add(m);ST1.set.push(m);if(!geo.boundingSphere)geo.computeBoundingSphere();const b=geo.boundingSphere,r=b.radius;m.userData.bb=[b.center.x-r,b.center.z-r,b.center.x+r,b.center.z+r];ST1.chunks.push(m);return m}
 
-/* ---- 風で揺れる草・葉の材質（Lambert・両面）。インスタンスごとに周期・位相・振幅が違う。強い風の前線が通ると大きく倒れる ---- */
-function windMat(k){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});const K=(k??1).toFixed(2);
- m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>',`
+/* ---- 風：外周の草とシダだけ、ゆっくり非同期に揺れる。ときどき少し強い風が通る ---- */
+const S1W={u:{x:0,y:0,z:0,w:0},d:{x:.83,y:.56,z:7,w:-999},t:0,next:5,on:0,amp:0};
+function s1Wind(dt,cx,cz){const W=S1W;W.t+=dt;const c=cx*W.d.x+cz*W.d.y;if(!W.on){W.next-=dt;if(W.next<=0){W.on=1;W.d.w=c-26}}else{W.d.w+=8.5*dt;const k=(W.d.w-c+26)/52;W.amp=Math.sin(Math.PI*clamp(k,0,1));if(k>=1){W.on=0;W.amp=0;W.next=7+Math.random()*8}}W.u.x=ST1.low?0:W.t;W.u.y=ST1.low?0:W.amp}
+function s1WindMat(k){const m=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});const K=(k??1).toFixed(2);
+ m.onBeforeCompile=sh=>{sh.uniforms.uW={value:S1W.u};sh.uniforms.uWd={value:S1W.d};sh.vertexShader='uniform vec4 uW,uWd;\n'+sh.vertexShader.replace('#include <project_vertex>',`
 vec4 mvPosition=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 mvPosition=instanceMatrix*mvPosition;
@@ -959,255 +901,243 @@ vec3 ip=instanceMatrix[3].xyz;
 #else
 vec3 ip=vec3(0.);
 #endif
-{float hh=max(mvPosition.y-ip.y,0.);float r=fract(sin(dot(ip.xz,vec2(12.9898,78.233)))*43758.5453);float t=uDapA.x;float ph=r*6.2832;float amp=(.06+.08*r)*${K};
- float g=dapGust(ip.xz);vec2 w=uDapW.xy;float s=sin(t*(1.05+.7*r)+ph)*amp+sin(t*2.4+ph*2.3)*amp*.35;
- vec2 off=(w*(s+amp*.6+g*.34*${K})+vec2(-w.y,w.x)*sin(t*1.6+ph*1.7)*amp*.45)*hh*min(1.,hh*1.6+.25);mvPosition.xz+=off;mvPosition.y-=dot(off,off)*.35;}
-vDapW=(modelMatrix*mvPosition).xyz;
-mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;`);sh.fragmentShader=sh.fragmentShader.replace(/gl_FrontFacing/g,'true')};m.customProgramCacheKey=()=>'wind'+K;return m}
+{float hh=max(mvPosition.y-ip.y,0.);float r=fract(sin(dot(ip.xz,vec2(12.9898,78.233)))*43758.5453);float t=uW.x;float ph=r*6.2832;float amp=(.05+.07*r)*${K};
+ float dd=(dot(ip.xz,uWd.xy)-uWd.w)/uWd.z;float g=uW.y*exp(-dd*dd);vec2 w=uWd.xy;float s=sin(t*(1.05+.7*r)+ph)*amp+sin(t*2.4+ph*2.3)*amp*.35;
+ vec2 off=(w*(s+amp*.5+g*.3*${K})+vec2(-w.y,w.x)*sin(t*1.6+ph*1.7)*amp*.4)*hh*min(1.,hh*1.6+.25);mvPosition.xz+=off;mvPosition.y-=dot(off,off)*.35;}
+mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;`);sh.fragmentShader=sh.fragmentShader.replace(/gl_FrontFacing/g,'true')};m.customProgramCacheKey=()=>'s1wind'+K;return m}
 
-/* =================== 組み立て（最初にステージ1を高品質で表示するとき1回だけ） =================== */
-function hq2Build(){if(HQ2.built)return;HQ2.built=true;const t0=performance.now();natTex();h2s=20261211;
- const HSI=[...stageHoles(0)],HS=HSI.map(i=>SP[i]),st=STAGES[0].start;
- const nearHole=(x,z,r)=>HS.some(h=>Math.hypot(x-h[0],z-h[1])<r);
- const inF=(x,z,m=0)=>Math.abs(x)<AX-m&&Math.abs(z)<AZ-m,edgeD=(x,z)=>Math.max(Math.abs(x)-AX,Math.abs(z)-AZ);
- /* 配置の重なりを防ぐ簡単な格子（距離制約） */const GRD={},gk=(x,z)=>Math.floor(x/2)+','+Math.floor(z/2);
- const free=(x,z,r)=>{for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=GRD[(Math.floor(x/2)+i)+','+(Math.floor(z/2)+j)];if(L)for(const q of L)if(Math.hypot(x-q[0],z-q[1])<r+q[2])return false}return true},occ=(x,z,r)=>{(GRD[gk(x,z)]||(GRD[gk(x,z)]=[])).push([x,z,r])};
- /* 根の中心線（既存の根の形から、輪ごとの中心と太さを取り出す） */
- const RT=[];for(const m of LK.roots){const P=m.geometry.attributes.position,RS=11;for(let i=0;i+RS<=P.count;i+=RS*2){let x=0,y=0,z=0;for(let k=0;k<RS;k++){x+=P.getX(i+k);y+=P.getY(i+k);z+=P.getZ(i+k)}x/=RS;y/=RS;z/=RS;let r=0;for(let k=0;k<RS;k++)r+=Math.hypot(P.getX(i+k)-x,P.getZ(i+k)-z);RT.push([x,y,z,r/RS])}}
- const RG={};for(const q of RT){const k=Math.floor(q[0]/3)+','+Math.floor(q[2]/3);(RG[k]||(RG[k]=[])).push(q)}
- const rootNear=(x,z)=>{let best=1e9,bq=null;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=RG[(Math.floor(x/3)+i)+','+(Math.floor(z/3)+j)];if(L)for(const q of L){const d=Math.hypot(x-q[0],z-q[2])-q[3];if(d<best){best=d;bq=q}}}return[best,bq]};
+/* ---- 地面の高さ：0.18.0の地面（戦場内のわずかなくぼみ、外側のゆるい起伏）＋戦場のふちのすぐ外の盛り上がり＋巨大な幹の根元 ---- */
+const S1TR=[/* 巨大な幹 x,z,半径 */[-31,-AZ-10.5,7],[4,-AZ-12.5,8.5],[AX*.62+4,-AZ-10.5,6.5],[-AX-10.5,AZ*.22,6.8],[AX+10.5,AZ*.3,7.2],[AX+9,-AZ*.62,5.5]];
+const s1N2=(x,z)=>Math.sin(x*.09+1.3)*Math.cos(z*.11-.4)+Math.sin((x+z)*.05)*.6;
+function s1OldH(x,z){const d=Math.max(Math.abs(x)-AX,Math.abs(z)-AZ);if(d<0){const n=LK.nz(x,z),n2=s1N2(x,z);return -.05*clamp(n2-.3,0,1)-.03*clamp(-n,0,1)}if(d>2.5)return (Math.sin(x*.5)*Math.cos(z*.6)*.5+.45+Math.sin(x*.21+z*.17)*.35)*clamp((d-2.5)/4,0,1);return 0}
+function s1Extra(x,z){const d=Math.max(Math.abs(x)-AX,Math.abs(z)-AZ);let y=0;
+ /* ふちの盛り上がり：戦場の線のすぐ外から立ち上がる。手前（カメラ側）は低く */const south=z>0&&Math.abs(z)-AZ>Math.abs(x)-AX;const amp=south?.32:.62;y+=amp*(1+.3*Math.sin(x*.7+z*.5)+.15*Math.sin(x*1.9-z*1.3))*clamp((d+.05)/1.35,0,1)**1.6*(d>3?clamp(1-(d-3)/4,.55,1):1);
+ for(const [tx,tz,tr] of S1TR){const dd=Math.hypot(x-tx,z-tz)-tr;if(dd<7)y+=1.1*Math.exp(-Math.max(0,dd)/2.2)}
+ for(const h of SP){const hd=Math.hypot(x-h[0],z-h[1]);if(hd<3.6)y*=clamp((hd-2.5)/1.1,0,1)}return y}
+const s1H=(x,z)=>s1OldH(x,z)+s1Extra(x,z);
+const s1Ed=(x,z)=>Math.max(Math.abs(x)-AX,Math.abs(z)-AZ);
 
- /* ---------- 岩：大岩（既存の位置と大きさ）＋子の岩・小石帯 ---------- */
- const rockGeo=(v,det)=>{const g=new THREE.IcosahedronGeometry(1,det),P=g.attributes.position,cache={};const pl=[];const npl=3+Math.floor(h2r()*3);for(let k=0;k<npl;k++){const a=h2r()*6.28,b=(h2r()-.2)*1.2;pl.push([Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b),.5+h2r()*.3])}
-  const sx=h2x(.85,1.3),sz=h2x(.75,1.1),sy=h2x(.72,1.0),lean=h2x(-.25,.25),ph=[h2r()*9,h2r()*9,h2r()*9];
-  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(3)+','+y.toFixed(3)+','+z.toFixed(3);let o=cache[key];if(!o){let r=1+.1*Math.sin(x*2.3+ph[0])*Math.cos(z*2.1+ph[1])+.05*Math.sin(y*4.7+x*3.9+ph[2])+.025*Math.sin(x*9+z*8+ph[1]);let px=x*r,py=y*r,pz=z*r;
-   /* 割れた面：平面で削り、角は丸く（なめらかな最小値） */for(const [nx,ny,nz,d] of pl){const s=px*nx+py*ny+pz*nz;if(s>d-.12){const e=s>d?(s-d)*.85+.06*(1-Math.exp(-(s-d)*8)):.06*Math.pow((s-d+.12)/.12,2)*.5;px-=nx*e;py-=ny*e;pz-=nz*e}}
-   py*=sy;px*=sx;pz*=sz;px+=py*lean;if(py<-.18)py=-.18+(py+.18)*.35;o=cache[key]=[px,py,pz]}P.setXYZ(i,o[0],o[1],o[2])}
-  g.computeVertexNormals();/* 共有頂点の法線をならす */{const N=g.attributes.normal,acc={},kf=i=>P.getX(i).toFixed(3)+','+P.getY(i).toFixed(3)+','+P.getZ(i).toFixed(3);for(let i=0;i<P.count;i++){const k=kf(i),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=N.getX(i);a[1]+=N.getY(i);a[2]+=N.getZ(i)}for(let i=0;i<P.count;i++){const a=acc[kf(i)],l=Math.hypot(...a)||1;N.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}}
-  /* 色：岩ごとの色の違い、下ほど暗く（接地の陰）、地面の近くは土の色、上向きの面に少しだけ苔 */const base=new THREE.Color(h2p([0xa29c8e,0x968f80,0xaaa392,0x8f8a7c,0x9d9a8e])),soil=new THREE.Color(0x6e5a3e),moss=new THREE.Color(0x6f8a48);
-  vcol(g,(c,x,y,z,ny)=>{const ao=.62+.38*clamp((y+.12)/.5,0,1);c.copy(base).multiplyScalar(ao*(.95+.05*Math.sin(x*7+z*5)));if(y<-.02)c.lerp(soil,clamp((-.02-y)/.14,0,1)*.6);const mo=clamp((ny-.62)*2.5,0,1)*clamp(.3+Math.sin(x*3+ph[0])*Math.cos(z*2.6)*.8,0,1)*.55;if(mo>0)c.lerp(moss,mo)});return g};
- const gRB=[rockGeo(0,3),rockGeo(0,2)],gRS=[rockGeo(0,2)],gPeb=[rockGeo(0,1)];
- const mRock=natMat({vc:1,r:.86,b:.022,s:.35,s2:.85,alb:.22,env:.4,ch:'b'});
- const RB=[[],[]],RSm=[[]],PB=[[]],bigs=[];
- const addBig=(x,z,s,ry)=>{const v=Math.floor(h2r()*2),sy=s*h2x(.75,1.05);RB[v].push({p:[x,-sy*h2x(.06,.16),z],s:[s,sy,s*h2x(.85,1.1)],r:[h2x(-.06,.06),ry,h2x(-.06,.06)]});bigs.push([x,z,s]);occ(x,z,s*.9)};
- const addSmall=(x,z,s)=>{if(nearHole(x,z,2.6))return;const v=0;RSm[v].push({p:[x,-s*h2x(.08,.2),z],s:[s,s*h2x(.7,1),s],r:[h2x(-.15,.15),h2r()*6.28,h2x(-.15,.15)]});occ(x,z,s*.8)};
- const addPeb=(x,z,s,c)=>{if(nearHole(x,z,2.3))return;PB[0].push({p:[x,-s*.2,z],s:[s,s*h2x(.5,.8),s*h2x(.7,1.2)],r:[0,h2r()*6.28,0],c:c??h2p([0xffffff,0xf2eee6,0xe6e0d4,0xd8d2c4])})};
- /* 既存の大岩（ステージ1の苔岩）と石：位置・大きさはそのまま。まわりに子の岩と小石を寄せる */
- for(const q of LK.stumps){if(q.moss)continue;const [x,,z]=q.p;addBig(x,z,1.12,q.r[1]);const n=1+Math.floor(h2r()*3);for(let k=0;k<n;k++){const a=q.r[1]+h2x(-1.2,1.2)+(k%2?3.1:0),d=h2x(1.2,1.7);addSmall(x+Math.cos(a)*d,z+Math.sin(a)*d,h2x(.28,.5))}for(let k=0;k<7;k++){const a=h2r()*6.28,d=h2x(1.3,2.4);addPeb(x+Math.cos(a)*d,z+Math.sin(a)*d,h2x(.05,.13))}}
- for(const q of LK.rock){const [x,,z]=q.p,s=Math.max(q.s[0],q.s[2]);if(nearHole(x,z,2.8))continue;s>.5?addBig(x,z,s*1.05,q.r[1]):addSmall(x,z,s*.95);const m=2+Math.floor(h2r()*4);for(let k=0;k<m;k++){const a=h2r()*6.28,d=s*h2x(1.3,2.2);addPeb(x+Math.cos(a)*d,z+Math.sin(a)*d,h2x(.04,.1))}}
- /* 小石帯：ゆるい曲線に沿って、大きさをばらつかせる（戦場の周縁だけ） */
- for(let b=0;b<7;b++){let x,z;do{x=h2x(-AX+3,AX-3);z=h2x(-AZ+3,AZ-3)}while(Math.max(Math.abs(x)/AX,Math.abs(z)/AZ)<.6||nearHole(x,z,4));let a=h2r()*6.28;for(let k=0;k<16;k++){a+=h2x(-.4,.4);x+=Math.cos(a)*.45;z+=Math.sin(a)*.45;addPeb(x+h2x(-.3,.3),z+h2x(-.3,.3),h2x(.04,.12)*(k%5===0?1.6:1))}}
+/* ---- 小石：丸み、欠け、層、湿った下側、土への半埋まり（山の岩を縮めた形にしない） ---- */
+function s1Peb(det,seed,o={}){let q=seed*7919+17;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,det),P=g.attributes.position,cache={};
+ const sx=1,sy=.5+R()*.28,sz=.7+R()*.28,ph=[R()*9,R()*9,R()*9];const chip=o.chip??(R()<.6);const cn=new SV3(R()-.5,.2+R()*.5,R()-.5).normalize(),cd=.62+R()*.15;
+ for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(3)+','+y.toFixed(3)+','+z.toFixed(3);let p=cache[key];if(!p){let r=1+.055*Math.sin(x*1.7+ph[0])*Math.cos(z*1.9+ph[1])+.03*Math.sin(y*3.1+x*2.3+ph[2]);let px=x*r,py=y*r,pz=z*r;
+   /* 欠け：1か所だけ平らに割れて、角はすぐ丸まる */if(chip){const s=px*cn.x+py*cn.y+pz*cn.z;if(s>cd-.1){const e=s>cd?(s-cd)*.8+.05*(1-Math.exp(-(s-cd)*9)):.05*Math.pow((s-cd+.1)/.1,2)*.5;px-=cn.x*e;py-=cn.y*e;pz-=cn.z*e}}
+   py*=sy;px*=sx;pz*=sz;if(py<-sy*.45)py=-sy*.45+(py+sy*.45)*.3;p=cache[key]=[px,py,pz]}P.setXYZ(i,p[0],p[1],p[2])}
+ g.computeVertexNormals();{const N=g.attributes.normal,acc={},kf=i=>P.getX(i).toFixed(3)+','+P.getY(i).toFixed(3)+','+P.getZ(i).toFixed(3);for(let i=0;i<P.count;i++){const k=kf(i),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=N.getX(i);a[1]+=N.getY(i);a[2]+=N.getZ(i)}for(let i=0;i<P.count;i++){const a=acc[kf(i)],l=Math.hypot(...a)||1;N.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}}
+ /* 色：層（ゆるく傾いた縞）、乾いた上側は明るく、土に近い下側は湿って暗い。ときどき苔 */const base=new THREE.Color(o.c??0xffffff),ax=new SV3(R()-.5,1.4,R()-.5).normalize(),band=8+R()*8,bp=R()*6,wet=new THREE.Color(0x5a4c3e),moss=new THREE.Color(0x667d40),mo=o.moss?.6:0;
+ s1Col(g,(c,x,y,z,ny)=>{const t=(x*ax.x+y*ax.y+z*ax.z)*band+bp;const strata=.93+.07*Math.sin(t)+.05*Math.sin(t*2.7+1.3);c.copy(base).multiplyScalar(strata*(.82+.22*clamp((y+sy*.3)/(sy*.9),0,1)));const w=clamp((-y-sy*.05)/(sy*.3),0,1);if(w>0)c.lerp(wet,w*.5);if(mo&&ny>.55){const m=clamp((ny-.55)*2.4,0,1)*clamp(.4+Math.sin(x*3+ph[0])*Math.cos(z*2.6)*.8,0,1);c.lerp(moss,m*mo)}});
+ g.computeBoundingSphere();return g}
 
- /* ---------- 境界：地形の盛り上がり（地面側）＋岩群＋植物群＋太い根＋倒木。同じ物を同じ間隔で並べない ---------- */
- const border=[];{let t=0;const per=2*(2*AX+2*AZ);while(t<per){const step=h2x(2.5,7.5);t+=step;let x,z,e=t;const W2=2*AX,H2=2*AZ;if(e<W2){x=-AX+e;z=-AZ}else if((e-=W2)<H2){x=AX;z=-AZ+e}else if((e-=H2)<W2){x=AX-e;z=AZ}else{e-=W2;x=-AX;z=AZ-e}
-  const out=h2x(1.6,4.2),nx=Math.abs(z)>=AZ-.01?0:Math.sign(x),nz=Math.abs(z)>=AZ-.01?Math.sign(z):0;border.push([x+nx*out,z+nz*out,h2r()])}}
- for(const [x,z,r] of border){if(r<.28){addBig(x,z,h2x(.9,1.6),h2r()*6.28);for(let k=0;k<2;k++){const a=h2r()*6.28;addSmall(x+Math.cos(a)*1.6,z+Math.sin(a)*1.6,h2x(.3,.55))}}else if(r<.36)addSmall(x,z,h2x(.4,.7))}
+/* ---- 先細りの管（根・枝）：中心線に沿って太さが変わる。下側は少し平ら。ねじれた樹皮の溝 ---- */
+function s1Tube(pts,rf,o={}){const cv=new THREE.CatmullRomCurve3(pts),L=cv.getLength(),N=Math.max(8,Math.round(L*(o.dens||3))),RS=o.rs||9,P=[],U=[],idx=[],seed=o.seed||0;
+ for(let i=0;i<=N;i++){const t=i/N,c=cv.getPointAt(t),tg=cv.getTangentAt(t);let sd=new SV3(-tg.z,0,tg.x);if(sd.lengthSq()<1e-6)sd.set(1,0,0);sd.normalize();const up=new SV3().crossVectors(sd,tg).normalize();const r=rf(t,c);
+  for(let k=0;k<=RS;k++){const a=k/RS*6.2832,ca=Math.cos(a),sa=Math.sin(a);let rr=r*(1+.07*Math.sin(a*3+t*9+seed)+.04*Math.sin(a*7+seed*2));if(o.knot)rr*=1+o.knot(t,a);let ox=ca*rr*1.08,oy=sa*rr*.9;if(oy<-rr*.35)oy=-rr*.35+(oy+rr*.35)*.4;
+   let px=c.x+sd.x*ox+up.x*oy,py=c.y+sd.y*ox+up.y*oy,pz=c.z+sd.z*ox+up.z*oy;if(o.cap1&&i===N){const j=o.cap1(a);px+=tg.x*j;py+=tg.y*j;pz+=tg.z*j}P.push(px,py,pz);U.push(k/RS+t*L*.12,t*L/1.5)}}
+ for(let i=0;i<N;i++)for(let k=0;k<RS;k++){const a=i*(RS+1)+k,b=a+RS+1;idx.push(a,b,a+1,b,b+1,a+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(idx);g.computeVertexNormals();g.userData.cv=cv;return g}
 
- /* ---------- 倒木（境界の外側。戦場の中には置かない） ---------- */
- const logGeo=(L,rad,seed)=>{const seg=22,rs=14,P=[],U=[],idx=[];let q=seed;const R4=()=>(q=(q*16807)%2147483647)/2147483647;const brk=[],brk2=[];for(let k=0;k<=rs;k++){brk.push(R4()*.5);brk2.push(R4()*.35)}
-  for(let i=0;i<=seg;i++){const t=i/seg,x=(t-.5)*L;const r=rad*(1-.18*t)*(1+.05*Math.sin(t*17+seed));for(let k=0;k<=rs;k++){const a=k/rs*6.2832;let rr=r*(1+.06*Math.sin(a*5+t*9)+.035*Math.sin(a*11));let xx=x;if(i===0)xx-=brk[k]*rad;if(i===seg)xx+=brk2[k]*rad;P.push(xx,Math.sin(a)*rr+Math.sin(t*3.1)*.06,Math.cos(a)*rr);U.push(k/rs*2,t*L/1.6)}}
-  for(let i=0;i<seg;i++)for(let k=0;k<rs;k++){const a=i*(rs+1)+k,b=a+rs+1;idx.push(a,b,a+1,b,b+1,a+1)}
+/* ---- 草・葉（外周の植物用）：細い葉、弓なりの長い葉、ロゼット、シダ ---- */
+function s1Blade(pos,col,o){const {x,z,h,lean,ang,seg=4,bend=0,c0=.42,leaf=0,cup=.3}=o;const w=o.w*(leaf?1.1:1.7);const cs=Math.cos(ang),sn=Math.sin(ang),sx=-sn,sz=cs;const L=[];for(let i=0;i<=seg;i++){const t=i/seg;const ww=leaf?w*Math.pow(Math.sin(Math.PI*Math.min(1,t*.95+.05)),.75):w*Math.pow(1-t,.9);const ll=lean*t*t+bend*t*t*t;const cx=x+cs*ll,cz=z+sn*ll,y=h*t*(1-.35*(lean>h*.6?t:0))-(leaf?ll*ll*.18:0);const f=ww*cup;L.push([[cx+sx*ww,y-f*.3,cz+sz*ww],[cx,y+f*.2,cz],[cx-sx*ww,y-f*.3,cz-sz*ww],t])}
+ const V=(p,t,k)=>{pos.push(...p);const b=(.18+c0*.82)+(1-(.18+c0*.82))*Math.pow(t,.8);col.push(b*k,b*k,b*k*(.9+.1*t))};
+ for(let i=0;i<seg;i++){const a=L[i],b=L[i+1];V(a[0],a[3],.88);V(a[1],a[3],1);V(b[0],b[3],.88);V(a[1],a[3],1);V(b[1],b[3],1);V(b[0],b[3],.88);V(a[1],a[3],1);V(a[2],a[3],.96);V(b[1],b[3],1);V(a[2],a[3],.96);V(b[2],b[3],.96);V(b[1],b[3],1)}}
+function s1MkG(f){const pos=[],col=[];f(pos,col);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();const N=g.attributes.normal;for(let i=0;i<N.count;i++){const nx=N.getX(i)*.45,ny=Math.abs(N.getY(i))*.5+.6,nz=N.getZ(i)*.45,l=Math.hypot(nx,ny,nz);N.setXYZ(i,nx/l,ny/l,nz/l)}g.computeBoundingSphere();return g}
+
+/* =================== 組み立て（タイトル画面の間に1回だけ。ゲーム開始時に重い処理をしない） =================== */
+function st1Build(){if(ST1.built)return;ST1.built=true;const t0=performance.now();s1s=20261212;
+ const HS=SP,nearHole=(x,z,r)=>HS.some(h=>Math.hypot(x-h[0],z-h[1])<r),st=STAGES[0].start;
+ const inField=(x,z,m=0)=>Math.abs(x)<AX-m&&Math.abs(z)<AZ-m;
+ const OCC=[];const free=(x,z,r)=>!OCC.some(q=>Math.hypot(x-q[0],z-q[1])<r+q[2]),occ=(x,z,r)=>OCC.push([x,z,r]);
+ const texB=texBark;
+ /* 材質：小石は少しつやのあるPhong（環境反射なし）、樹皮はLambert＋樹皮の模様、葉・小枝・種皮はLambert */
+ const mPeb=seeThru(new THREE.MeshPhongMaterial({vertexColors:true,shininess:22,specular:0x1c1c1c}));
+ const mPebS=new THREE.MeshLambertMaterial({vertexColors:true});
+ const mBarkT=new THREE.MeshLambertMaterial({vertexColors:true,map:texB});
+ const mBarkS=seeThru(new THREE.MeshLambertMaterial({vertexColors:true,map:texB}));
+ const mLeaf=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
+ const mDrop=new THREE.MeshPhongMaterial({color:0xdff4ff,shininess:120,specular:0xffffff,transparent:true,opacity:.62,depthWrite:false});
+ const BL=[];/* 接地の影（ぼかした丸） */
+ const blob=(x,z,sx,sz,ry,y)=>BL.push({p:[x,(y??s1H(x,z))+.03,z],s:[sx,sz,1],r:[-Math.PI/2,0,ry||0]});
+
+ /* ---------- 小石：主人公（直径約1）より大きい石を、今の当たり判定の位置に。まわりに砂利を寄せる ---------- */
+ const PC=[0x8d877c,0x9a8f7a,0x7e8084,0x8f7868,0x86827a,0x9c9484];
+ const gBig=[s1Peb(3,1,{chip:true}),s1Peb(3,2,{chip:false}),s1Peb(3,3,{chip:true,moss:1})],gMid=[s1Peb(2,4),s1Peb(2,5,{chip:true}),s1Peb(2,6)],gGrv=[s1Peb(1,7),s1Peb(1,8,{chip:true})];
+ const LB=[[],[],[]],LM=[[],[],[]],LG=[[],[]];
+ const bigPeb=(x,z,sx,sy,sz,ry,sink)=>{const v=Math.floor(s1r()*3),y=s1H(x,z);LB[v].push({p:[x,y-sy*(sink??.18),z],s:[sx,sy,sz],r:[s1x(-.05,.05),ry,s1x(-.05,.05)],c:s1p(PC)});occ(x,z,Math.max(sx,sz)*.85);blob(x+.15,z+.2,sx*2.5,sz*2.5,ry)};
+ const midPeb=(x,z,s,ry)=>{if(nearHole(x,z,3.2))return;const v=Math.floor(s1r()*3),y=s1H(x,z),sy=s*s1x(.8,1.1);LM[v].push({p:[x,y-sy*.12,z],s:[s,sy,s*s1x(.85,1.1)],r:[s1x(-.1,.1),ry??s1r()*6.28,s1x(-.1,.1)],c:s1p(PC)});occ(x,z,s*.8);if(s>.35)blob(x+.08,z+.1,s*2.4,s*2.4,0)};
+ const GC=[0x8a8478,0x7e7466,0x96897a,0x857a6c,0x6f685e];const gravel=(x,z,s)=>{if(nearHole(x,z,3))return;s=Math.max(s,.1);const v=Math.floor(s1r()*2);LG[v].push({p:[x,s1H(x,z)-s*.2,z],s:[s,s*s1x(.55,.85),s*s1x(.75,1.15)],r:[0,s1r()*6.28,0],c:s1p(GC)})};
+ /* 砂利の群れ：大きな石の下手（片側）に寄り、離れるほどまばら */
+ const gravelAround=(x,z,R0,n)=>{const side=s1r()*6.28;for(let k=0;k<n;k++){const a=side+s1x(-1.6,1.6)*(s1r()<.7?.6:1.6),d=R0*(1+Math.pow(s1r(),1.6)*1.4);gravel(x+Math.cos(a)*d,z+Math.sin(a)*d,s1x(.07,.24)*(1-.4*(d/R0-1)/1.4))}};
+ /* 既存の大きな石（当たり判定 r=1.05）の位置と大きさに合わせる */
+ for(const q of LK.stumps){if(q.moss)continue;const [x,,z]=q.p;bigPeb(x,z,1.32,s1x(.95,1.1),1.18,q.r[1],.2);for(let k=0;k<2;k++){const a=q.r[1]+s1x(-1,1)+(k?3:0),d=s1x(1.45,1.8);midPeb(x+Math.cos(a)*d,z+Math.sin(a)*d,s1x(.22,.4))}gravelAround(x,z,1.3,16)}
+ /* 既存の小さな石：戦場の中は同じ大きさ（当たり判定がないので大きくしない）、外は大きくして外周の石群に */
+ for(const q of LK.rock){const [x,,z]=q.p,s=Math.max(q.s[0],q.s[2]);if(nearHole(x,z,3.2))continue;const d=s1Ed(x,z);if(d<-.6){midPeb(x,z,s*.9,q.r[1]);gravelAround(x,z,s*1.1,6)}else if(d>.3){bigPeb(x,z,s*2.2,s*1.6,s*2,q.r[1],.25);gravelAround(x,z,s*2.2,8)}}
+ /* 砂利だまり：戦場の中にいくつか（中央は少なめ。踏める大きさだけ） */
+ for(let b=0;b<14;b++){let x,z,tries=0;do{x=s1x(-AX+3,AX-3);z=s1x(-AZ+3,AZ-3);tries++}while(tries<20&&(Math.hypot(x-st[0],z-st[1])<9||nearHole(x,z,4.2)));const n=12+Math.floor(s1r()*14),rx=s1x(1.2,2.4),rz=s1x(.8,1.6),ra=s1r()*3;for(let k=0;k<n;k++){const u=s1r()*2-1,v=s1r()*2-1;if(u*u+v*v>1)continue;const px=x+(u*rx*Math.cos(ra)-v*rz*Math.sin(ra)),pz=z+(u*rx*Math.sin(ra)+v*rz*Math.cos(ra));gravel(px,pz,s1x(.05,.17)*(1.1-Math.hypot(u,v)*.5))}if(s1r()<.6)midPeb(x+s1x(-.5,.5),z+s1x(-.5,.5),s1x(.3,.45))}
+
+ /* ---------- 外周：戦場の線のすぐ外に、大きな小石の群れ（越えられない境界）。同じ間隔で並べない ---------- */
+ const per=2*(2*AX+2*AZ);let tt=s1x(0,3);const edgeAt=(e)=>{const W2=2*AX,H2=2*AZ;if(e<W2)return[-AX+e,-AZ,0,-1];if((e-=W2)<H2)return[AX,-AZ+e,1,0];if((e-=H2)<W2)return[AX-e,AZ,0,1];e-=W2;return[-AX,AZ-e,-1,0]};
+ const EPT=[];while(tt<per){const step=s1x(3.5,9);tt+=step;const [ex,ez,nx,nz]=edgeAt(tt%per);EPT.push([ex,ez,nx,nz,s1r()])}
+ for(const [ex,ez,nx,nz,r] of EPT){const south=nz>0;if(r<.55){const s=south?s1x(.6,.95):s1x(.9,1.7),sx=s*s1x(1.1,1.4),sz=s*s1x(.9,1.15),out=Math.max(sx,sz)*.92+s1x(.05,.5);const x=ex+nx*out+(nz?s1x(-1.5,1.5):0),z=ez+nz*out+(nx?s1x(-1.5,1.5):0);if(nearHole(x,z,3.6)||!free(x,z,Math.max(sx,sz)*.7))continue;bigPeb(x,z,sx,s*s1x(.75,.95),sz,s1r()*6.28,.22);
+   for(let k=0;k<2+Math.floor(s1r()*3);k++){const a=s1r()*6.28,d=Math.max(sx,sz)*s1x(1.05,1.5);const px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;if(s1Ed(px,pz)>-.15)midPeb(px,pz,s1x(.3,.6))}gravelAround(x,z,Math.max(sx,sz),12)}}
+
+ /* ---------- 巨大な幹：画面に全体が入らない太さと高さ。根元は板のように張り出す ---------- */
+ const trunkGeo=(R0,H,seed)=>{let q=seed;const RN=()=>(q=(q*16807)%2147483647)/2147483647;const AS=56,YS=26,P=[],U=[],idx=[];const lobes=5+Math.floor(RN()*2),lph=RN()*6.28,lw=[];for(let k=0;k<lobes;k++)lw.push(.7+RN()*.6);
+  for(let j=0;j<=YS;j++){const v=j/YS,y=-1.2+Math.pow(v,1.7)*(H+1.2);for(let i=0;i<=AS;i++){const a=i/AS*6.2832;let fl=0;for(let k=0;k<lobes;k++){const c=Math.cos(a-lph-k/lobes*6.2832);fl+=lw[k]*Math.pow(Math.max(0,c),8)}const ex=Math.exp(-Math.max(0,y)/(R0*.42));
+    let r=R0*(1+.5*ex+fl*.75*ex)*(1+.035*Math.sin(a*19+y*.35+seed)+.02*Math.sin(a*41+y*.9))*(1-.12*Math.min(1,y/H));P.push(Math.cos(a)*r,y,Math.sin(a)*r);U.push(i/AS*R0*1.4,y/2.2)}}
+  for(let j=0;j<YS;j++)for(let i=0;i<AS;i++){const a=j*(AS+1)+i,b=a+AS+1;idx.push(a,a+1,b,b,a+1,b+1)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(idx);g.computeVertexNormals();
-  const bark=new THREE.Color(0x7a5a3c),mo=new THREE.Color(0x6a8a44),dk=new THREE.Color(0x4a3624);vcol(g,(c,x,y,z,ny)=>{c.copy(bark).multiplyScalar(.75+.25*clamp((y+rad)/(rad*1.6),0,1));if(y<-rad*.55)c.lerp(dk,.5);const m=clamp((ny-.55)*2.2,0,1)*clamp(.45+Math.sin(x*1.3+seed)*.6,0,1);if(m>0)c.lerp(mo,m*.8)});
-  /* 折れ口：内側の明るい木の色の面 */const cap=(x0,sgn)=>{const c=new THREE.CircleGeometry(rad*.93,rs);c.rotateY(sgn*Math.PI/2);c.translate(x0,0,0);return vcol(c,(cc,x,y,z)=>{const d=Math.hypot(y,z)/rad;cc.setHex(0xc8a070).multiplyScalar(.75+.25*Math.cos(d*14));cc.lerp(new THREE.Color(0x5a4028),clamp((d-.75)*4,0,1))})};
-  return merge([g,cap(-L/2-rad*.2,-1),cap(L/2+rad*.15,1)])};
- const mLog=natMat({vc:1,r:.95,b:.04,s:1.8,s2:5,alb:.3,map:texBark,env:.4,ch:'g'});
- const logs=[];const LOGP=[[-AX-2.6,-AZ*.35,.3,5.2,.55],[AX*.35,AZ+3.2,1.75,4.4,.48],[AX+3,AZ*.55,-.9,3.6,.42]];
- for(const [x,z,ry,L,rd] of LOGP){const g=logGeo(L,rd,Math.floor(x*13+z*7)&255);const m=new THREE.Mesh(g,mLog);m.position.set(x,rd*.55,z);m.rotation.set(0,ry,h2x(-.04,.04));m.castShadow=true;m.receiveShadow=true;m.visible=false;S.add(m);HQ2.set.push(m);logs.push([x,z,ry,L,rd]);occ(x,z,L*.45)}
- /* 木片：倒木と根のまわりに少し */const chips=[];for(const [x,z,ry,L] of logs)for(let k=0;k<9;k++){const t=h2x(-.6,.6)*L,d=h2x(.6,1.6)*(h2r()<.5?1:-1);chips.push({p:[x+Math.cos(ry)*t-Math.sin(ry)*d*0,0.02,z-Math.sin(ry)*t+Math.cos(ry)*d],s:[h2x(.12,.3),h2x(.03,.06),h2x(.06,.12)],r:[h2x(-.2,.2),h2r()*6.28,h2x(-.3,.3)],c:h2p([0xc09060,0xa87a4a,0x8a6038])})}
+  const bk=new THREE.Color(0x6e5236),dk=new THREE.Color(0x3e2e20),moss=new THREE.Color(0x587a3a);s1Col(g,(c,x,y,z,ny)=>{c.copy(bk).multiplyScalar(.62+.38*clamp(y/6,0,1));if(y<1.4)c.lerp(dk,clamp((1.4-y)/1.6,0,1)*.6);const a=Math.atan2(z,x),m=clamp(Math.sin(a*2.3+seed)*.8+Math.sin(y*.4+a)*.4-.2,0,1)*clamp(1-y/9,0,1);if(m>0)c.lerp(moss,m*.55)});return g};
+ const TRK=[];S1TR.forEach(([x,z,r],i)=>{const g=trunkGeo(r,34,i*37+11);g.translate(x,0,z);const m=s1Mesh(g,mBarkT,{shadow:false});m.userData.bb=[x-r*2.2,z-r*2.2,x+r*2.2,z+r*2.2];TRK.push([x,z,r]);occ(x,z,r*1.6)});
 
- /* ---------- 根：形と通り道は今のまま。ねじれ（樹皮の溝をらせん状に）、地面との境は土色、環境光 ---------- */
- for(const m of LK.roots){const mh=m.userData.mH;if(!mh)continue;if(!m.userData.mQ){const q=mh.clone();q.envMap=ENV;q.envMapIntensity=.35;q.roughness=.9;q.bumpScale=.16;m.userData.mQ=q}
-  if(!m.userData.uvQ){const g=m.geometry,U=g.attributes.uv,P=g.attributes.position,u2=new Float32Array(U.count*2);for(let i=0;i<U.count;i++){u2[i*2]=U.getX(i);u2[i*2+1]=U.getY(i)+U.getX(i)*.3*Math.max(1,(m.userData.L||4)/2.2)}m.userData.uvO=U;m.userData.uvQ=new THREE.BufferAttribute(u2,2);
-   const C0=g.attributes.color,c2=new Float32Array(C0.count*3),soil=[.62,.5,.38];for(let i=0;i<C0.count;i++){const y=P.getY(i),k=clamp((y+.02)/.22,0,1),v=.5+.55*clamp((y+.12)/.32,0,1);c2[i*3]=v*(k+(1-k)*soil[0]*1.4);c2[i*3+1]=v*(k+(1-k)*soil[1]*1.4);c2[i*3+2]=v*(k+(1-k)*soil[2]*1.4)}m.userData.cO=C0;m.userData.cQ=new THREE.BufferAttribute(c2,3)}}
- /* 境界の太い根：森の側から戦場のふちへ伸び、先ほど細く、枝分かれして地面へ潜る（均一な管にしない） */
- const mRootB=natMat({vc:1,r:.92,b:.06,s:1.6,s2:5,alb:.35,map:texBark,env:.45,ch:'g'});
- const rootGeo=(pts,r0,r1,seed)=>{const cv=new THREE.CatmullRomCurve3(pts),L=cv.getLength(),N=Math.max(16,Math.round(L*5)),RS=9,P=[],U=[],idx=[];let q=seed;const fr=cv.computeFrenetFrames(N,false);
-  for(let i=0;i<=N;i++){const t=i/N,c=cv.getPointAt(t),tg=cv.getTangentAt(t),sd=new V3(-tg.z,0,tg.x).normalize(),up=new V3().crossVectors(sd,tg).normalize();const r=(r1+(r0-r1)*Math.pow(1-t,1.4))*(1+.08*Math.sin(t*23+seed)+.05*Math.sin(t*61+seed*2));const tw=t*L*.9;
-   for(let k=0;k<=RS;k++){const a=k/RS*6.2832,ca=Math.cos(a),sa=Math.sin(a);/* 断面は少しつぶれた楕円、下側は平ら */let ox=ca*r*1.12,oy=sa*r*.8;if(oy<-r*.3)oy=-r*.3+(oy+r*.3)*.3;P.push(c.x+sd.x*ox+up.x*oy,c.y+sd.y*ox+up.y*oy,c.z+sd.z*ox+up.z*oy);U.push(k/RS+tw*.12,t*L/1.4)}}
-  for(let i=0;i<N;i++)for(let k=0;k<RS;k++){const a=i*(RS+1)+k,b=a+RS+1;idx.push(a,b,a+1,b,b+1,a+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(idx);g.computeVertexNormals();
-  const bk=new THREE.Color(0x6e5034),soil=new THREE.Color(0x5a4630);vcol(g,(c,x,y)=>{c.copy(bk).multiplyScalar(.55+.5*clamp((y+.05)/.4,0,1));c.lerp(soil,clamp((.08-y)/.16,0,1)*.6)});return[g,cv]};
- const brt=[];const mkRootB=(x0,z0,ang,len,r0)=>{const pts=[];let x=x0,z=z0,a=ang;for(let k=0;k<=5;k++){const t=k/5;pts.push(new V3(x,r0*(.5-.9*t)-(k===5?r0*1.2:0),z));a+=h2x(-.35,.35);x+=Math.cos(a)*len/5;z+=Math.sin(a)*len/5}const [g,cv]=rootGeo(pts,r0,r0*.22,h2r()*9);const m=new THREE.Mesh(g,mRootB);m.castShadow=true;m.receiveShadow=true;m.visible=false;S.add(m);HQ2.set.push(m);brt.push(cv);
-  /* 枝根：親の側面から、親より細く */for(let b=0;b<2;b++){const t=h2x(.25,.6),c=cv.getPointAt(t),tg=cv.getTangentAt(t),s=h2r()<.5?1:-1,ba=Math.atan2(tg.z,tg.x)+s*h2x(.6,1.1),bl=len*h2x(.25,.45),p2=[c.clone(),new V3(c.x+Math.cos(ba)*bl*.5,c.y*.4,c.z+Math.sin(ba)*bl*.5),new V3(c.x+Math.cos(ba)*bl,-r0*.3,c.z+Math.sin(ba)*bl)];const [g2,cv2]=rootGeo(p2,r0*.45,r0*.1,h2r()*9);const m2=new THREE.Mesh(g2,mRootB);m2.receiveShadow=true;m2.visible=false;S.add(m2);HQ2.set.push(m2);brt.push(cv2)}};
- [[-AX-7,AZ*.6,-.35,8,.7],[AX+7,-AZ*.45,3.0,9,.75],[-AX*.3,-AZ-7,1.25,7,.6],[AX*.62,AZ+6.5,-1.9,6.5,.55],[-AX-6,-AZ-4,.75,8,.65]].forEach(a=>mkRootB(...a));
- for(const cv of brt)for(let t=0;t<=1;t+=.05){const c=cv.getPointAt(t);RT.push([c.x,c.y,c.z,.3]);const k=Math.floor(c.x/3)+','+Math.floor(c.z/3);(RG[k]||(RG[k]=[])).push([c.x,c.y,c.z,.3])}
+ /* ---------- 根：幹の根元から戦場へ。太い根から細い根へ分かれ、先は細く、土に潜る（同じ根を並べない） ---------- */
+ const RG=[],RPTS=[];
+ const rootFrom=(x0,z0,ang,len,r0,depth,seed)=>{const pts=[];let x=x0,z=z0,a=ang;const n=6;for(let k=0;k<=n;k++){const t=k/n;const yy=r0*(.15-.55*t)-(k===n?r0*.9:0);pts.push(new SV3(x,s1H(x,z)+yy,z));a+=s1x(-.32,.32);x+=Math.cos(a)*len/n;z+=Math.sin(a)*len/n}
+  const rf=(t,c)=>{let r=(r0*.12+(r0-r0*.12)*Math.pow(1-t,1.5))*(1+.06*Math.sin(t*23+seed));const d=s1Ed(c.x,c.z);if(d<-.4)r=Math.min(r,.3);return r};
+  const g=s1Tube(pts,rf,{rs:9,dens:2.2,seed});RG.push(g);const cv=g.userData.cv;for(let t=0;t<=1;t+=.04){const c=cv.getPointAt(t);RPTS.push([c.x,c.z,rf(t,c)])}
+  /* 根に沿った接地の影 */for(let t=.05;t<.9;t+=.08){const c=cv.getPointAt(t),tg=cv.getTangentAt(t),r=rf(t,c);blob(c.x+.1,c.z+.12,r*3.2,len/7+r,Math.atan2(tg.x,tg.z))}
+  if(depth<2){const nb=depth?1:2+Math.floor(s1r()*2);for(let b=0;b<nb;b++){const t=s1x(.25,.7),c=cv.getPointAt(t),tg=cv.getTangentAt(t),sg=s1r()<.5?1:-1,ba=Math.atan2(tg.z,tg.x)+sg*s1x(.5,1.1);rootFrom(c.x,c.z,ba,len*s1x(.3,.5),rf(t,c)*.55,depth+1,seed+b*3+1)}}};
+ for(const [x,z,r] of TRK){const ac=Math.atan2(-z*.7,-x*.55);const nr=3+Math.floor(s1r()*2);for(let k=0;k<nr;k++){const a=ac+(k-(nr-1)/2)*s1x(.42,.62)+s1x(-.15,.15),sx=x+Math.cos(a)*r*1.05,sz=z+Math.sin(a)*r*1.05;rootFrom(sx,sz,a,s1x(9,15),s1x(.85,1.25),0,k*7+x)}}
+ const mRootG=s1Merge(RG.map(g=>{s1Col(g,(c,x,y,z)=>{const gy=s1H(x,z);c.setHex(0x6e5034).multiplyScalar(.5+.55*clamp((y-gy+.05)/.5,0,1));if(y-gy<.08)c.lerp(new THREE.Color(0x5a4630),.5)});return g}));
+ s1Mesh(mRootG,mBarkT,{shadow:true});
 
- /* ---------- 地面：大（ゆるい起伏と大きな色の変化）・中（踏み固め、土の盛り上がり、侵食、根元の変化）・小（法線・粗さ・色むら） ---------- */
- {const W=AX*2+64,D=AZ*2+56,geo=new THREE.PlaneGeometry(W,D,192,140);geo.rotateX(-Math.PI/2);const P=geo.attributes.position,cols=[],det=[],gcA=[],aoA=[],c=new THREE.Color();
-  const A=new THREE.Color(0x92b656),B=new THREE.Color(0x6a9a42),Yg=new THREE.Color(0xaac466),DRY=new THREE.Color(0xb0a46c),TR=new THREE.Color(0xa89870),SOIL=new THREE.Color(0x8a7050),WET=new THREE.Color(0x5e5238),MOSS=new THREE.Color(0x5c8650),OUT=new THREE.Color(0x5c7a48),PATH=new THREE.Color(0xa88a5c),ERO=new THREE.Color(0x6a5040),INK=new THREE.Color(0x3c2c34);
-  const nz=(x,z)=>Math.sin(x*.23+1.7)*Math.cos(z*.19-.3)*.6+Math.sin((x*.7+z)*.11+.4)*.5+Math.sin(x*.61-z*.53)*.22;
-  for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i),d=edgeD(x,z),n=nz(x,z),n2=Math.sin(x*.09+1.3)*Math.cos(z*.11-.4)+Math.sin((x+z)*.05)*.6,n3=Math.sin(x*.17+2.1)*Math.cos(z*.14+.7)+Math.sin((x-z)*.06)*.7,e=Math.max(Math.abs(x)/AX,Math.abs(z)/AZ);
-   /* 大：草の濃淡、乾いた所、土の見える所 */c.copy(A).lerp(B,clamp(.5+n*.75,0,1));if(n<-.3)c.lerp(Yg,clamp((-.3-n)*1.3,0,.5));if(n3>.85&&d<0)c.lerp(DRY,clamp((n3-.85)*1.3,0,.45));if(n2>.75&&d<0)c.lerp(SOIL,clamp((n2-.75)*1.6,0,.5));
-   {const gd=Math.hypot(x-GROVE[0],(z-GROVE[1])*1.3);if(gd<GROVE[2]&&d<0)c.lerp(MOSS,clamp((GROVE[2]-gd)/6,0,.55))}
-   /* 中：中央は踏み固められて明るく平ら（見通し）。周縁ほど情報量 */const cen=Math.max(0,1-e/.55);c.lerp(TR,cen*cen*.28*(.7+.3*Math.sin(x*.3+z*.2)));
-   let y=0,dt=.45+.55*clamp((e-.35)/.5,0,1),ao=0,gcv=clamp(.6+n*.38,0,1)-cen*cen*.42-(n2>.6&&d<0?(n2-.6)*1.1:0)-(n3>.85&&d<0?.12:0);
-   if(d>-1&&d<1.8){const k=d<0?(d+1):d>1?(1.8-d)/.8:1;c.lerp(PATH,k*.35);gcv-=k*.55}
-   if(d>2.2){c.lerp(OUT,clamp((d-2.2)/5,0,.75));gcv+=clamp((d-2.2)/3,0,1)*.4;y=(Math.sin(x*.5)*Math.cos(z*.6)*.45+.45+Math.sin(x*.21+z*.17)*.35+Math.sin(x*1.3+z*.9)*.08)*clamp((d-2.2)/4,0,1);dt=1}
-   else if(d<0)y=-.03*clamp(n2-.3,0,1)-.02*clamp(-n,0,1);
-   /* 根：根元と根の両わきを土が少し盛り上げ、根が地面へ沈んで見える。湿った暗い土 */{const [rd,q]=rootNear(x,z);if(q&&rd<1.4){const k=1-clamp(rd/1.4,0,1);y+=(q[1]>-q[3]*.6?.07:.04)*k*k*(d<0?1:2);c.lerp(WET,k*.25);ao=Math.max(ao,k*k*.7);gcv-=k*.35;dt=Math.max(dt,.6+.4*k)}}
-   /* 岩：岩の根元へ寄る土、暗い接地のかげり */for(const [bx,bz,bs] of bigs){const dd=Math.hypot(x-bx,z-bz)/bs;if(dd<2.2){const k=1-clamp((dd-.7)/1.5,0,1);y+=.06*k*k;c.lerp(WET,k*.2);ao=Math.max(ao,clamp(1.5-dd,0,1)*.8);gcv-=k*.35;dt=Math.max(dt,.5+.5*k)}}
-   /* 倒木の下 */for(const [lx,lz,ry,L,rd] of logs){const dx=x-lx,dz=z-lz,u=dx*Math.cos(ry)-dz*Math.sin(ry),v=dx*Math.sin(ry)+dz*Math.cos(ry);const k=clamp(1-Math.max(Math.abs(u)-L*.5,0)/1.2,0,1)*clamp(1-(Math.abs(v)-rd)/1.4,0,1);if(k>0){ao=Math.max(ao,k*.7);gcv-=k*.4;c.lerp(WET,k*.2);c.multiplyScalar(1-.2*k);y+=.05*k}}
-   /* 出現穴：地下から押し上げられて割れた土の輪。内側は深く沈み、外へ侵食の土色。不穏さはごく控えめ */for(const [hx,hz] of HS){const dx=x-hx,dz=z-hz,hd=Math.hypot(dx,dz);if(hd<4){const a=Math.atan2(dz,dx),ab=.8+.35*Math.max(0,Math.cos(a-hx*.7))+.1*Math.sin(a*5+hz);const rim=Math.exp(-Math.pow((hd-1.25*ab)/.42,2));y*=clamp((hd-2.3)/.6,0,1);if(hd<2.5)y-=.02;if(hd<1.7)y=-.02-.55*clamp((1.7-hd)/.55,0,1);c.lerp(ERO,clamp((3.6-hd)/2.6,0,1)*.55);if(hd<1.1)c.lerp(INK,clamp((1.1-hd)/.5,0,1)*.85);c.lerp(SOIL,rim*.35);gcv*=clamp((hd-1.3)/2.2,0,1);ao=Math.max(ao,clamp((1.25-hd)/.5,0,1));dt=Math.max(dt,.85)}}
-   P.setY(i,y);cols.push(c.r,c.g,c.b);det.push(dt);gcA.push(clamp(gcv,0,1));aoA.push(ao)}
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.setAttribute('aDet',new THREE.Float32BufferAttribute(det,1));geo.setAttribute('aG',new THREE.Float32BufferAttribute(gcA,1));geo.setAttribute('aAO',new THREE.Float32BufferAttribute(aoA,1));geo.computeVertexNormals();
-  /* 頂点のUVはワールド座標（4m で1回くり返し） */{const U=geo.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,P.getX(i)/4,-P.getZ(i)/4)}
-  const {GS,SO}=groundTex();const LINs=THREE.ShaderChunk.color_fragment.slice(THREE.ShaderChunk.color_fragment.indexOf('#ifdef TONE_MAPPING')-1);
-  const gm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0,map:NTEX,normalMap:GN,normalScale:new THREE.Vector2(1,1),envMap:ENV,envMapIntensity:.35});
-  gm.onBeforeCompile=sh=>{sh.uniforms.tGS={value:GS};sh.uniforms.tSO={value:SO};sh.vertexShader='attribute float aDet,aG,aAO;varying float vDet,vG,vAO;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvDet=aDet;vG=aG;vAO=aAO;');
-   sh.fragmentShader='varying float vDet,vG,vAO;uniform sampler2D tGS,tSO;float gM=1.;\n'+sh.fragmentShader
-   .replace('#include <map_fragment>',`{vec4 nt=texture2D(map,vUv*.31),nt2=texture2D(map,vUv*1.7+.13);
- gM=smoothstep(vG-.2,vG+.2,1.-(nt.g*.6+nt2.r*.4));float gs=texture2D(tGS,vUv).r,so=texture2D(tSO,vUv*.85).r;
- vec3 soilC=mix(vec3(.7,.59,.43),vec3(.56,.46,.33),nt.b)*mix(vec3(1.),vColor.rgb*1.7,.22);vec3 grassC=vColor.rgb*(.64+gs*.68);
- diffuseColor.rgb=mix(soilC*(.62+so*.5),grassC,gM)*(.86+.28*nt.b)*(1.-vAO*.45);}`)
-   .replace('#include <color_fragment>',LINs)
-   .replace('#include <normal_fragment_maps>',THREE.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;','mapN.xy *= normalScale*mix(1.15,.35,gM)*(.35+vDet*.75);'))};gm.customProgramCacheKey=()=>'hq2ground';
-  const g=new THREE.Mesh(geo,gm);g.receiveShadow=true;g.visible=false;S.add(g);HQ2.set.push(g);HQ2.ground=g}
+ /* ---------- 太い落ち枝（2本）：西の境界の壁と、北東の角にかかる屋根。先細り・節・分かれ・折れ口・樹皮のはがれ・土への沈み ---------- */
+ const BR=[];
+ const branch=(pts,r0,r1,seed,mat,shadow)=>{const knots=[];for(let k=0;k<5;k++)knots.push([s1x(.08,.9),s1r()*6.28,s1x(.12,.28)]);
+  const rf=t=>r1+(r0-r1)*Math.pow(1-t,1.1);
+  const knot=(t,a)=>{let v=0;for(const [kt,ka,ks] of knots){const dt=(t-kt)*14,da=Math.atan2(Math.sin(a-ka),Math.cos(a-ka));v+=ks*Math.exp(-dt*dt-da*da*2.2)}return v};
+  const g=s1Tube(pts,rf,{rs:16,dens:4,seed,knot,cap1:a=>.35*r1*(.4+.6*Math.abs(Math.sin(a*3.5+seed)))+.2*r1*Math.max(0,Math.sin(a*7+seed))});const cv=g.userData.cv;
+  /* 折れ口：ぎざぎざの面（年輪の円盤にしない）。明るい木の色 */const L1=cv.getPointAt(1),T1=cv.getTangentAt(1);const capP=[],capC=[];{const RS=16;let sd=new SV3(-T1.z,0,T1.x).normalize(),up=new SV3().crossVectors(sd,T1).normalize();for(let k=0;k<RS;k++){const a0=k/RS*6.2832,a1=(k+1)/RS*6.2832;const ring=(a,f)=>{const j=(.35*r1*(.4+.6*Math.abs(Math.sin(a*3.5+seed)))+.2*r1*Math.max(0,Math.sin(a*7+seed)))*f;return new SV3().copy(L1).addScaledVector(sd,Math.cos(a)*r1*1.08*f).addScaledVector(up,Math.sin(a)*r1*.9*f).addScaledVector(T1,j+(1-f)*.12*r1)};const A=ring(a0,1),B=ring(a1,1),Cc=ring((a0+a1)/2,.45),D=new SV3().copy(L1).addScaledVector(T1,.18*r1);capP.push(A.x,A.y,A.z,B.x,B.y,B.z,Cc.x,Cc.y,Cc.z,Cc.x,Cc.y,Cc.z,B.x,B.y,B.z,D.x,D.y,D.z)}}
+  const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(capP,3));cg.computeVertexNormals();s1Col(cg,(c,x,y,z)=>{c.setHex(0xc79a66).multiplyScalar(.82+.18*Math.sin(x*9+z*7))});
+  s1Col(g,(c,x,y,z,ny,i)=>{const gy=s1H(x,z);c.setHex(0x705238).multiplyScalar(.6+.42*clamp((y-gy)/(r0*1.4),0,1));const peel=Math.sin(x*1.3+z*.9+seed)*Math.sin(y*2.1+x*.7);if(peel>.72&&ny>-.2)c.setHex(0xb28a5e).multiplyScalar(.9);if(y-gy<.1)c.lerp(new THREE.Color(0x4e3c2a),.55);const m=clamp((ny-.6)*2,0,1)*clamp(Math.sin(x*.8+seed)*.7+.2,0,1);if(m>0)c.lerp(new THREE.Color(0x5e7e3c),m*.6)});
+  const parts=[g,cg];
+  /* 小枝：親より細く、側面から。先に葉の切れはし */const tw=[];for(let k=0;k<4;k++){const t=s1x(.2,.85),c=cv.getPointAt(t),tg=cv.getTangentAt(t),sg=k%2?1:-1,ba=Math.atan2(tg.z,tg.x)+sg*s1x(.6,1.2),bl=s1x(1.6,3.2),rr=rf(t)*s1x(.18,.3),rise=s1x(.2,.9);const e=new SV3(c.x+Math.cos(ba)*bl,c.y+rise,c.z+Math.sin(ba)*bl);const m=new SV3().lerpVectors(c,e,.5);m.y+=.15;const g2=s1Tube([c.clone(),m,e],t2=>rr*(1-.75*t2),{rs:6,dens:4,seed:k});s1Col(g2,(cc)=>cc.setHex(0x6a4e34));parts.push(g2);tw.push(e)}
+  const mm=s1Mesh(s1Merge(parts),mat,{shadow});BR.push(cv);return [cv,tw]};
+ /* 西：境界の線にそって横たわる太い枝（内側の面が戦場の線） */
+ const b1z0=-AZ+3,b1z1=AZ*.45,b1r=1.15;const [cvW,twW]=branch([new SV3(-AX-b1r+.05,b1r*.5,b1z0),new SV3(-AX-b1r-.1,b1r*.45,(b1z0*2+b1z1)/3),new SV3(-AX-b1r*.9,b1r*.32,(b1z0+b1z1*2)/3),new SV3(-AX-b1r*.62,.2,b1z1)],b1r,b1r*.45,3,mBarkT,true);
+ for(let t=0;t<=1;t+=.05){const c=cvW.getPointAt(t);occ(c.x,c.z,1.3);blob(c.x+.2,c.z+.25,3.4,2.6,0,0)}
+ /* 北東：東の外の地面から北の幹へ斜めにかかる屋根（下を通れる。近づくと透ける） */
+ const T3=TRK[2];const b2a=new SV3(AX+3.2,.75,-AZ*.45),b2b=new SV3(AX-2.2,2.7,-AZ-.8),b2c=new SV3(T3[0]+T3[2]*.62,5,T3[1]+T3[2]*.72);
+ const [cvNE,twNE]=branch([b2a,new SV3().lerpVectors(b2a,b2b,.5).add(new SV3(.6,.3,0)),b2b,b2c],.62,.42,7,mBarkS,true);
+ for(let t=0;t<=1;t+=.06){const c=cvNE.getPointAt(t);blob(c.x+c.y*.5,c.z+c.y*.6,2.6,2,0)}
 
- /* ---------- 草・葉：細い葉の群れ、弓なりの長い葉、広い葉のロゼット、若い芽、小さな丸い葉、シダ ---------- */
- const blade=(pos,col,o)=>{const {x,z,h,lean,ang,seg=4,bend=0,c0=.42,leaf=0,cup=.3}=o;const w=o.w*(leaf?1.1:1.7);const cs=Math.cos(ang),sn=Math.sin(ang),sx=-sn,sz=cs;const L=[];for(let i=0;i<=seg;i++){const t=i/seg;const ww=leaf?w*Math.pow(Math.sin(Math.PI*Math.min(1,t*.95+.05)),.75):w*Math.pow(1-t,.9);const ll=lean*t*t+bend*t*t*t;const cx=x+cs*ll,cz=z+sn*ll,y=h*t*(1-.35*(lean>h*.6?t:0))-(leaf?ll*ll*.18:0);const f=ww*cup;L.push([[cx+sx*ww,y-f*.3,cz+sz*ww],[cx,y+f*.2,cz],[cx-sx*ww,y-f*.3,cz-sz*ww],t])}
-  const V=(p,t,k)=>{pos.push(...p);const b=(.18+c0*.82)+(1-(.18+c0*.82))*Math.pow(t,.8);col.push(b*k,b*k,b*k*(.9+.1*t))};
-  for(let i=0;i<seg;i++){const a=L[i],b=L[i+1];V(a[0],a[3],.88);V(a[1],a[3],1);V(b[0],b[3],.88);V(a[1],a[3],1);V(b[1],b[3],1);V(b[0],b[3],.88);V(a[1],a[3],1);V(a[2],a[3],.96);V(b[1],b[3],1);V(a[2],a[3],.96);V(b[2],b[3],.96);V(b[1],b[3],1)}};
- const mkG=f=>{const pos=[],col=[];f(pos,col);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();/* 上向きに寄せた法線（草むらがまだらに暗くならない） */const N=g.attributes.normal;for(let i=0;i<N.count;i++){const nx=N.getX(i)*.45,ny=Math.abs(N.getY(i))*.5+.6,nz=N.getZ(i)*.45,l=Math.hypot(nx,ny,nz);N.setXYZ(i,nx/l,ny/l,nz/l)}g.computeBoundingSphere();return g};
- const pFine=(p,c,n,ox=0,oz=0)=>{for(let i=0;i<n;i++){const a=h2r()*6.28,r=h2r()*.22;blade(p,c,{x:ox+Math.cos(a)*r,z:oz+Math.sin(a)*r,h:h2x(.22,.48),w:h2x(.025,.045),lean:h2x(.04,.2),ang:a+h2x(-.6,.6),seg:3})}};
- const pLong=(p,c,n,ox=0,oz=0)=>{for(let i=0;i<n;i++){const a=i/n*6.28+h2r()*.8;blade(p,c,{x:ox+Math.cos(a)*.06,z:oz+Math.sin(a)*.06,h:h2x(.45,.75),w:h2x(.04,.06),lean:h2x(.3,.55),bend:h2x(.05,.2),ang:a,seg:4})}};
- const pRos=(p,c,n,ox=0,oz=0)=>{for(let i=0;i<n;i++){const a=i/n*6.28+h2r()*.5;blade(p,c,{x:ox,z:oz,h:h2x(.1,.18),w:h2x(.09,.13),lean:h2x(.28,.4),ang:a,seg:3,leaf:1,c0:.55,cup:.45})}};
- const pSprout=(p,c,ox=0,oz=0)=>{blade(p,c,{x:ox,z:oz,h:.16,w:.012,lean:.01,ang:0,seg:2});for(const s of[0,Math.PI])blade(p,c,{x:ox,z:oz,h:.04,w:.05,lean:.09,ang:s+h2r(),seg:2,leaf:1,c0:.7})};
- const pClover=(p,c,n,ox=0,oz=0)=>{for(let k=0;k<n;k++){const a=h2r()*6.28,r=h2r()*.2,x=ox+Math.cos(a)*r,z=oz+Math.sin(a)*r,h=h2x(.06,.14);blade(p,c,{x,z,h,w:.008,lean:.02,ang:a,seg:2,c0:.5});for(let l=0;l<3;l++)blade(p,c,{x,z,h:h*.05,w:.035,lean:.055,ang:l*2.09+a,seg:2,leaf:1,c0:.85,cup:.2})}};
- const pFern=(p,c,nf,np,ox=0,oz=0)=>{for(let f=0;f<nf;f++){const a=f/nf*6.28+h2r()*.6,L=h2x(.55,.85),cs=Math.cos(a),sn=Math.sin(a);blade(p,c,{x:ox,z:oz,h:L*.55,w:.012,lean:L*.7,ang:a,seg:3});for(let k=1;k<=np;k++){const t=k/(np+1),ll=L*.7*t*t,x=ox+cs*ll,z=oz+sn*ll,y=L*.55*t*(1-.35*t);for(const s of[-1,1]){const tp=[],tc=[];blade(tp,tc,{x,z,h:.02*(1-t),w:.03*(1.1-t),lean:.15*(1.1-t),ang:a+s*1.25,seg:2,leaf:1,c0:.6});for(let q=1;q<tp.length;q+=3)tp[q]+=y;p.push(...tp);c.push(...tc)}}}};
- /* 草の束は3種類の「まとまり」にして描画数を抑える（1つのまとまりに複数の草の種類を混ぜる） */
- const pBush=(p,c,n)=>{for(let i=0;i<n;i++){const t=i/n,a=i*2.399+h2r()*.4,y=t*.45+h2r()*.08,r=.08+(1-t)*.12;const tp=[],tc=[];blade(tp,tc,{x:Math.cos(a)*r,z:Math.sin(a)*r,h:h2x(.12,.22)*(1-t*.4),w:h2x(.11,.16),lean:h2x(.3,.48)*(1-t*.35),ang:a,seg:3,leaf:1,c0:.5+t*.3,cup:.5});for(let q=1;q<tp.length;q+=3)tp[q]+=y;p.push(...tp);c.push(...tc)}};
- const GG=[mkG((p,c)=>{pFine(p,c,8);pSprout(p,c,.24,.1);pClover(p,c,2,-.2,.16)}),mkG((p,c)=>{pLong(p,c,3);pFine(p,c,4,.16,-.1);pRos(p,c,4,-.18,.12)}),mkG((p,c)=>{pFern(p,c,3,4);pLong(p,c,2,.22,.1)}),mkG((p,c)=>{pBush(p,c,22)})];
- const mGrass=windMat(1),mFern=windMat(.6);
- const GL=[[],[],[],[]],GMAP=[0,1,1,0,0,2],GC=[0x8ab052,0x76a24a,0x9cbc5e,0x6a9446,0xa8b866,0x7fa868],LCs=[0x7aa452,0x88b05a,0x6c9a4a,0x94b862];
- const okG=(x,z,r=2.5)=>!nearHole(x,z,r)&&!(Math.abs(x-st[0])<2.2&&Math.abs(z-st[1])<2.2);
- const addG=(k,x,z,s)=>{s*=k===5?1.15:k===1||k===2?1.3:1.5;GL[GMAP[k]].push({p:[x,-.02,z],s:[s*h2x(.85,1.15),s*h2x(.75,1.2),s*h2x(.85,1.15)],r:[h2x(-.08,.08),h2r()*6.28,h2x(-.08,.08)],c:k===5?h2p([0x6a9a50,0x5e8c48,0x78a458]):k===2||k===4?h2p(LCs):h2p(GC)})};
- const nzG=(x,z)=>Math.sin(x*.23+1.7)*Math.cos(z*.19-.3)*.6+Math.sin((x*.7+z)*.11+.4)*.5+Math.sin(x*.61-z*.53)*.22;
- /* 群落の中心を先に決め、そのまわりに寄せる（一様にばらまかない）。中央は少なく、周縁と物のきわに多く */
- const colony=(x,z,n,rad,types)=>{for(let k=0;k<n;k++){const a=h2r()*6.28,d=rad*Math.sqrt(h2r());const px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;if(!okG(px,pz))continue;const ty=h2p(types);addG(ty,px,pz,h2x(.75,1.25)*(1-.3*d/rad))}};
- for(let i=0;i<300;i++){const x=h2x(-AX-12,AX+12),z=h2x(-AZ-16,AZ+7),e=Math.max(Math.abs(x)/AX,Math.abs(z)/AZ),n=nzG(x,z);const pr=(e>1?.7:.12+.55*clamp((e-.4)/.6,0,1))*clamp(.6+n*.6,.2,1.2);if(h2r()>pr)continue;const big=e>.85;colony(x,z,big?Math.floor(h2x(8,16)):Math.floor(h2x(3,8)),big?h2x(1.2,2.4):h2x(.6,1.4),e>.95?[0,1,1,2,5]:n>.3?[0,0,2,4]:[0,0,1,3,4])}
- /* 中央にも、ごくまばらな短い草と若い芽（地面が平らな塗りに見えない程度） */for(let i=0;i<700;i++){const x=h2x(-AX,AX),z=h2x(-AZ,AZ);if(!okG(x,z))continue;const n=nzG(x,z);if(h2r()>.35+n*.4)continue;addG(h2r()<.6?0:h2r()<.5?4:3,x,z,h2x(.8,1.3))}
- /* 岩・根・倒木のきわ（物が地面から生えて見えるように） */for(const [x,z,s] of bigs){const m=3+Math.floor(h2r()*4);for(let k=0;k<m;k++){const a=h2r()*6.28,d=s*h2x(.85,1.25);if(okG(x+Math.cos(a)*d,z+Math.sin(a)*d))addG(h2p([0,1,2,0]),x+Math.cos(a)*d,z+Math.sin(a)*d,h2x(.7,1.1))}}
- for(let i=0;i<RT.length;i+=3){const q=RT[i];if(q[1]<-q[3]*.7||h2r()<.55)continue;const a=h2r()*6.28,d=q[3]+h2x(.15,.5);const x=q[0]+Math.cos(a)*d,z=q[2]+Math.sin(a)*d;if(okG(x,z))addG(h2p([0,2,3,4,1]),x,z,h2x(.6,1))}
- for(const [x,z,ry,L,rd] of logs)for(let k=0;k<14;k++){const t=h2x(-.6,.6)*L,s=h2r()<.5?1:-1,d=rd+h2x(.1,.7);addG(h2p([5,1,0,2]),x+Math.cos(ry)*t+Math.sin(ry)*d*s,z-Math.sin(ry)*t+Math.cos(ry)*d*s,h2x(.7,1.2))}
- /* 境界の植物群：シダと長い葉を厚めに（同じ物の列にしない） */for(const [x,z,r] of border){if(r<.28)continue;colony(x,z,Math.floor(h2x(6,14)),h2x(1,2.2),r<.6?[5,1,0,2]:[1,0,2,0,5])}
- /* 小さな花：白と淡い黄色、群落の中に少しだけ */{const pos=[],col=[];for(let k=0;k<5;k++){const a=k/5*6.28;blade(pos,col,{x:0,z:0,h:.012,w:.028,lean:.05,ang:a,seg:2,leaf:1,c0:1})}const stem=[];blade(stem,[],{x:0,z:0,h:.16,w:.006,lean:.02,ang:0,seg:2});const g=new THREE.BufferGeometry(),P2=[],C2=[];for(let i=0;i<pos.length;i+=3){P2.push(pos[i],pos[i+1]+.16,pos[i+2]);C2.push(1,1,1)}for(let i=0;i<stem.length;i+=3){P2.push(stem[i],stem[i+1],stem[i+2]);C2.push(.35,.6,.25)}g.setAttribute('position',new THREE.Float32BufferAttribute(P2,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C2,3));g.computeVertexNormals();
-  const F=[];for(const q of GL[0]){const e=Math.max(Math.abs(q.p[0])/AX,Math.abs(q.p[2])/AZ);if(h2r()<(e>.7?.09:.02))F.push({p:[q.p[0]+h2x(-.15,.15),-.01,q.p[2]+h2x(-.15,.15)],s:h2x(.8,1.2),r:[0,h2r()*6,0],c:h2p([0xfffaf0,0xfff3b8,0xf6eefc])})}chunkInst(g,mGrass,F)}
+ /* 古い生け垣・茂みの玉が、新しい幹・枝・石に食いこまないようにする */
+ ST1.hzKill=(x,z)=>OCC.some(q=>q[2]>1.2&&Math.hypot(x-q[0],z-q[1])<q[2]*1.05);
 
- /* ---------- キノコ：3種類。軸は根元が太く、少し曲がり、傘は半球でない。日陰・根元・倒木のそばに ---------- */
- const shroomGeo=(o)=>{const {h,r0,r1,bend,capR,capH,rim,tilt,cStem,cCap,cUnder,umbo=0,asym=.05,seg=10,spots=0}=o;const sp=[];const ns=seg>20?8:5;for(let i=0;i<=ns;i++){const t=i/ns;let r=r1+(r0-r1)*Math.pow(1-t,2.2);r*=1+(t<.15?(.15-t)*2.5:0);sp.push(new THREE.Vector2(r,t*h))}const sg=new THREE.LatheGeometry(sp,seg>20?12:7),P=sg.attributes.position;
-  for(let i=0;i<P.count;i++){const y=P.getY(i),t=y/h;P.setX(i,P.getX(i)+bend*t*t)}sg.computeVertexNormals();vcol(sg,(c,x,y)=>{const t=y/h;c.setHex(cStem).multiplyScalar(.6+.4*clamp(t*1.6,0,1));if(t>.85)c.multiplyScalar(.85)});
-  const cp=[];const N2=seg>20?12:5;for(let i=0;i<=N2;i++){const t=i/N2;/* 傘の断面：中心から縁へ。上面はなだらか、縁は少し巻き込む */const rr=capR*Math.sin(t*Math.PI/2)*(1+rim*.0),yy=capH*(Math.cos(t*Math.PI/2)*(1-umbo)+umbo*Math.exp(-t*t*30))-(t>.85?(t-.85)*capH*rim*5:0);cp.push(new THREE.Vector2(Math.max(.001,rr),yy))}
-  for(let i=N2;i>=0;i-=(seg>20?2:N2)){const t=i/N2;cp.push(new THREE.Vector2(Math.max(.001,capR*.97*t),-capH*.12+capH*.1*t*t))}
-  const cg=new THREE.LatheGeometry(cp,seg),Q=cg.attributes.position;for(let i=0;i<Q.count;i++){const x=Q.getX(i),z=Q.getZ(i),a=Math.atan2(z,x);const k=1+asym*Math.sin(a*2+1)+.03*Math.sin(a*7);Q.setXYZ(i,x*k,Q.getY(i)*(1+asym*Math.cos(a)),z*k)}cg.rotateZ(tilt);cg.translate(bend,h,0);cg.computeVertexNormals();
-  const under=new THREE.Color(cUnder),cap=new THREE.Color(cCap);vcol(cg,(c,x,y,z,ny)=>{if(ny<-.2)c.copy(under).multiplyScalar(.8);else{c.copy(cap).multiplyScalar(.7+.36*Math.pow(clamp((y-h)/capH,0,1),.7));if(spots){const sp=Math.sin(x*4.6+1.1)*Math.sin(z*4.2+.4)+Math.sin((x-z)*3.1+y*4.)*.35;if(sp>.42&&ny>.1&&clamp((sp-.42)*5,0,1)>.5)c.setRGB(2,2,2)}}});return merge([sg,cg])};
- const SG=[shroomGeo({h:.32,r0:.05,r1:.032,bend:.05,capR:.13,capH:.09,rim:.6,tilt:.12,cStem:0xeee4d0,cCap:0x9a6a44,cUnder:0xd8c8a8,asym:.06}),
-  shroomGeo({h:.55,r0:.05,r1:.028,bend:.1,capR:.24,capH:.07,rim:.3,tilt:-.08,cStem:0xf4eee2,cCap:0xe8dcc4,cUnder:0xcabaa0,umbo:.5,asym:.08}),
-  shroomGeo({h:.16,r0:.08,r1:.06,bend:.02,capR:.15,capH:.12,rim:.8,tilt:.05,cStem:0xf2ead8,cCap:0xd8884a,cUnder:0xe8d0b0,asym:.04})];
- const mSh=natMat({vc:1,r:.55,b:.004,s:3,alb:.04,env:.5,key:'shroom'});
- mSh.onBeforeCompile=((f)=>sh=>{f(sh);sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
-#ifdef USE_INSTANCING
-{vec3 ip=instanceMatrix[3].xyz;float g=dapGust(ip.xz);float hh=max(position.y,0.);vec2 w=uDapW.xy;vec4 wp=instanceMatrix*vec4(transformed,1.);wp.xz+=w*g*.05*hh*hh*(1.+.5*sin(uDapA.x*7.+ip.x));mvPosition=modelViewMatrix*wp;gl_Position=projectionMatrix*mvPosition;}
-#endif`)})(mSh.onBeforeCompile);
- const SL3=[[],[],[]];const addSh=(x,z,ty,n)=>{for(let k=0;k<n;k++){const a=h2r()*6.28,d=k?h2x(.08,.35):0,px=x+Math.cos(a)*d,pz=z+Math.sin(a)*d;if(nearHole(px,pz,2.5))continue;SL3[ty===2?0:ty].push({p:[px,-.01,pz],s:h2x(.75,1.3)*(k?h2x(.6,1):1),r:[h2x(-.1,.1),h2r()*6.28,h2x(-.1,.1)],c:0xffffff})}};
- for(const [x,z,ry,L,rd] of logs)for(let k=0;k<4;k++){const t=h2x(-.45,.45)*L,s=h2r()<.5?1:-1;addSh(x+Math.cos(ry)*t+Math.sin(ry)*(rd+.15)*s,z-Math.sin(ry)*t+Math.cos(ry)*(rd+.15)*s,k%2?0:2,2+Math.floor(h2r()*3))}
- for(let i=0;i<RT.length;i+=9){const q=RT[i];if(h2r()<.7)continue;const e=Math.max(Math.abs(q[0])/AX,Math.abs(q[2])/AZ);if(e<.55)continue;addSh(q[0]+h2x(-.6,.6),q[2]+h2x(-.6,.6),h2r()<.6?0:1,1+Math.floor(h2r()*3))}
- for(let i=0;i<10;i++){const a=h2r()*6.28,d=GROVE[2]*Math.sqrt(h2r());addSh(GROVE[0]+Math.cos(a)*d,GROVE[1]+Math.sin(a)*d*.8,h2r()<.5?1:2,1+Math.floor(h2r()*2))}
- chunkInst(SG[0],mSh,SL3[0]);chunkInst(SG[1],mSh,SL3[1]);
- /* 胞子の林の大きなキノコ（当たり判定のある物）：位置・大きさ・色はそのまま。軸を曲げ、根元を広げ、傘を半球でない形に */
- {const gGS=shroomGeo({h:1.42,r0:.36,r1:.24,bend:.25,capR:.95,capH:.72,rim:.45,tilt:0,cStem:0xf4eee2,cCap:0xffffff,cUnder:0xd8ccb8,asym:.05,seg:30,spots:1});const L=LK.st.map((q,i)=>{const s=q.s[1]/1.5;return{p:[q.p[0],-.02,q.p[2]],s,r:[0,q.r[1],0],c:LK.cp[i].c}});const mG=natMat({vc:1,r:.42,b:0,s:1.2,alb:0,env:.7,key:'giant'});mG.onBeforeCompile=((f)=>sh=>{f(sh);sh.vertexShader=sh.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\nif(color.r>1.5)vColor.xyz=vec3(1.,.97,.92);\n#endif')})(mG.onBeforeCompile);
-  const L2=LK.ms.map((q,i)=>{const s=q.s[1]/.44*.31;return{p:[q.p[0],-.02,q.p[2]],s,r:[0,q.r[1],0],c:LK.mc[i].c}});chunkInst(gGS,mG,L.concat(L2),{shadow:1})}
+ /* ---------- 巨大な落ち葉・小枝・種皮・水滴：日常の物を主人公の尺度で ---------- */
+ const leafGeo=(kind)=>{const NL=10,NW=6,P=[],idx=[],C=[];const L=1,W=kind===1?.26:kind===2?.4:.34;for(let i=0;i<=NL;i++){const t=i/NL;const wf=kind===2?Math.sin(Math.PI*Math.pow(t,.8))*(1+.18*Math.sin(t*Math.PI*5)):Math.pow(Math.sin(Math.PI*t),.85);for(let j=0;j<=NW;j++){const u=j/NW*2-1,x=(t-.5)*L,z=u*W*wf;const curl=Math.abs(u)*Math.abs(u)*.09+(t>.82?(t-.82)*.25:0)-(t<.1?(.1-t)*.3:0),y=curl+.012*Math.sin(t*20)+(1-Math.abs(u))*.012;P.push(x,y,z);const vein=Math.abs(u)<.08?.72:(Math.abs(Math.sin((t*7-Math.abs(u)*2.2)*Math.PI))<.12?.84:1);const edge=1-Math.max(0,Math.abs(u)-.8)*1.2;C.push(vein*edge,vein*edge,vein*edge)}}
+  for(let i=0;i<NL;i++)for(let j=0;j<NW;j++){const a=i*(NW+1)+j,b=a+NW+1;idx.push(a,b,a+1,b,b+1,a+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(idx);g.computeVertexNormals();
+  /* 葉柄 */const st=new THREE.CylinderGeometry(.008,.014,.16,4);st.rotateZ(Math.PI/2);st.translate(-.56,.02,0);s1Col(st,c=>c.setRGB(.7,.7,.7));return s1Merge([g,st])};
+ const gLeaf=[leafGeo(0),leafGeo(1),leafGeo(2)],LL=[[],[],[]];const LCOL=[0x9a6a3a,0xae8442,0x8a4c30,0xa48e6a,0x93975a,0x7e5a34,0xb8963e];
+ const leaf=(x,z,s)=>{if(nearHole(x,z,3.2))return;const k=Math.floor(s1r()*3),y=s1H(x,z)+.02;LL[k].push({p:[x,y,z],s:[s,s*s1x(.8,1.3),s],r:[s1x(-.06,.06),s1r()*6.28,s1x(-.06,.06)],c:s1p(LCOL)});return 1};
+ for(const [x,z,r] of TRK)for(let k=0;k<22;k++){const a=s1r()*6.28,d=r*s1x(1.1,2.3);leaf(x+Math.cos(a)*d,z+Math.sin(a)*d,s1x(2,3.6))}
+ for(const [ex,ez,nx,nz] of EPT){const n=1+Math.floor(s1r()*3);for(let k=0;k<n;k++){const out=s1x(-.3,3.5),x=ex+nx*out+(nz?s1x(-3,3):0),z=ez+nz*out+(nx?s1x(-3,3):0);if(free(x,z,.6))leaf(x,z,s1x(1.8,3.2))}}
+ for(let i=0;i<22;i++){let x,z,tr=0;do{x=s1x(-AX+2,AX-2);z=s1x(-AZ+2,AZ-2);tr++}while(tr<20&&(Math.hypot(x-st[0],z-st[1])<7||!free(x,z,1.2)));leaf(x,z,s1x(1.7,2.8))}
+ /* 小枝：細い先細りの棒に、小さな分かれ */const twigGeo=(seed)=>{const g1=s1Tube([new SV3(-1,0,0),new SV3(-.2,.03,.05*seed),new SV3(1,0,-.04)],t=>.07*(1-.6*t),{rs:6,dens:5,seed});const g2=s1Tube([new SV3(.1,.02,0),new SV3(.45,.04,.18*(seed?1:-1)),new SV3(.75,.03,.32*(seed?1:-1))],t=>.035*(1-.7*t),{rs:5,dens:6,seed:seed+1});const g=s1Merge([g1,g2]);s1Col(g,c=>c.setHex(0x7a5a3c));return g};
+ const gTwig=[twigGeo(0),twigGeo(1)],TW=[[],[]];const twig=(x,z,s)=>{if(nearHole(x,z,3.2))return;TW[Math.floor(s1r()*2)].push({p:[x,s1H(x,z)+.04*s,z],s:[s,s,s],r:[0,s1r()*6.28,s1x(-.04,.04)],c:s1p([0xffffff,0xe6d8c8,0xcfc0ae])})};
+ for(let i=0;i<26;i++){const [ex,ez,nx,nz]=s1p(EPT);const out=s1x(-1.5,4),x=ex+nx*out+(nz?s1x(-4,4):0),z=ez+nz*out+(nx?s1x(-4,4):0);twig(x,z,s1x(1,1.8))}
+ for(let i=0;i<12;i++){let x,z,tr=0;do{x=s1x(-AX+3,AX-3);z=s1x(-AZ+3,AZ-3);tr++}while(tr<20&&(Math.hypot(x-st[0],z-st[1])<7||!free(x,z,1)));twig(x,z,s1x(.8,1.4))}
+ /* 種皮：割れた種の殻（細長い舟形、縞） */const huskGeo=()=>{const g=new THREE.SphereGeometry(1,14,8,0,Math.PI*2,Math.PI*.5,Math.PI*.5),P=g.attributes.position;for(let i=0;i<P.count;i++){P.setXYZ(i,P.getX(i)*.42,-P.getY(i)*.3,P.getZ(i)*.2)}g.translate(0,.28,0);g.computeVertexNormals();s1Col(g,(c,x,y,z)=>{const s=Math.sin(z*60)>0?1:.62;c.setRGB(s,s,s*.95);if(Math.abs(z)>.18)c.multiplyScalar(.8)});g.rotateY(Math.PI/2);return g};
+ const gHusk=huskGeo(),HU=[];for(let i=0;i<34;i++){const [ex,ez,nx,nz]=s1p(EPT);const out=s1x(-.5,3.5),x=ex+nx*out+(nz?s1x(-4,4):0),z=ez+nz*out+(nx?s1x(-4,4):0);if(nearHole(x,z,3.2))continue;HU.push({p:[x,s1H(x,z)-.02,z],s:s1x(.9,1.5),r:[s1x(-.3,.3),s1r()*6.28,s1x(-.3,.3)],c:s1p([0x4a3c30,0x5a4a3a,0x8a7a62])})}
+ for(let i=0;i<8;i++){let x,z,tr=0;do{x=s1x(-AX+3,AX-3);z=s1x(-AZ+3,AZ-3);tr++}while(tr<20&&(Math.hypot(x-st[0],z-st[1])<7||!free(x,z,.8)));if(!nearHole(x,z,3.2))HU.push({p:[x,s1H(x,z)-.02,z],s:s1x(.9,1.3),r:[s1x(-.2,.2),s1r()*6.28,0],c:s1p([0x4a3c30,0x5a4a3a])})}
+ /* 水滴：外周の大きな葉の上に、少しだけ */const DR=[];{const big=LL.flat().filter(q=>q.s[0]>2.4&&s1Ed(q.p[0],q.p[2])>-.5);for(let i=0;i<Math.min(16,big.length);i++){const q=big[Math.floor(s1r()*big.length)],a=s1r()*6.28,d=q.s[0]*s1x(.05,.25),s=s1x(.12,.24);DR.push({p:[q.p[0]+Math.cos(a)*d,q.p[1]+.06+s*.35,q.p[2]+Math.sin(a)*d],s:[s,s*.62,s],c:0xffffff})}}
 
- /* ---------- 小物：小石（上で配置）、落ち葉、土の塊、木片 ---------- */
- const lf=[];{const pos=[],col=[];blade(pos,col,{x:-.12,z:0,h:.004,w:.06,lean:.24,ang:0,seg:3,leaf:1,c0:.85,cup:.35});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
-  const LC2=[0xb08a50,0x9a7444,0xc4a060,0x8a7a44,0xa0864e,0x7c8a48];const addL=(x,z)=>{if(nearHole(x,z,2.2))return;lf.push({p:[x,.012,z],s:h2x(.7,1.3),r:[h2x(-.25,.25),h2r()*6.28,h2x(-.25,.25)],c:h2p(LC2)})};
-  for(const [x,z,s] of bigs)for(let k=0;k<6;k++){const a=h2r()*6.28,d=s*h2x(1,2);addL(x+Math.cos(a)*d,z+Math.sin(a)*d)}for(let i=0;i<RT.length;i+=4){const q=RT[i];if(h2r()<.5)addL(q[0]+h2x(-.7,.7),q[2]+h2x(-.7,.7))}
-  for(let i=0;i<160;i++){const x=h2x(-AX-6,AX+6),z=h2x(-AZ-8,AZ+5),e=Math.max(Math.abs(x)/AX,Math.abs(z)/AZ);if(h2r()<clamp(e-.35,0,1))for(let k=0;k<4;k++)addL(x+h2x(-.6,.6),z+h2x(-.6,.6))}
-  chunkInst(g,windMat(0),lf)}
- {const cl=[];const gC=rockGeo(0,1);vcol(gC,(c,x,y)=>{c.setRGB(1,1,1).multiplyScalar(.72+.35*clamp(y+.3,0,1))});const DEB=[];for(const [hx,hz] of HS)for(let k=0;k<5;k++){const a=h2r()*6.28,d=h2x(1.7,2.6);cl.push({p:[hx+Math.cos(a)*d,0,hz+Math.sin(a)*d],s:[h2x(.08,.18),h2x(.05,.1),h2x(.08,.16)],r:[0,h2r()*6,0],c:0x8a7050})}
-  for(let i=0;i<RT.length;i+=6){const q=RT[i];if(h2r()<.4&&q[1]>-q[3]*.5){const a=h2r()*6.28;cl.push({p:[q[0]+Math.cos(a)*(q[3]+.25),0,q[2]+Math.sin(a)*(q[3]+.25)],s:[h2x(.06,.14),h2x(.04,.08),h2x(.06,.12)],r:[0,h2r()*6,0],c:0x7a6044})}}
-  HQ2.deb=[gC,cl.concat(chips)]}
- gRB.forEach((g,k)=>chunkInst(g,mRock,RB[k],{shadow:1}));gRS.forEach((g,k)=>chunkInst(g,mRock,RSm[k]));gPeb.forEach((g,k)=>chunkInst(g,mRock,PB[k]));
+ /* ---------- 外周の植物：シダと長い葉の群れ（盛り上がりの上と、石・根のきわ） ---------- */
+ const pFine=(p,c,n,ox=0,oz=0)=>{for(let i=0;i<n;i++){const a=s1r()*6.28,r=s1r()*.22;s1Blade(p,c,{x:ox+Math.cos(a)*r,z:oz+Math.sin(a)*r,h:s1x(.22,.48),w:s1x(.025,.045),lean:s1x(.04,.2),ang:a+s1x(-.6,.6),seg:3})}};
+ const pLong=(p,c,n,ox=0,oz=0)=>{for(let i=0;i<n;i++){const a=i/n*6.28+s1r()*.8;s1Blade(p,c,{x:ox+Math.cos(a)*.06,z:oz+Math.sin(a)*.06,h:s1x(.45,.75),w:s1x(.04,.06),lean:s1x(.3,.55),bend:s1x(.05,.2),ang:a,seg:4})}};
+ const pFern=(p,c,nf,np,ox=0,oz=0)=>{for(let f=0;f<nf;f++){const a=f/nf*6.28+s1r()*.6,L=s1x(.55,.85),cs=Math.cos(a),sn=Math.sin(a);s1Blade(p,c,{x:ox,z:oz,h:L*.55,w:.012,lean:L*.7,ang:a,seg:3});for(let k=1;k<=np;k++){const t=k/(np+1),ll=L*.7*t*t,x=ox+cs*ll,z=oz+sn*ll,y=L*.55*t*(1-.35*t);for(const sg of[-1,1]){const tp=[],tc=[];s1Blade(tp,tc,{x,z,h:.02*(1-t),w:.03*(1.1-t),lean:.15*(1.1-t),ang:a+sg*1.25,seg:2,leaf:1,c0:.6});for(let qq=1;qq<tp.length;qq+=3)tp[qq]+=y;p.push(...tp);c.push(...tc)}}}};
+ const GGs=[s1MkG((p,c)=>{pFern(p,c,4,4);pLong(p,c,2,.22,.1)}),s1MkG((p,c)=>{pLong(p,c,4);pFine(p,c,5,.16,-.1)})];const GV=[[],[]];
+ const veg=(x,z,s)=>{if(nearHole(x,z,3.2))return;if(s1Ed(x,z)<-.35&&z>0)return;/* 手前（南）側の戦場内には置かない */const k=s1r()<.55?0:1;const south=z>AZ-1&&Math.abs(z)-AZ>Math.abs(x)-AX;GV[k].push({p:[x,s1H(x,z)-.03,z],s:s*(south?.75:1.35),r:[s1x(-.06,.06),s1r()*6.28,s1x(-.06,.06)],c:s1p([0x6e9a48,0x5f8a40,0x7aa652,0x88a85a])})};
+ for(const [ex,ez,nx,nz] of EPT){const n=4+Math.floor(s1r()*7),cx0=ex+nx*s1x(.4,2.5),cz0=ez+nz*s1x(.4,2.5);for(let k=0;k<n;k++){const a=s1r()*6.28,d=s1x(0,2.2);veg(cx0+Math.cos(a)*d*(nx?0.6:1.6),cz0+Math.sin(a)*d*(nz?0.6:1.6),s1x(.8,1.3))}}
+ for(const [x,z,r] of RPTS)if(s1r()<.18){const a=s1r()*6.28;veg(x+Math.cos(a)*(r+.3),z+Math.sin(a)*(r+.3),s1x(.6,1))}
+ for(const q of LB.flat())if(s1r()<.7){for(let k=0;k<2;k++){const a=s1r()*6.28,d=Math.max(q.s[0],q.s[2])*s1x(.9,1.2);veg(q.p[0]+Math.cos(a)*d,q.p[2]+Math.sin(a)*d,s1x(.6,.95))}}
 
- /* ---------- 出現穴：押し上げられて割れた土の板。草・岩・根・落ち葉は重ねない ---------- */
- /* 地下から押し上げられて割れた土の輪（専用の細かい円盤）。割れた土の板は外へ傾き、板の間に細い割れ目。中心は暗く深い */
- {const mHole=natMat({vc:1,r:.95,b:.03,s:1.6,s2:4.5,alb:.18,env:.3,key:'hole'}),[gC,L0]=HQ2.deb;
-  HQ2.disks=[];HS.forEach(([hx,hz],hn)=>{const NR=18,NA=56,RM=2.5,P=[],Cc=[],idx=[],GL2=[],FA=[],rot=h2r()*6.28,ns=6+Math.floor(h2r()*3),cuts=[];let acc=0;for(let k=0;k<ns;k++){acc+=h2x(.6,1.4);cuts.push(acc)}cuts.forEach((v,k)=>cuts[k]=v/acc*6.2832);
-   const tilts=cuts.map(()=>h2x(.6,1.25)),cols=cuts.map(()=>h2p([[.66,.54,.38],[.6,.48,.33],[.7,.57,.4]]));
-   const seg=a=>{a=((a-rot)%6.2832+6.2832)%6.2832;for(let k=0;k<ns;k++)if(a<cuts[k])return [k,Math.min(a-(k?cuts[k-1]:0),cuts[k]-a)];return [0,0]};
-   for(let i=0;i<=NR;i++){const r=Math.pow(i/NR,1.15)*RM;for(let j=0;j<NA;j++){const a=j/NA*6.2832,ab=.85+.3*Math.max(0,Math.cos(a-hx*.7))+.06*Math.sin(a*5+hz);const [k,da]=seg(a);const crack=Math.exp(-Math.pow(da*r/.085,2))*clamp((r-.85)/.2,0,1)*clamp((2-r)/.4,0,1);
-    let y=0,c=[...cols[k]];if(r<.9){const t=clamp((.9-r)/.35,0,1);y=-.36*t*t*(3-2*t);const ink=clamp((1-r/.9),0,1);c=[.16-.06*ink,.11-.05*ink,.12-.03*ink]}else{const lift=.38*ab*tilts[k]*clamp((1.75-r)/.85,0,1)*clamp((r-.88)/.12,0,1);const fade=clamp((RM-r)/.75,0,1);y=lift*Math.pow(fade,.5)+.012-.08*crack;
-     const g=clamp((r-1.7)/.7,0,1);c=c.map((v,q)=>v*(1-g)+[.55,.46,.33][q]*g);const dk=1-.78*crack-.3*clamp((1.15-r)/.25,0,1);c=c.map(v=>v*dk);if(r<1.2)c=[c[0]*.9+.02,c[1]*.85,c[2]*.95+.02]}
-    P.push(hx+Math.cos(a)*r,y,hz+Math.sin(a)*r);Cc.push(...c);GL2.push(Math.max(crack*1.4,clamp((1.05-r)/.3,0,1)*(r>.55?1:.6)));FA.push(clamp((RM-r)/.7,0,1))}}
-   for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){const a=i*NA+j,b=i*NA+(j+1)%NA,c=(i+1)*NA+j,d=(i+1)*NA+(j+1)%NA;idx.push(a,b,c,b,d,c)}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));const U=[];for(let q=0;q<P.length;q+=3)U.push(P[q]/3,P[q+2]/3);g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(idx);g.computeVertexNormals();
-   g.setAttribute('aGl',new THREE.Float32BufferAttribute(GL2,1));g.setAttribute('aF',new THREE.Float32BufferAttribute(FA,1));const mm=mHole.clone();mm.userData.uG={value:0};const f0=mHole.onBeforeCompile;mm.onBeforeCompile=sh=>{f0(sh);sh.uniforms.uGlow=mm.userData.uG;sh.vertexShader='attribute float aGl,aF;varying float vGl,vF;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGl=aGl;vF=aF;');sh.fragmentShader='varying float vGl,vF;uniform float uGlow;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vF<1.){float n=texture2D(bumpMap,vDapW.xz*.55).g*.7+texture2D(bumpMap,vDapW.xz*1.3).b*.3;if(vF<n*1.15-.05)discard;}').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.62,.16,.85)*vGl*uGlow*1.8;')};mm.customProgramCacheKey=()=>'holeDisk';
-   const m=new THREE.Mesh(g,mm);m.receiveShadow=true;m.castShadow=true;m.visible=false;S.add(m);HQ2.set.push(m);HQ2.disks.push([m,HSI[hn]])});
-  chunkInst(gC,natMat({vc:1,r:.95,b:.02,s:2,alb:.15,env:.3,key:'deb'}),L0);HQ2.holePl=[]}
- /* 境界の外の低木（丸い玉の生け垣の代わり）：広い葉の大きな群れと、細い葉の束 */
- {for(const [x,z,r] of border){if(r<.28)continue;const n=2+Math.floor(h2r()*3);for(let k=0;k<n;k++){const px=x+h2x(-1.4,1.4),pz=z+h2x(-1.2,1.2),k2=h2r()<.6?3:h2r()<.5?1:2,sc=k2===3?h2x(1.6,2.6):k2===1?h2x(2,3.2):h2x(1.8,2.8);GL[k2].push({p:[px,-.05,pz],s:[sc,sc*h2x(.85,1.2),sc],r:[0,h2r()*6.28,0],c:h2p([0x5e8a44,0x6a9448,0x527c3e,0x749c50])})}}}
- GG.forEach((g,k)=>chunkInst(g,k>=2?mFern:mGrass,GL[k],{cs:16}));
+ /* ---------- 地面：土が主役。草は外周・石や根のきわ・まだらに。動かない森の床の明暗（中央は少し明るく） ---------- */
+ {const W=AX*2+70,D=AZ*2+60,geo=new THREE.PlaneGeometry(W,D,220,160);geo.rotateX(-Math.PI/2);geo.translate(0,0,-3);const P=geo.attributes.position,cols=[],gA=[],shA=[],c=new THREE.Color();
+  const SA=new THREE.Color(0x8a6d4c),SB=new THREE.Color(0x76593e),DRY=new THREE.Color(0xa38a64),CLAY=new THREE.Color(0x8c5f40),WET=new THREE.Color(0x58463a),LIT=new THREE.Color(0x8e6a3c),DT=new THREE.Color(0x9a7a52);
+  const pebN=LB.flat().map(q=>[q.p[0],q.p[2],Math.max(q.s[0],q.s[2])]);
+  const near=(L,x,z,R)=>{let best=1e9;for(const q of L){const dd=Math.hypot(x-q[0],z-q[1])-q[2];if(dd<best)best=dd;if(best<0)break}return best};
+  const RPG={};for(const q of RPTS){const k=Math.floor(q[0]/3)+','+Math.floor(q[1]/3);(RPG[k]||(RPG[k]=[])).push(q)}const rootD=(x,z)=>{let best=1e9;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=RPG[(Math.floor(x/3)+i)+','+(Math.floor(z/3)+j)];if(L)for(const q of L){const dd=Math.hypot(x-q[0],z-q[1])-q[2];if(dd<best)best=dd}}return best};
+  for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i),d=s1Ed(x,z),e=Math.max(Math.abs(x)/AX,Math.abs(z)/AZ);
+   const n1=Math.sin(x*.07+.4)*Math.cos(z*.09+1.1)+Math.sin((x-z)*.045+2.)*.6,n2=s1N2(x,z),n3=Math.sin(x*.31+1.7)*Math.cos(z*.27-.3)*.6+Math.sin((x*.7+z)*.19+.4)*.4,nc=Math.sin(x*.11+.9)*Math.cos(z*.13-.6)+Math.sin((x+z*1.3)*.06+1.3)*.7;
+   /* 土の色：基本の土、乾いた明るい所、赤っぽい粘土、落ち葉のたまり */c.copy(SA).lerp(SB,clamp(.5+n2*.4,0,1));if(n1>.55)c.lerp(DRY,clamp((n1-.55)*1.2,0,.45));if(n3>.55)c.lerp(CLAY,clamp((n3-.55)*1.4,0,.35));
+   /* 草：外周ほど多く、まだら。中央はごく少し */let g=clamp(.5+.55*n1+.35*n3-.25,0,1)*(.12+.88*clamp((e-.5)/.42,0,1));
+   {const gd=Math.hypot(x-GROVE[0],(z-GROVE[1])*1.3);if(gd<GROVE[2]+2&&d<0)g=Math.max(g,clamp((GROVE[2]+2-gd)/5,0,.75))}
+   const pd=near(pebN,x,z);if(pd<1.8){const k=1-clamp(pd/1.8,0,1);g=Math.max(g,k*.7*(pd>.05?1:0));c.lerp(WET,k*.35)}
+   const rd=rootD(x,z);if(rd<1.5){const k=1-clamp(rd/1.5,0,1);g=Math.max(g,k*.55);c.lerp(WET,k*.3)}
+   if(d>-.3){g=Math.max(g,clamp(.45+.4*n3,0,1));c.lerp(LIT,clamp((d+.3)/2,0,1)*.45)}
+   for(const h of SP){const hd=Math.hypot(x-h[0],z-h[1]);if(hd<3.6){g*=clamp((hd-2.4)/1.2,0,1);c.lerp(DT,clamp((3.6-hd)/2,0,1)*.3)}}
+   if(Math.hypot(x-st[0],z-st[1])<3)g*=.4;
+   /* 森の床の明暗（動かない）：大きな木陰のむら、幹のそば・外周は暗く、中央は少し明るい */let sh=.2*clamp(.5+.6*nc,0,1)+.15*clamp((e-.7)/.35,0,1);for(const [tx,tz,tr] of S1TR){const dd=Math.hypot(x-tx,z-tz)-tr;if(dd<14)sh+=.18*Math.exp(-Math.max(0,dd)/5)}
+   {const gd=Math.hypot(x-GROVE[0],(z-GROVE[1])*1.3);if(gd<GROVE[2]+3)sh+=.1}sh-=.14*clamp(1-Math.hypot(x-st[0],(z-st[1])*1.2)/16,0,1);const shade=1-clamp(sh,0,.4);
+   c.multiplyScalar(shade);P.setY(i,s1H(x,z));cols.push(c.r,c.g,c.b);gA.push(clamp(g,0,1));shA.push(shade)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.setAttribute('aG',new THREE.Float32BufferAttribute(gA,1));geo.setAttribute('aSh',new THREE.Float32BufferAttribute(shA,1));geo.computeVertexNormals();
+  {const U=geo.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,P.getX(i)/3.2,-P.getZ(i)/3.2)}
+  const {GS,SO}=s1Tex();const gm=new THREE.MeshLambertMaterial({vertexColors:true,map:SO});
+  gm.onBeforeCompile=sh=>{sh.uniforms.tGS={value:GS};sh.vertexShader='attribute float aG,aSh;varying float vG,vSh;varying vec2 vWp;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;vSh=aSh;vWp=position.xz;');
+   sh.fragmentShader='varying float vG,vSh;varying vec2 vWp;uniform sampler2D tGS;\n'+sh.fragmentShader.replace('#include <map_fragment>',`{float s1=texture2D(map,vUv).r,s2=texture2D(map,vec2(vWp.x*.071+vWp.y*.03,vWp.y*.071-vWp.x*.03)+.37).r,s3=texture2D(map,vWp*.017+.11).r;
+ float gs=texture2D(tGS,vWp*.36).r,gs2=texture2D(tGS,vWp*.11+.5).r;float m=smoothstep(.38,.62,vG+(gs2-.5)*.55+(s3-.5)*.3);
+ vec3 soil=vColor.rgb*(.62+.7*mix(s1,s2,.42))*(.88+.24*s3);vec3 grass=mix(vec3(.39,.5,.24),vec3(.5,.58,.29),gs2)*(.7+.74*gs)*vSh;
+ diffuseColor.rgb*=mix(soil,grass,m);}`).replace('#include <color_fragment>','')};gm.customProgramCacheKey=()=>'s1ground';
+  const g=new THREE.Mesh(geo,gm);g.receiveShadow=true;g.visible=false;S.add(g);ST1.set.push(g);ST1.ground=g}
 
- dustBuild();
- HQ2.stats={t:Math.round(performance.now()-t0),inst:HQ2.set.reduce((s,m)=>s+(m.count||1),0),meshes:HQ2.set.length};console.log('HQ2 built',JSON.stringify(HQ2.stats))}
+ /* ---------- インスタンス化して登録（かたまりごとに画面外は描かない） ---------- */
+ gBig.forEach((g,v)=>s1Inst(g,mPeb,LB[v],{shadow:true,cs:24}));gMid.forEach((g,v)=>s1Inst(g,mPeb,LM[v],{shadow:false,cs:24}));gGrv.forEach((g,v)=>s1Inst(g,mPebS,LG[v],{cs:20,small:1,recv:false}));
+ s1Inst(geoPl0b,mBlob,BL,{cs:24,recv:false,ro:1});
+ gLeaf.forEach((g,v)=>s1Inst(g,mLeaf,LL[v],{cs:24}));gTwig.forEach((g,v)=>s1Inst(g,mPebS,TW[v],{cs:24,small:1}));s1Inst(gHusk,mPebS,HU,{cs:24,small:1});
+ if(DR.length)s1Inst(new THREE.SphereGeometry(1,12,8),mDrop,DR,{cs:60,small:1,recv:false,ro:2});
+ const mVeg=s1WindMat(.8);GGs.forEach((g,v)=>s1Inst(g,mVeg,GV[v],{cs:20}));
+ ST1.ms=performance.now()-t0;console.log('ST1 built',JSON.stringify({t:Math.round(ST1.ms),meshes:ST1.set.length,peb:LB.flat().length+LM.flat().length,grv:LG.flat().length,leaf:LL.flat().length,veg:GV.flat().length}))}
 
-/* ---------- 環境微粒子：暖かい土埃と花粉。上限つき、カメラのまわりで再利用。木漏れ日の明るい所に入った粒だけ少し見える ---------- */
-let DUST=null;
-function dustBuild(){const n=180,a=new Float32Array(n*4),p=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*4]=h2r();a[i*4+1]=h2r();a[i*4+2]=h2r();a[i*4+3]=h2r()}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aS',new THREE.BufferAttribute(a,4));
- const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uDapA:{value:DAPA},uDapW:{value:DAPW},uC:{value:new V3()},uPx:{value:1},uK:{value:1}},
-  vertexShader:`#include <common>
-attribute vec4 aS;uniform vec3 uC;uniform float uPx;varying float vA;
-void main(){float r=aS.w,t=uDapA.x;vec2 box=vec2(34.,26.);vec2 w=uDapW.xy;
- vec2 drift=w*t*(.1+.22*r)+vec2(sin(t*.21+r*40.),cos(t*.17+r*23.))*.5+vec2(sin(t*1.3+r*90.),cos(t*1.1+r*70.))*.06;
- vec2 xz=uC.xz+(fract((aS.xz*box+drift-uC.xz)/box)-.5)*box;
- float g=dapGust(xz);float y=.12+pow(aS.y,1.7)*2.4+sin(t*(.25+.2*r)+r*17.)*.18+g*.7*(1.-aS.y)*(.5+r);
- vec3 p=vec3(xz.x,y,xz.y);vDapW=p;
- float lit=1.-dapLeaf(p+vec3(0.,0.,0.));float dens=dapDens(p);float nearG=1.-smoothstep(.3,2.2,y);
- float beam=lit*smoothstep(.4,.9,dens)*(.55+.45*nearG);
- vA=(.02+.8*beam*beam)*(.5+.5*r);
- vec4 mv=modelViewMatrix*vec4(p,1.);float dz=-mv.z;vA*=smoothstep(3.,7.,dz)*(1.-smoothstep(22.,30.,dz));
- gl_PointSize=clamp((1.6+r*3.)*uPx*36./dz,1.5,11.*uPx);gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`varying float vA;uniform float uK;void main(){float d=length(gl_PointCoord-.5);float a=(1.-smoothstep(.05,.5,d))*vA*uK;if(a<.004)discard;gl_FragColor=vec4(1.,.86,.6,a);}`});
- const P=new THREE.Points(g,m);P.frustumCulled=false;P.visible=false;P.renderOrder=3;S.add(P);DUST=P}
-
-/* ---------- 表示の切り替え ---------- */
-const HQ2L={sky:0xbfcbb0,sun:1.65,hemi:.36,hs:0xe8eef0,hg:0x7a6a4c,sc:0xfff0d8,fill:.16,rim:.26,fn:26,ff:70,exp:1.12};
-let HZB=null;/* 丸い玉の生け垣・地面の花をHQ2の間だけ見えなくする（インスタンスを0倍に） */
-function hq2Hedge(on){if(!HZB){HZB=[];S.traverse(o=>{if(!o.isInstancedMesh||o.geometry!==geoSL||HQ2.set.includes(o))return;if(o.count===LK.cp.length*5){const M=new THREE.Matrix4(),idx=[];for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);idx.push([i,M.clone()])}HZB.push([o,idx]);return}const M=new THREE.Matrix4(),idx=[];for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const y=M.elements[13];if(y<1.0)idx.push([i,M.clone()])}if(idx.length)HZB.push([o,idx])})}
- const Z=new THREE.Matrix4().makeScale(0,0,0);for(const [o,idx] of HZB){for(const [i,M] of idx)o.setMatrixAt(i,on?Z:M);o.instanceMatrix.needsUpdate=true}}
-function hq2Vis(on){for(const m of HQ2.set)m.visible=on;if(DUST)DUST.visible=on&&HQ2.dust&&!HQ2.low;
- for(const m of LK.hq)m.visible=!on&&LK.on;for(const m of LK.roots){const u=m.userData;if(!u.mQ)continue;m.material=on?u.mQ:(LK.on?u.mH:u.mO);m.geometry.setAttribute('uv',on?u.uvQ:u.uvO);m.geometry.setAttribute('color',on?u.cQ:u.cO)}
- hq2Hedge(on);if(typeof pollen!=='undefined')pollen.visible=!on;
- /* 穴：暗い3枚の形と侵食の模様は地面の形と色で置きかえる。割れ目の線は控えめに残し、出現直前の光（紫）はそのまま */
- HM.forEach((ms,i)=>{const use=HOK.has(i);ms.forEach((m,k)=>{if(k<3)m.visible=use&&!on;if(m.material&&m.material.map&&m.material.transparent&&m.material.blending===THREE.NormalBlending&&m.scale.x>7)m.visible=use&&!on})});
- for(const b of HBI)b.im.visible=on?false:b.im===LK.flapIm?!LK.on:LK.hq.includes(b.im)?LK.on:true}
-function hq2Light(on){if(on){const L=HQ2L,lin=h=>new THREE.Color(h).convertSRGBToLinear();hemi.color.copy(lin(L.hs));hemi.groundColor.copy(lin(L.hg));sun.color.copy(lin(L.sc));sun.intensity=L.sun;hemi.intensity=L.hemi;fill.intensity=L.fill;rim.intensity=L.rim;S.fog.near=L.fn;S.fog.far=L.ff;S.fog.color.setHex(L.sky);S.background.copy(S.fog.color);
-  R.toneMapping=THREE.CustomToneMapping;R.toneMappingExposure=L.exp;R.outputEncoding=THREE.sRGBEncoding;DAPA.w=HQ2.dap?1:0}
- else{R.toneMapping=THREE.NoToneMapping;R.outputEncoding=THREE.LinearEncoding;DAPA.w=0;LK.init=0;const v=LK.on;HQ2.on=false;applyLook(v)}}
-/* 低品質：微粒子を止め、木漏れ日と風を止め、高品質側の飾りは影を落とさない（影の描画回数を減らす） */
-function hq2Low(v){HQ2.low=!!v;for(const m of HQ2.chunks){const u=m.userData;if(u.cs0===undefined)u.cs0=m.castShadow;m.castShadow=u.cs0&&!HQ2.low}if(DUST)DUST.visible=HQ2.on&&HQ2.dust&&!HQ2.low}
-function hq2Set(on){on=!!on;if(on&&!HQ2.built)hq2Build();HQ2.on=on;hq2Vis(on);hq2Light(on);HQ2.on=on;hq2UI()}
-function hq2Stage(si){hq2Set(si===0&&!cfg.oldLook&&HQ2.want!==false)}
-/* 画面に映る地面の範囲（カメラの4隅の視線と地面の交点）と、影の範囲にかかるかたまりだけ描く（遠くの地面の下まで描かない） */
-const CUV=[[-1,-1],[1,-1],[1,1],[-1,1]].map(a=>new THREE.Vector3()),CUT=new THREE.Vector3();
-function hq2Cull(){if(!HQ2.on)return;C.updateMatrixWorld();let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b],i)=>{const v=CUV[i].set(a,b,.5).unproject(C).sub(C.position);const t=v.y<-1e-3?Math.min(60,-C.position.y/v.y):60;const x=C.position.x+v.x*t,z=C.position.z+v.z*t;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)});
- x0-=2;z0-=2;x1+=2;z1+=2;const sx=sun.target.position.x,sz=sun.target.position.z,s0=sx-17,s1=sx+17,t0=sz-17,t1=sz+17;let n=0;
- for(const m of HQ2.chunks){const b=m.userData.bb;const v=b[2]>=x0&&b[0]<=x1&&b[3]>=z0&&b[1]<=z1;const sh=m.castShadow&&b[2]>=s0&&b[0]<=s1&&b[3]>=t0&&b[1]<=t1;m.visible=v||sh;if(m.visible)n++}HQ2.nVis=n}
-function hq2Tick(dt){hq2Cull();if(HQ2.on&&HQ2.disks)for(const [m,i] of HQ2.disks){const h=HG[i];m.material.userData.uG.value=h?Math.min(1.2,h.k*1.1+(h.mt.opacity>.12?.15:0)):0}C.getWorldPosition(CUT);const cxp=CUT.x,czp=CUT.z-8;windTick(dt,cxp,czp);if(DUST&&DUST.visible){DUST.material.uniforms.uC.value.set(cxp,0,czp);DUST.material.uniforms.uPx.value=R.getPixelRatio()}if(HQ2.perf)perfHud(dt);HQ2.ut=(HQ2.ut||0)+dt;if(HQ2.ut>.4){HQ2.ut=0;hq2UI()}}
-/* ---------- 計測表示（iPhone実機で測る用）：平均FPS・最低FPS（直近2秒で一番長いフレーム）・フレーム時間・描画数・三角形数・テクスチャ数 ---------- */
-const PH={f:[],t:0};function perfHud(dt){PH.f.push(dt);PH.t+=dt;if(PH.t<.5)return;const now=PH.f.slice(-150);const avg=now.reduce((a,b)=>a+b,0)/now.length,mx=Math.max(...now.slice(-120));PH.t=0;if(PH.f.length>300)PH.f=PH.f.slice(-150);
- const el=$('hq2P');if(el)el.textContent=`${(1/avg).toFixed(0)}fps 最低${(1/mx).toFixed(0)} ${(avg*1000).toFixed(1)}ms\n描画${HQI.calls} 三角${(HQI.tris/1000).toFixed(0)}k tex${R.info.memory.textures} 画素比${R.getPixelRatio().toFixed(2)}`}
-/* ---------- 比較ボタンとQA設定（ステージ1のプレイ中だけ） ---------- */
-function hq2UI(){const box=$('hq2Q');if(!box)return;const show=G&&G.stage===0&&!cfg.oldLook&&(state==='play'||state==='pause');box.classList.toggle('on',!!show);
- $('hq2T').textContent=HQ2.on?'高品質':'現在';$('hq2T').classList.toggle('hq',HQ2.on);for(const [id,k] of [['hq2D','dap'],['hq2U','dust'],['hq2L','low'],['hq2M','perf']]){const b=$(id);b.classList.toggle('off',!HQ2[k])}$('hq2P').style.display=HQ2.perf?'':'none'}
-function hq2Wire(){const box=document.createElement('div');box.id='hq2Q';box.innerHTML='<button id="hq2T">高品質</button><button id="hq2O">QA</button><div id="hq2S"><button id="hq2D">木漏れ日</button><button id="hq2U">微粒子</button><button id="hq2L">低品質</button><button id="hq2M">計測</button></div><pre id="hq2P"></pre>';document.body.appendChild(box);
- const st=document.createElement('style');st.textContent=`#hq2Q{position:fixed;left:calc(env(safe-area-inset-left) + 64px);top:calc(env(safe-area-inset-top) + 8px);z-index:60;display:none;flex-direction:column;align-items:flex-start;gap:4px;font:700 11px sans-serif;pointer-events:auto}#hq2Q.on{display:flex}#hq2Q button{pointer-events:auto;border:2px solid #3a200d;border-radius:12px;background:#fff6dc;color:#3a200d;padding:4px 9px;font:700 11px sans-serif;margin-right:4px}#hq2Q #hq2T.hq{background:#8fca2a;color:#fff;text-shadow:0 1px 0 #3a200d}#hq2Q button.off{opacity:.5;text-decoration:line-through}#hq2S{display:none}#hq2Q.qa #hq2S{display:block}#hq2P{margin:0;padding:3px 6px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;font:600 10px monospace;white-space:pre}`;document.head.appendChild(st);
- const tap=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f();hq2UI()},{passive:false});
- tap('hq2T',()=>{HQ2.want=!HQ2.on;hq2Set(!HQ2.on)});tap('hq2O',()=>box.classList.toggle('qa'));tap('hq2D',()=>{HQ2.dap=!HQ2.dap;if(HQ2.on)DAPA.w=HQ2.dap?1:0});tap('hq2U',()=>{HQ2.dust=!HQ2.dust;if(DUST)DUST.visible=HQ2.on&&HQ2.dust&&!HQ2.low});tap('hq2L',()=>hq2Low(!HQ2.low));tap('hq2M',()=>{HQ2.perf=!HQ2.perf;PH.f=[]});
- for(const ev of['pointerup','pointermove','touchstart','touchend'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});HQ2.ready=true}
-hq2Wire();
-window.HQ2DBG={hq2Low,DAPA,DAPW,HQ2,HWIND,hq2Set,hq2Build,get DUST(){return DUST},HQI,HQ2L,hq2Light};
-
+/* =================== 表示の切り替え =================== */
+/* 0.18.0の物で、修正版では見せない物：古い地面、古い岩と小石、戦場を横切る根とその影・土の盛り上がり、小さな木全体（幹・葉・実）、年輪の見える折れた木、花粉の光、背景の小さな実りの木 */
+let S1Z=null;const S1ZM=new THREE.Matrix4().makeScale(0,0,0);
+function st1Old(){if(S1Z)return S1Z;const hq=[LK.hq[0]];for(let i=LK.iRock;i<LK.iRockE;i++)hq.push(LK.hq[i]);if(LK.iMound!=null)hq.push(LK.hq[LK.iMound]);
+ const always=[...LK.roots,LK.rsh,LK.crk,LK.tr&&LK.tr.trunks,LK.tr&&LK.tr.snag,LK.tr&&LK.tr.cut,LK.tr&&LK.tr.moss,LK.tr&&LK.tr.blobs,LK.tr&&LK.tr.fruits,LK.bigTree,typeof pollen!=='undefined'?pollen:null].filter(Boolean);
+ /* 葉（小さな木の樹冠）と、新しい物に食いこむ茂み・生け垣の玉は0倍に。外側の盛り上がりに合わせて、外側の小物を持ち上げる */
+ const zero=[],lift=[];const LV=LK.tr&&LK.tr.leaves;if(LV){const M=new THREE.Matrix4();for(let i=0;i<LV.count;i++){LV.getMatrixAt(i,M);const x=M.elements[12],z=M.elements[14];if(i<LK.tr.nLeaves||(ST1.hzKill&&ST1.hzKill(x,z)))zero.push([LV,i,M.clone()])}}
+ S.traverse(o=>{if(!o.isInstancedMesh||ST1.set.includes(o)||o===LV&&false)return;if(hq.includes(o)||always.includes(o))return;const M=new THREE.Matrix4();const L=[];for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const x=M.elements[12],y=M.elements[13],z=M.elements[14];if(y>3)continue;if(s1Ed(x,z)<-.2)continue;const dy=s1Extra(x,z);if(Math.abs(dy)<.01)continue;L.push([i,M.clone(),dy])}if(L.length)lift.push([o,L])});
+ /* 0.18.0の草の束：土の見える所（地面の草が少ない所）では半分ほどに減らす（中央に小物がばらばらに散らばって見えないように） */
+ const gGs=new Set(LK.gG||[]);S.traverse(o=>{if(!o.isInstancedMesh||!gGs.has(o.geometry))return;const M=new THREE.Matrix4();for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);const x=M.elements[12],z=M.elements[14];if(s1Ed(x,z)>-.5)continue;const n1=Math.sin(x*.07+.4)*Math.cos(z*.09+1.1)+Math.sin((x-z)*.045+2.)*.6,n3=Math.sin(x*.31+1.7)*Math.cos(z*.27-.3)*.6+Math.sin((x*.7+z)*.19+.4)*.4,e=Math.max(Math.abs(x)/AX,Math.abs(z)/AZ);const g=clamp(.5+.55*n1+.35*n3-.25,0,1)*(.12+.88*clamp((e-.5)/.42,0,1));const h=Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1;if(g<.3&&h<.55)zero.push([o,i,M.clone()])}});
+ return S1Z={hq,always,zero,lift}}
+function st1Vis(on){for(const m of ST1.set)m.visible=on;const Z=st1Old();for(const m of Z.hq)m.visible=on?false:LK.on;for(const m of Z.always)m.visible=!on;
+ for(const [o,L] of Z.lift){const M=new THREE.Matrix4();for(const [i,M0,dy] of L){M.copy(M0);if(on)M.elements[13]+=dy;o.setMatrixAt(i,M)}o.instanceMatrix.needsUpdate=true}
+ const ch=new Set();for(const [o,i,M] of Z.zero){o.setMatrixAt(i,on?S1ZM:M);ch.add(o)}for(const o of ch)o.instanceMatrix.needsUpdate=true;
+ if(on)for(const m of ST1.small)m.visible=!ST1.low}
+function st1Low(v){ST1.low=!!v;for(const m of ST1.chunks){const u=m.userData;if(u.cs0===undefined)u.cs0=m.castShadow;m.castShadow=u.cs0&&!ST1.low}if(ST1.on)for(const m of ST1.small)m.visible=!ST1.low;st1PR()}
+function st1PR(){const pm=prMax();if(typeof prNow!=='undefined'&&Math.abs(R.getPixelRatio()-pm)>.01&&(R.getPixelRatio()>pm||!ST1.on)){prNow=pm;R.setPixelRatio(prNow);if(typeof resize==='function')resize()}}
+/* 主人公の白飛びを防ぐ：修正版ではふちの光と鏡面の光を弱め、空の光を少し落とす（主光源・影の向き・色温度は0.18.0と同じ） */
+const S1L={rim:.2,spec:.05,hemi:.34,fill:.06,sun:.62,rimL:.2};
+let S1LK=null;function st1Light(on){if(on){if(!S1LK)S1LK=Object.assign({},LOOKH,{sun:S1L.sun,hemi:S1L.hemi,fill:S1L.fill,rim:S1L.rimL});LOOK=S1LK;RIMU.value=S1L.rim;SPU.value=S1L.spec;hemi.intensity=S1L.hemi;fill.intensity=S1L.fill;sun.intensity=S1L.sun;rim.intensity=S1L.rimL}else{LOOK=LK.on?LOOKH:LOOK0;RIMU.value=LK.on?.55:0;SPU.value=LK.on?.13:0;hemi.intensity=LOOK.hemi;fill.intensity=LOOK.fill;sun.intensity=LOOK.sun;rim.intensity=LOOK.rim}}
+function st1Set(on){on=!!on;if(on&&!ST1.built)st1Build();ST1.on=on;st1Vis(on);st1Light(on);st1PR();st1UI()}
+function st1Stage(si){st1Set(si===0&&!cfg.oldLook&&ST1.want!==false)}
+/* 画面に映る地面の範囲と、影の範囲にかかるかたまりだけ描く */
+const S1CV=[0,1,2,3].map(()=>new SV3()),S1CW=new SV3();
+function st1Cull(){if(!ST1.on)return;C.updateMatrixWorld();let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b],i)=>{const v=S1CV[i].set(a,b,.5).unproject(C).sub(C.position);const t=v.y<-1e-3?Math.min(60,-C.position.y/v.y):60;const x=C.position.x+v.x*t,z=C.position.z+v.z*t;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)});
+ x0-=3;z0-=6;x1+=3;z1+=2;const sx=sun.target.position.x,sz=sun.target.position.z,s0=sx-17,s1=sx+17,t0=sz-17,t1=sz+17;let n=0;
+ for(const m of ST1.chunks){if(ST1.low&&ST1.small.includes(m)){m.visible=false;continue}const b=m.userData.bb;const v=b[2]>=x0&&b[0]<=x1&&b[3]>=z0&&b[1]<=z1;const sh=m.castShadow&&b[2]>=s0&&b[0]<=s1&&b[3]>=t0&&b[1]<=t1;m.visible=v||sh;if(m.visible)n++}ST1.nVis=n}
+function st1Tick(dt){if(!ST1.on){if(ST1.perf)s1Perf(dt);return}st1Cull();C.getWorldPosition(S1CW);s1Wind(dt,S1CW.x,S1CW.z-7);if(R.getPixelRatio()>prMax()+.01)st1PR();if(ST1.perf)s1Perf(dt);ST1.ut=(ST1.ut||0)+dt;if(ST1.ut>.4){ST1.ut=0;st1UI()}}
+/* ---------- 計測表示（実機用）：平均FPS・最低FPS（直近2秒）・フレーム時間・描画数・三角形数・テクスチャ数・画素比 ---------- */
+const S1P={f:[],t:0};function s1Perf(dt){S1P.f.push(dt);S1P.t+=dt;if(S1P.t<.5)return;const now=S1P.f.slice(-150);const avg=now.reduce((a,b)=>a+b,0)/now.length,mx=Math.max(...now.slice(-120));S1P.t=0;if(S1P.f.length>300)S1P.f=S1P.f.slice(-150);
+ const ne=G&&G.enemies?G.enemies.filter(e=>e.hp>0).length:0;const el=$('s1P');if(el)el.textContent=`${(1/avg).toFixed(0)}fps 最低${(1/mx).toFixed(0)} ${(avg*1000).toFixed(1)}ms 敵${ne}\n描画${S1I.calls} 三角${(S1I.tris/1000).toFixed(0)}k tex${R.info.memory.textures} 画素比${R.getPixelRatio().toFixed(2)}`}
+/* ---------- 比較ボタンとQA設定（ステージ1のプレイ中・ポーズ中だけ） ---------- */
+function st1UI(){const box=$('s1Q');if(!box)return;const show=G&&G.stage===0&&!cfg.oldLook&&(state==='play'||state==='pause');box.classList.toggle('on',!!show);
+ $('s1T').textContent=ST1.on?'修正版':'0.18.0';$('s1T').classList.toggle('hq',ST1.on);$('s1L').classList.toggle('off',!ST1.low);$('s1M').classList.toggle('off',!ST1.perf);$('s1R').textContent='画素比 '+(ST1.pr?ST1.pr:'自動');$('s1P').style.display=ST1.perf?'':'none'}
+function st1Wire(){const box=document.createElement('div');box.id='s1Q';box.innerHTML='<button id="s1T">修正版</button><button id="s1O">QA</button><div id="s1S"><button id="s1L">低品質</button><button id="s1M">計測</button><button id="s1R">画素比 自動</button></div><pre id="s1P"></pre>';document.body.appendChild(box);
+ const stl=document.createElement('style');stl.textContent=`#s1Q{position:fixed;left:calc(env(safe-area-inset-left) + 64px);top:calc(env(safe-area-inset-top) + 8px);z-index:60;display:none;flex-direction:column;align-items:flex-start;gap:4px;font:700 11px sans-serif;pointer-events:auto}#s1Q.on{display:flex}#s1Q button{pointer-events:auto;border:2px solid #3a200d;border-radius:12px;background:#fff6dc;color:#3a200d;padding:4px 9px;font:700 11px sans-serif;margin-right:4px}#s1Q #s1T.hq{background:#8fca2a;color:#fff;text-shadow:0 1px 0 #3a200d}#s1Q button.off{opacity:.5}#s1S{display:none}#s1Q.qa #s1S{display:block}#s1P{margin:0;padding:3px 6px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;font:600 10px monospace;white-space:pre}`;document.head.appendChild(stl);
+ const tap=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f();st1UI()},{passive:false});
+ tap('s1T',()=>{ST1.want=!ST1.on;st1Set(!ST1.on)});tap('s1O',()=>box.classList.toggle('qa'));tap('s1L',()=>st1Low(!ST1.low));tap('s1M',()=>{ST1.perf=!ST1.perf;S1P.f=[]});
+ tap('s1R',()=>{const L=[0,2,1.5,1.25,1];ST1.pr=L[(L.indexOf(ST1.pr)+1)%L.length];if(ST1.on){prNow=prMax();R.setPixelRatio(prNow);if(typeof resize==='function')resize()}});
+ for(const ev of['pointerup','pointermove','touchstart','touchend'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});ST1.ready=true}
+st1Wire();
+/* ---------- 先に準備：タイトル画面の間に組み立てとシェーダーの準備を済ませる（開始ボタンの後で固まらない） ---------- */
+function st1Prewarm(){if(ST1.warm)return;ST1.warm=1;const t0=performance.now();try{st1Build()}catch(e){console.warn('ST1 build',e)}
+ const tryC=(list)=>{const vis=[];for(const m of list){vis.push([m,m.visible,m.frustumCulled]);m.visible=true;m.frustumCulled=false}const rt=new THREE.WebGLRenderTarget(8,8),pr=R.getRenderTarget();try{R.setRenderTarget(rt);R.render(S,C)}catch(e){ST1.warnC=(ST1.warnC||0)+1}finally{R.setRenderTarget(pr);rt.dispose();for(const [m,v,f] of vis){m.visible=v;m.frustumCulled=f}}};
+ tryC(ST1.set);
+ /* ステージ1の0.18.0側の見た目（タイトルでは隠れている物）と、目覚めのナッツなども先に準備（1つずつ。失敗しても先へ） */
+ const hid=[];S.traverse(o=>{if((o.isMesh||o.isInstancedMesh)&&!o.visible&&o.material&&!ST1.set.includes(o)&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.position)hid.push(o)});
+ for(let i=0;i<hid.length;i+=12)tryC(hid.slice(i,i+12));ST1.warmN=hid.length;ST1.warmMs=performance.now()-t0;console.log('ST1 warm',Math.round(ST1.warmMs))}
+(window.requestIdleCallback||((f)=>setTimeout(f,400)))(()=>setTimeout(st1Prewarm,50),{timeout:1500});
+window.ST1DBG={ST1,st1Set,st1Build,st1Low,S1I,S1W,prMax,st1Prewarm,s1H};
 
 
 /* ステージごとの追加の障害物（狭い道・身を隠せるキノコ） */
@@ -1217,7 +1147,7 @@ function widenGaps(){for(const o of OBS)o.k=.82;for(let it=0;it<2;it++)for(let i
  /* 0.16.3：それでも主人公が通れない細いすき間は、見た目もほぼくっついている所。中途半端なすき間で敵が引っかからないよう、判定をつないで壁にする */
  /* 0.16.5：見た目が少し離れていても、広げきれなかった狭いすき間は同じく壁にする。1回つなぐと隣のすき間が狭まることがあるので数回くり返す */for(let it=0;it<6;it++)for(let i=0;i<OBS.length;i++)for(let j=i+1;j<OBS.length;j++){const a=OBS[i],b=OBS[j],d=Math.hypot(a.x-b.x,a.z-b.z),g=d-a.r*a.k-b.r*b.k;if(g>-.03&&g<.86){const need=g+.06,rs=a.r+b.r;a.k=Math.min(1.35,a.k+need/rs);b.k=Math.min(1.35,b.k+need/rs);a.wall=b.wall=1}}
  /* それでも残る中途半端なすき間は、そのステージの岩を1つ取り除く（大きく通れる道になる） */for(let it=0;it<8;it++){let hit=null;for(let i=0;i<OBS.length&&!hit;i++)for(let j=i+1;j<OBS.length;j++){const a=OBS[i],b=OBS[j],g=Math.hypot(a.x-b.x,a.z-b.z)-a.r*a.k-b.r*b.k;if(g>-.03&&g<.86){hit=a.g&&(!b.g||a.r<=b.r)?a:b.g?b:null;if(hit)break}}if(!hit)break;S.remove(hit.g);STX=STX.filter(m=>m!==hit.g);OBS.splice(OBS.indexOf(hit),1)}}
-function setupStage(si){applyLook(si===0&&!cfg.oldLook);/* 0.16.6：品質サンプルはステージ1だけ */setupStage0(si);hq2Stage(si);widenGaps();for(const m of STX)m.traverse(o=>{if(o.isMesh&&o.material&&(o.material!==OUT&&!o.material.transparent&&(o.material.isMeshToonMaterial||o.material.isMeshStandardMaterial||o.material.isMeshLambertMaterial)||Object.values(OLM).includes(o.material)))seeThru(o.material)})}
+function setupStage(si){applyLook(si===0&&!cfg.oldLook);/* 0.16.6：品質サンプルはステージ1だけ */setupStage0(si);st1Stage(si);widenGaps();for(const m of STX)m.traverse(o=>{if(o.isMesh&&o.material&&(o.material!==OUT&&!o.material.transparent&&(o.material.isMeshToonMaterial||o.material.isMeshStandardMaterial||o.material.isMeshLambertMaterial)||Object.values(OLM).includes(o.material)))seeThru(o.material)})}
 function setupStage0(si){if(!OBS0.length&&OBS.length)OBS0.push(...OBS);OBS.length=0;OBS.push(...OBS0);for(const m of STX)S.remove(m);STX=[];showHoles(stageHoles(si));
  const add=(m)=>{S.add(m);STX.push(m)},stump=(x0,z0,r0)=>{/* 0.16.0：位置・大きさ・向きをばらつかせ、一部は地面に埋める（並びは通路を保つ程度に） */const x=x0+rs(-.55,.55),z=z0+rs(-.55,.55),r=r0*rs(.78,1.22),sink=Math.random()<.35?rs(.12,.3):0;if(SP.some((h,i)=>HOK.has(i)&&Math.hypot(x-h[0],z-h[1])<r+2.2))return;/* 0.16.5：出現穴の上・すぐそばには置かない */const g=new THREE.Group();part(g,geoRocks[Math.floor(Math.random()*3)],mRockS,[r*1.15,.85,r*1.05],[0,.42,0],.03,0x6a665a);part(g,geoSL,TM(0x6fae45),[r*.55,.2,r*.5],[.12,.78,-.08],.025,0x3e7030);const bl=new THREE.Mesh(geoPl0b,mBlob);bl.rotation.x=-Math.PI/2;bl.position.y=.025+sink;bl.scale.set(r*3,r*3,1);g.add(bl);g.rotation.y=Math.random()*6.28;g.position.set(x,-sink,z);add(g);OBS.push({x,z,r:r+.05,g})},
   shroom=(x,z,sz)=>{if(SP.some((h,i)=>HOK.has(i)&&Math.hypot(x-h[0],z-h[1])<sz*.6+2.2))return;const g=new THREE.Group(),cc=[0x9b7ae0,0x6fc4e8,0xff8fb8][Math.floor(Math.random()*3)],ox=.9*.3*sz;part(g,geoStem,TM(0xfff3e0),[.3*sz,1.5*sz,.3*sz],[0,.75*sz,0],.04,0xa89a80);part(g,geoCap,TM(cc),[sz,sz*.6,sz],[ox,1.42*sz,0],.03,new THREE.Color(cc).multiplyScalar(.5).getHex());const gi=new THREE.Mesh(geoGill,new THREE.MeshToonMaterial({color:new THREE.Color(cc).multiplyScalar(.6),gradientMap:grad,map:texGill}));gi.scale.set(sz*.97,1,sz*.97);gi.position.set(ox,1.42*sz,0);g.add(gi);const bl=new THREE.Mesh(geoPl0b,mBlob);bl.rotation.x=-Math.PI/2;bl.position.y=.025;bl.scale.set(sz*2.4,sz*2.4,1);g.add(bl);g.position.set(x,0,z);add(g);OBS.push({x,z,r:.5*sz,h:sz*1.6,w:sz*.9})};
@@ -1233,7 +1163,7 @@ function setupStage0(si){if(!OBS0.length&&OBS.length)OBS0.push(...OBS);OBS.lengt
 {const g=new THREE.Group(),bark=TM(0x8f5f3a);part(g,geoCyl,bark,[2,10,2.2],[0,5,0],0);part(g,geoCone,bark,[3.4,2.2,3.4],[0,1,0],0);
  const gm=[TM(0x5aab42),TM(0x4c9838),TM(0x6fc04f)];[[0,11,0,6],[-4.5,9.5,1,4.2],[4.5,9.8,.5,4.4],[-2,13.5,-1,4.2],[2.5,13,1,4]].forEach(([x,y,z,r],i)=>part(g,geoS,gm[i%3],[r,r*.85,r],[x,y,z],0));
  const fm=[TM(0xff6a4a),TM(0xffc23a),TM(0xff8fb8),TM(0xa36be0)];for(let i=0;i<22;i++){const a=rr()*6.28,h=rs(7.5,14),r=rs(3.5,6);part(g,geoS,fm[i%4],[.55,.6,.55],[Math.cos(a)*r,h,Math.sin(a)*r*.6+2],0)}
- g.position.set(0,0,-AZ-13);g.traverse(o=>{if(o.isMesh)o.castShadow=false});S.add(g)}
+ g.position.set(0,0,-AZ-13);LK.bigTree=g;g.traverse(o=>{if(o.isMesh)o.castShadow=false});S.add(g)}
 /* 光の粒（花粉） */
 const geoPl0=new THREE.PlaneGeometry(1,1);
 const pollen=(()=>{const n=120,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=rs(-AX-10,AX+10);a[i*3+1]=rs(.3,4);a[i*3+2]=rs(-AZ-12,AZ+8)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));
@@ -1958,7 +1888,7 @@ function startWave(i){const p=G.p;G.wave=i;G.bpN=null;G.safe=SAFE_T;G.ckpt={lv:p
  /* 案内はステージ開始（短く）・最終ウェーブ・中ボスだけ。途中のウェーブは出さない */
  if(STAGES[G.stage].boss){se('wave');banner('中ボス',`ステージ${G.stage+1}「${STAGES[G.stage].name}」`,2200,'final');se('warnBig')}else if(i===0){se('wave');banner(`ステージ${G.stage+1}`,STAGES[G.stage].name,1300)}else if(i===NW()-1){se('wave');banner('最後のウェーブ','',1300,'final')}else{G.t=.9}save()}
 function startStage(si,keep){G.stage=si;/* やり直しでは同じ紹介を出し直さない */G.rs=null;RS();const p=G.p;if(!keep)G.sckpt={lv:p.lv,exp:p.exp,up:{...p.up},life:Math.max(p.life,ML()*.7)};setupStage(si);const st=STAGES[si].start;p.x=st[0];p.z=st[1];cx=p.x;cz=p.z;startWave(0)}
-function newGame(a){clearEntities();G=newRun();setGrowth(0);nutWake(PM.n0,99);hideAll();resetInput();$('title').classList.add('off');$('hud').classList.add('on');setupStage(0);const st=STAGES[0].start;G.p.x=st[0];G.p.z=st[1];cx=st[0];cz=st[1];if(a&&ATK[a]){state='choose';luLock=0;pickAtk(a)}else openStart(0)}
+function newGame(a){if(a&&a!=='seed')a=undefined;clearEntities();G=newRun();setGrowth(0);nutWake(PM.n0,99);hideAll();resetInput();$('title').classList.add('off');$('hud').classList.add('on');setupStage(0);const st=STAGES[0].start;G.p.x=st[0];G.p.z=st[1];cx=st[0];cz=st[1];if(a&&ATK[a]){state='choose';luLock=0;pickAtk(a)}else openStart(0)}
 /* 0.16.6：ゲームスタート演出（はじめから・もう一度遊ぶ だけ。つづきから・リトライでは出さない）。暗転から開き、ナッツが跳ねて前を向き、葉・光・種が広がり、文字が勢いよく出る。どこをタップしても次へ（途中でも短縮）。約2.2秒で自動で次へ。光の粒はそのまま4枚のカードへ飛んでいく。将来の地域の開始にも使えるよう、地域の番号と名前を受け取る */
 const REGIONS=[{n:'芽吹きの野'}];let GS=null;
 function openStart(ri){const rg=REGIONS[ri]||REGIONS[0];$('gsT').textContent=rg.n;$('gsR').textContent=`地域${ri+1}`;const el=$('gStart');el.classList.remove('go');el.classList.remove('on');void el.offsetWidth;el.classList.add('on');state='gstart';GS={t:0,t0:performance.now(),ri,done:0,wk:-1};document.body.classList.add('noAtk','gsOn');nutWake(PM.n0,-1);/* 0.18.0：空のナッツで待つ。「ゲームスタート」で目覚める */se('equip')}
@@ -2037,7 +1967,7 @@ function galEnd(){const g=G.gal;if(!g)return;cutBack();G.gal=null;G.cut=null;G.p
 /* ---- 0.17.0：キャラクター図鑑（タイトルから）。ゲームと同じ作り方の模型・同じ動きの処理をそのまま使うので、
    ここで直した見た目はゲーム全体にもそのまま出る。確認用の操作（向き・動き・質感）は #zkDev にまとめてあり、ZK_DEV=false で隠せる。
    ゲームのデータ（中断データ・設定・既読）は読み書きしない ---- */
-const ZK_DEV=true;
+const ZK_DEV=false;
 const ZKL=[['hero',0],['hero',2],['hero',3],/* 0.18.0：主人公はナッツ・ベビーフルッツ・レモンフルッツの3項目（芽と葉のナッツはナッツに統合） */['foe','basic'],['foe','tank'],['foe','charger'],['foe','thrower'],['foe','thief'],['foe','boss'],['foe','fboss']];
 let ZK=null;const ZC=new THREE.PerspectiveCamera(28,1,.05,200);
 const zkBg=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,150,10,128,150,200);g.addColorStop(0,'#eceadc');g.addColorStop(.6,'#dcdfcf');g.addColorStop(1,'#b9c1aa');x.fillStyle=g;x.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);return t})();
@@ -2164,7 +2094,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.19.0',b:40,date:'2026-12-11'};
+const BUILD={v:'0.20.0',b:41,date:'2026-12-11'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -2256,11 +2186,11 @@ function openAtk(){atkSel=null;document.body.classList.add('noAtk');/* 0.16.1：
 function selAtk(k){{const o=$('ovAtk');o.scrollTop=0;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}if(state!=='choose'||!ATK[k]||performance.now()<luLock||$('ovAtk').classList.contains('going'))return;const re=atkSel===k;atkSel=k;for(const c of $('atkCards').children){c.classList.toggle('sel',c.dataset.a===k);c.classList.toggle('dim',c.dataset.a!==k)}se('sel_'+k);if(re)return;const b=$('atkGo');b.disabled=false;b.textContent=`${ATK[k].n}で出発`;b.style.setProperty('--lc',LINE[k][1]);const v=$('atkPv');v.style.setProperty('--lc',LINE[k][1]);v.innerHTML=`<span class="pvIc">${icon(ATKIC[k])}</span><p><b>${ATK[k].n}</b>　${ATK[k].d}<small>エネルギー：${ATK[k].e}</small></p>`}
 function heroXY(){pv.set(G.p.x,.7,G.p.z).project(C);return [(pv.x+1)/2*UW,(1-pv.y)/2*UH]}
 /* 決定：カードから主人公へ光の粒→主人公が小さく反応→系統のしるし→そのまま開始（約0.5秒） */
-function goAtk(){const k=atkSel,o=$('ovAtk');if(!k||state!=='choose'||o.classList.contains('going'))return;o.classList.add('going');se('equip');
+function goAtk(){const k=atkSel,o=$('ovAtk');if(k!=='seed'||!k||state!=='choose'||o.classList.contains('going'))return;o.classList.add('going');se('equip');
  const card=$('atkCards').querySelector(`[data-a=${k}]`),r=card.getBoundingClientRect(),[hx,hy]=heroXY(),fx=$('atkFx'),lc=LINE[k][1];fx.style.setProperty('--lc',lc);fx.innerHTML='';
  for(let i=0;i<16;i++){const d=document.createElement('i'),sx=r.left+r.width*(.2+.6*Math.random()),sy=r.top+r.height*(.2+.5*Math.random());d.style.transform=`translate(${sx}px,${sy}px)`;fx.append(d);const dl=i*14;setTimeout(()=>{d.style.transition=`transform .38s cubic-bezier(.5,0,.9,.5),opacity .38s`;d.style.transform=`translate(${hx+rand(-8,8)}px,${hy+rand(-8,8)}px) scale(.5)`;d.style.opacity='.4'},20+dl)}
  setTimeout(()=>{o.classList.remove('going');luLock=0;pickAtk(k,1);PM.sq=.3;{/* 0.16.4：決定した系統の色の光が主人公に宿る：足もとに光の輪、光の粒が立ちのぼる */const c=new THREE.Color(lc).getHex(),P=G.p;addFx(P.x,P.z,c,3.2,.6);addFx(P.x,P.z,0xffffff,1.6,.35);for(let i=0;i<4;i++)setTimeout(()=>{if(G&&G.p)puff('g',G.p.x,.4,G.p.z,c,9,3.2,.45,.6,-2)},i*110);setTimeout(()=>{if(G)G.dn.push({x:G.p.x,z:G.p.z-.9,v:'力が宿った！',t:0,big:0})},200)}fx.innerHTML=`<div class="sym" style="left:${hx}px;top:${hy}px">${icon(ATKIC[k])}</div>`;setTimeout(()=>{if(fx.firstChild&&fx.firstChild.className==='sym')fx.innerHTML=''},800)},480)}
-function pickAtk(k,fromSel){if(state!=='choose'||!ATK[k]||performance.now()<luLock)return;G.p.atk=k;hide('ovAtk');state='play';document.body.classList.remove('noAtk');setAtkLabel();startStage(0);if(fromSel)setTimeout(()=>{if(G&&state==='play')heroIntro()},620);else heroIntro()}
+function pickAtk(k,fromSel){if(k!=='seed')return;if(state!=='choose'||!ATK[k]||performance.now()<luLock)return;G.p.atk=k;hide('ovAtk');state='play';document.body.classList.remove('noAtk');setAtkLabel();startStage(0);if(fromSel)setTimeout(()=>{if(G&&state==='play')heroIntro()},620);else heroIntro()}
 $('atkCards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)selAtk(c.dataset.a)});$('atkCards').addEventListener('mousedown',e=>e.preventDefault())/* タップでカードにフォーカスが移ると画面がスクロールして見出しが切れるため */;$('atkGo').addEventListener('click',goAtk);
 function setAtkLabel(){const a=(G&&G.p.atk)||'seed',el=document.querySelector('#topc .atk'),m=$('mainSk');m.querySelector('.ic').innerHTML=`<svg viewBox="0 0 24 24">${ICONS[ATKIC[a]]}</svg>`;m.style.setProperty('--lc',LINE[a][1]);m.setAttribute('aria-label','メインスキル：'+ATK[a].n);el.innerHTML=icon(ATKIC[a])+ATK[a].n;el.title='今の攻撃：'+ATK[a].n;el.style.setProperty('--lc',LINE[a][1])}
 /* ---- 育ち方の傾向（5つ）：選んだ能力から計算。進化の「おすすめ」に使う（仮の式） ---- */
@@ -2765,7 +2695,7 @@ function drawUI(dt){ux.setTransform(UD,0,0,UD,0,0);ux.clearRect(0,0,UW,UH);if(!G
 /* 処理が重いときに解像度を自動で下げる */
 let prNow=Math.min(devicePixelRatio||1,2),ft=0,fn=0,fw=0;
 function perf(dt){ft+=dt;fn++;if(ft<2)return;const avg=ft/fn;ft=0;fn=0;if(fw++<1)return;
- if(avg>.024&&prNow>1){prNow=Math.max(1,prNow-.25);R.setPixelRatio(prNow);resize()}else if(avg<.0175&&prNow<Math.min(devicePixelRatio||1,2)){prNow=Math.min(Math.min(devicePixelRatio||1,2),prNow+.25);R.setPixelRatio(prNow);resize()}}
+ if(avg>.024&&prNow>1){prNow=Math.max(1,prNow-.25);R.setPixelRatio(prNow);resize()}else if(avg<.0175&&prNow<prMax()){prNow=Math.min(prMax(),prNow+.25);R.setPixelRatio(prNow);resize()}}
 
 let last=performance.now();
 /* 0.16.3：タイトル画面の待機アニメ。木の葉がゆっくり舞い、ナッツのまわりに光の粒がふわっと浮かぶ（操作のじゃまにならない量） */
@@ -2774,7 +2704,7 @@ function titleIdle(dt){if(document.hidden)return;const hx=PM.g.position.x,hz=PM.
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(state==='title')titleIdle(dt);if(SPL&&(state!=='play'||!G||G.p.life<=0))sprayOff(false);else sprayTick(dt);/* 0.16.2：持続音は攻撃終了・一時停止・ダウン・リトライ・クリア・画面切替で必ず止める */if(state==='cutin')resetInput();/* カットイン中は移動・照準の入力を受けない */
  if(state==='lvpre'&&G.lvp)lvPreTick(dt);if(state==='cutin'){G.cut.t+=dt;$('cutin').classList.toggle('ready',G.cut.t>.45)}/* 自動では閉じない。タップで次へ */
  if(state==='play'){const d0=HS>0?dt*.12:dt;HS=Math.max(0,HS-dt);update(d0);for(let k=1;k<(window.__qaSpeed|0)&&state==='play';k++)update(.05)}else if(state==='resuming'){G.rt-=dt;if(G.rt<=0){state='play';G.p.inv=Math.max(G.p.inv,.35)}}
- if(G&&state!=='title')hud();if(state==='zukan'){timeU.value=now/1000;zkTick(dt);zkRender()}else{syncView(state==='play'||state==='title'||state==='resuming'||state==='cutin'||state==='lvpre'||state==='gstart'?dt:0);if(state==='gstart')gsTick(dt);timeU.value=now/1000;hq2Tick(dt);R.render(S,C);cutRender(dt)}drawUI(state==='play'?dt:0);perf(dt);requestAnimationFrame(loop)}
+ if(G&&state!=='title')hud();if(state==='zukan'){timeU.value=now/1000;zkTick(dt);zkRender()}else{syncView(state==='play'||state==='title'||state==='resuming'||state==='cutin'||state==='lvpre'||state==='gstart'?dt:0);if(state==='gstart')gsTick(dt);timeU.value=now/1000;st1Tick(dt);R.render(S,C);cutRender(dt)}drawUI(state==='play'?dt:0);perf(dt);requestAnimationFrame(loop)}
 /* iPhoneで画面下に背景色の帯が出ないよう、表示中の高さ（px）を画面・描画面・HUDにそのまま入れる。
    ホーム画面から開いたときやツールバーの出入りで100%の高さが実際より短くなることがあるため */
 function fitVH(){const h=innerHeight,w=innerWidth;for(const el of [document.documentElement,document.body,$('cv'),$('ui'),$('hud')]){if(!el)continue;el.style.height=h+'px';el.style.width=w+'px'}return h}
@@ -2834,6 +2764,113 @@ $('spBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagati
 on('rTitle',toTitle);
 
 window.minotta={applyLook,restartStage,gsWake,LK,get LOOK(){return LOOK},gsNext,openStart,get GS(){return GS},setGrowth,setupStage,mkSpawn,finDeco,rootWarn,STU,get S(){return S},/* 0.16.2 SE */get AC(){return AC},unlockAudio,se,SEGAP,get VOX(){return VOX},VMAX,get SPL(){return SPL},stopLoops,get seLog(){return seLog},set seLog(v){seLog=v},get CUTPOSE(){return CUTPOSE},LINE,get CGL(){return CGL},sr,startWave,cutBox,get cutSub(){return cutSub},CS,CC,noEn,mkOrb,elec,zapE,ZAP,occBy,get OBSL(){return OBS.length},get shk(){return{t:shakeT,a:shakeA}},shake,stageHoles,get HOK(){return HOK},TOT,selAtk,goAtk,finalWin,holeBits,HG,boom,get cfg(){return cfg},openLevelUp,rsText,needExp,get sprayG(){return sprayG},AX,AZ,freeAt,startCut,endCut,heroIntro,foeIntro,lemonTest,castSpecial,pickAtk,ripen,ATK,get FORM(){return FORM},get hurt(){return hurtPlayer},stickZones,get C(){return C},R,get G(){return G},get state(){return state},S,newGame,retry,save,restore,hurtPlayer,choose,stageClear,banner,startStage,PM,mkEnemy,OBS,SP,UPS,ET,ICONS,STAGES,BUILD,get update(){return update},zk:{open:()=>zkOpen(),close:()=>zkClose(),pick:i=>zkPick(i),get Z(){return ZK},get sub(){return cutSub},L:ZKL,nut2:()=>mkNut2(),un2:()=>mkUnripe2(),mush2:()=>mkMush2(),nutWake,get WAKE_T(){return WAKE_T},lit:()=>{let t=0;CS.traverse(o=>{if(o.isLight)t+=o.intensity});return +t.toFixed(2)}}};
+
+/* ==== 会社提示版 ==== */
+/* =====================================================================
+   会社提示版（COMPANY）：起動画面・通常攻撃Aだけで進行・開発者UIを隠す・固有名称の非表示（常時有効・解除不可）
+   通常版のビルドにはこのファイルを入れない。中身の機能は消さず、表示と入口だけを閉じる。
+   ===================================================================== */
+(function(){
+
+/* ---------- 名称マスク（長い名前から順に置きかえる） ---------- */
+const NM=[
+ ['ネグサレノヌシ','敵ボスB（仮）'],['ネグサレグモ','敵ボスA（仮）'],['ムシャメ','敵キャラA（仮）'],['ガラドン','敵キャラB（仮）'],['トビツル','敵キャラC（仮）'],['ミツメダケ','敵キャラD（仮）'],['カッサラ','敵キャラE（仮）'],
+ ['シードショット','通常攻撃A（仮）'],['ネクタースプレー','通常攻撃B（仮）'],['アロマリンク','通常攻撃C（仮）'],['フルーツボム','通常攻撃D（仮）'],['レモンリング','必殺技A（仮）'],
+ ['レモンフルッツ','主人公形態B（仮）'],['ベビーフルッツ','主人公形態A（仮）'],['レモリン','主人公形態B（仮）'],['フルッツ','主人公形態（仮）'],['空のナッツ','眠っている主人公（仮）'],['ナッツ','主人公（仮）'],
+ ['ヘビーシード','強化A（仮）'],['マルチシード','弾数アップ'],['ホーミングシード','追尾'],['ピアシングシード','貫通'],['ストリームネクター','開発中の強化'],['スティッキーネクター','開発中の強化'],['ワイドスプレー','開発中の強化'],['ロングスプレー','開発中の強化'],
+ ['アロマチェイン','開発中の強化'],['スロウアロマ','開発中の強化'],['フォーカスアロマ','開発中の強化'],['のこり香','開発中の強化'],['パルプバースト','開発中の強化'],['ワイドボム','開発中の強化'],['パワーボム','開発中の強化'],['はじけボム','開発中の強化'],
+ ['ハートフルーツ','回復アイテム'],['全フルーツ共通','全形態共通'],['エキス','経験値'],['ミノッタ！','3Dゲーム試作'],['ミノッタ','3Dゲーム試作'],
+ ['芽吹きの野','エリア1（仮）'],['ひらけた土原','ステージ1（仮）'],['根の通り道','ステージ2（仮）'],['胞子の林','ステージ3（仮）'],['根喰らいの広場','ステージ4（仮）'],['実りの坂','ステージ5（仮）'],['熟れの丘','ステージ6（仮）'],
+ ['ネクター','この攻撃'],['アロマ','この攻撃'],['レモン','形態B（仮）']];
+const NRE=new RegExp(NM.map(a=>a[0]).join('|'),'g'),NMAP=Object.fromEntries(NM);
+const mask=t=>typeof t==='string'&&NRE.test(t)?(NRE.lastIndex=0,t.replace(NRE,m=>NMAP[m])):(NRE.lastIndex=0,t);
+/* ゲームのデータの名前（当たり判定の文字の比較にも使われるので、データごとそろえて置きかえる） */
+const UPN={pow:'攻撃力アップ',rate:'攻撃速度アップ',spd:'移動速度アップ',multi:'弾数アップ',homing:'追尾',pierce:'貫通',lifeup:'最大体力アップ',enup:'最大エネルギーアップ',enrec:'エネルギー回復',heal:'回復',magnet:'吸収範囲アップ',ensave:'エネルギー節約',sheavy:'強化A（仮）'};
+try{for(const k in UPS){const U=UPS[k];U.name=UPN[k]||(U.line&&U.line!=='seed'?'開発中の強化':mask(U.name));U.what=mask(U.what)}}catch(e){}
+try{for(const k in ET){ET[k].name=mask(ET[k].name)}}catch(e){}
+try{for(const k in ATK){ATK[k].n=mask(ATK[k].n);ATK[k].d=mask(ATK[k].d)}ATK.seed.d='小さく速い弾を、ねらった方向へ撃つ'}catch(e){}
+try{LINE.seed[0]='A';LINE.mitsu[0]='B';LINE.aroma[0]='C';LINE.fruit[0]='D'}catch(e){}
+try{for(const s of STAGES)s.name=mask(s.name)}catch(e){}
+try{for(const r of REGIONS)r.n=mask(r.n)}catch(e){}
+try{for(const k in FOEL)FOEL[k]=mask(FOEL[k])}catch(e){}
+/* 画面の文字：表示される前に置きかえる（DOMの変化を見張る。文字・属性・タブ名） */
+const fixNode=n=>{if(n.nodeType===3){const v=n.nodeValue;if(NRE.test(v)){NRE.lastIndex=0;n.nodeValue=v.replace(NRE,m=>NMAP[m])}NRE.lastIndex=0}else if(n.nodeType===1){for(const a of['aria-label','title','placeholder','alt']){const v=n.getAttribute&&n.getAttribute(a);if(v&&NRE.test(v)){NRE.lastIndex=0;n.setAttribute(a,v.replace(NRE,m=>NMAP[m]))}NRE.lastIndex=0}const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode()))fixNode(t)}};
+fixNode(document.body);document.title='3Dゲーム試作';
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fixNode(m.target);else if(m.type==='attributes')fixNode(m.target);else for(const n of m.addedNodes)fixNode(n)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt']});
+new MutationObserver(()=>{if(document.title!=='3Dゲーム試作')document.title='3Dゲーム試作'}).observe(document.querySelector('title')||document.head,{subtree:true,childList:true,characterData:true});
+/* キャンバスに描く文字も念のため */try{const P=CanvasRenderingContext2D.prototype,f0=P.fillText,s0=P.strokeText;P.fillText=function(t,...a){return f0.call(this,mask(String(t)),...a)};P.strokeText=function(t,...a){return s0.call(this,mask(String(t)),...a)}}catch(e){}
+
+/* ---------- 開発者UIを隠す（会社向け版では表示も操作もできない。機能は消さない） ---------- */
+const lockCfg=()=>{cfg.inf=false;cfg.upAll=false;cfg.upm='rand';cfg.oldLook=false;cfg.cutEvery=false};lockCfg();try{store.set(CFG,cfg)}catch(e){}
+const css=document.createElement('style');css.textContent=`#s1Q,#infT,#upAllB,.tst,#zkDev,#zkDsg,#zkNutR,#zkWake,#galBar,#vchk,#vchkT{display:none!important}
+#title .logo{display:none!important}#title .tbox{position:absolute;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 16px);left:auto;top:auto;transform:none;width:auto;max-width:270px;padding:0;background:none;box-shadow:none;border:0}
+#title .tbtns{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:220px}#title .tbtns .btn{width:100%}#title #verT{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:6px;opacity:.6;font-size:10px}
+#atkCards .card.devc{opacity:.78;filter:saturate(.45)}#atkCards .devTag{position:absolute;top:6px;right:6px;z-index:3;pointer-events:none;background:#5a4a3a;color:#fff6dc;font:800 11px sans-serif;padding:2px 7px;border-radius:9px;border:2px solid #fff6dc}#atkCards .card{position:relative}
+#atkGo.devlock{background:#9a8f80!important;filter:none}`;document.head.appendChild(css);
+try{const _sv=setView;setView=function(){lockCfg();_sv()}}catch(e){}
+try{ST1.want=true}catch(e){}
+/* 体力無限・強化の出方・カットイン確認などの入口は、関数側でも止める */
+try{lemonTest=function(){};galStart=function(){}}catch(e){}
+
+/* ---------- 保存データ：会社向け版のAで始めた中断データだけ再開できる ---------- */
+const badSave=d=>!d||!d.p||(d.p.atk&&d.p.atk!=='seed')||d.co!==1;
+try{const _ser=serialize;serialize=function(){const o=_ser();o.co=1;return o}}catch(e){}
+try{const _rt=refreshTitle;refreshTitle=function(){const d=store.get(SAVE);if(d&&badSave(d))store.del(SAVE);_rt()}}catch(e){}
+try{const _rs=restore;restore=function(){const d=store.get(SAVE);if(badSave(d)){store.del(SAVE);refreshTitle();return}_rs()}}catch(e){}
+
+/* ---------- 通常攻撃Aだけで開始・進行（B〜Dは「開発中」のカードとして見るだけ） ---------- */
+const devMsg='<p><b>開発中</b>　この攻撃は開発中のため開始できません。通常攻撃A（仮）を選ぶと開始できます</p>';
+const lockGo=on=>{const b=$('atkGo');if(!b)return;b.classList.toggle('devlock',on);if(on){b.disabled=true;b.textContent='開発中のため開始できません';$('atkPv').innerHTML=devMsg}};
+try{const _oa=openAtk;openAtk=function(){_oa();for(const c of $('atkCards').querySelectorAll('.card')){const dv=c.dataset.a!=='seed';c.classList.toggle('devc',dv);if(dv&&!c.querySelector('.devTag')){const t=document.createElement('span');t.className='devTag';t.textContent='開発中';c.appendChild(t)}}luLock=0;atkSel=null;selAtk('seed')}}catch(e){}
+try{const _sa=selAtk;selAtk=function(k){const was=atkSel;_sa(k);if(state!=='choose')return;if(atkSel!=='seed')lockGo(true);else{$('atkGo').classList.remove('devlock');if(was!=='seed'||$('atkGo').disabled){$('atkGo').disabled=false;$('atkGo').textContent=`${ATK.seed.n}で出発`;$('atkPv').innerHTML=`<span class="pvIc">${icon(ATKIC.seed)}</span><p><b>${ATK.seed.n}</b>　${ATK.seed.d}<small>エネルギー：${ATK.seed.e}</small></p>`}}}}catch(e){}
+$('atkGo').addEventListener('click',e=>{if(atkSel!=='seed'){e.stopImmediatePropagation();e.preventDefault();lockGo(true)}},{capture:true});
+try{const _ga=goAtk;goAtk=function(){if(atkSel!=='seed')return;_ga()}}catch(e){}
+try{const _pa=pickAtk;pickAtk=function(k,f){if(k!=='seed')return;_pa(k,f)}}catch(e){}
+try{const _ng=newGame;newGame=function(a){_ng(a==='seed'?a:undefined)}}catch(e){}
+
+/* ---------- 起動画面：タイトル・ロゴなし。新しい主人公が3〜4体、それぞれ別の行動で自由に遊ぶ ---------- */
+const bn=$('bNew'),bc=$('bCont'),bz=$('bZk');
+const setLbl=(b,t)=>{if(!b)return;const ic=b.querySelector('.ic');b.textContent='';if(ic)b.appendChild(ic);b.appendChild(document.createTextNode(t))};
+setLbl(bn,'はじめる');setLbl(bc,'つづきから');setLbl(bz,'キャラクターを見る');
+const TN=[];let tnT=0;const PEB=[];
+function tnMake(){if(TN.length)return;const k1=NUT2;const make=()=>{NUT2=null;const g=mkNut2();NUT2=k1;nutWake(g,99);g.traverse(o=>{if(o.isMesh)o.castShadow=true});S.add(g);return g};
+ const pm=new THREE.MeshLambertMaterial({color:0x9a9284});[[-1.3,-2.4,.34],[.2,-1.0,.26],[-3.3,-1.2,.3]].forEach(([x,z,s])=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),pm);m.scale.set(s*1.25,s*.7,s);m.position.set(x,s*.35,z);m.castShadow=true;m.receiveShadow=true;S.add(m);PEB.push(m)});
+ const start=[[-3.4,-2.6],[-1.9,-.9],[-.3,-2.9],[.4,-1.4]];for(let i=0;i<4;i++){const g=make();g.position.set(start[i][0],0,start[i][1]);g.rotation.y=Math.random()*6.28;g.scale.setScalar(.8+((i*37)%10)/120);TN.push({g,i,act:'idle',t:Math.random()*1.5+.3*i,tx:0,tz:0,tgt:null,sp:1.2+.25*i,mode:'idle'})}}
+const AREA={x0:-4.6,x1:.8,z0:-3.9,z1:-.7};
+const rndIn=()=>[AREA.x0+Math.random()*(AREA.x1-AREA.x0),AREA.z0+Math.random()*(AREA.z1-AREA.z0)];
+const ACTS=['walk','hop','look','approach','chase','face','rest'];
+function tnPick(n){const others=TN.filter(o=>o!==n);let a=ACTS[Math.floor(Math.random()*ACTS.length)];
+ /* 同じ行動ばかりにならないよう、直前と同じなら選び直す */if(a===n.last)a=ACTS[(ACTS.indexOf(a)+1+Math.floor(Math.random()*3))%ACTS.length];n.last=a;n.act=a;n.tgt=null;
+ if(a==='walk'){[n.tx,n.tz]=rndIn();n.t=6}else if(a==='hop'){n.t=1.6+Math.random()*1.2;n.hp=0}else if(a==='look'){const p=PEB[Math.floor(Math.random()*PEB.length)];n.tgt=p;n.tx=p.position.x+(Math.random()-.5)*.6;n.tz=p.position.z+1.0;n.t=7}
+ else if(a==='approach'||a==='chase'){n.tgt=others[Math.floor(Math.random()*others.length)];n.t=a==='chase'?4.5:6;if(a==='chase'&&n.tgt.act!=='walk'){n.tgt.act='walk';[n.tgt.tx,n.tgt.tz]=rndIn();n.tgt.t=5}}
+ else if(a==='face'){const o=others.reduce((b,o)=>Math.hypot(o.g.position.x-n.g.position.x,o.g.position.z-n.g.position.z)<Math.hypot(b.g.position.x-n.g.position.x,b.g.position.z-n.g.position.z)?o:b,others[0]);n.tgt=o;n.t=2.5+Math.random()*1.5}
+ else if(a==='rest'){n.t=3+Math.random()*3}}
+const yawTo=(n,x,z,dt,k=6)=>{const g=n.g,ty=Math.atan2(x-g.position.x,z-g.position.z);let d=ty-g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));g.rotation.y+=d*Math.min(1,dt*k);return Math.abs(d)};
+const moveTo=(n,x,z,dt,stop=.15)=>{const g=n.g,dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d<stop)return true;yawTo(n,x,z,dt);const s=Math.min(d,n.sp*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s;n.mode='move';return false};
+function tnTick(dt){if(!TN.length)return;
+ for(const n of TN){const g=n.g;n.mode='idle';n.t-=dt;let done=n.t<=0;
+  if(n.act==='walk'){if(moveTo(n,n.tx,n.tz,dt))done=true}
+  else if(n.act==='hop'){n.hp+=dt;const ph=(n.hp*2.2)%1;g.position.y=Math.sin(ph*Math.PI)*.35;g.rotation.y+=dt*1.2;n.mode=ph<.5?'move':'idle'}
+  else if(n.act==='look'){if(moveTo(n,n.tx,n.tz,dt,.2)){yawTo(n,n.tgt.position.x,n.tgt.position.z,dt);if(!n.lk){n.lk=1;n.t=Math.min(n.t,2.2+Math.random())}}}
+  else if(n.act==='approach'){const o=n.tgt.g;if(moveTo(n,o.position.x,o.position.z,dt,1.35)){yawTo(n,o.position.x,o.position.z,dt);if(!n.lk){n.lk=1;n.t=Math.min(n.t,1.6)}}}
+  else if(n.act==='chase'){const o=n.tgt.g;n.sp=2.1;moveTo(n,o.position.x,o.position.z,dt,1.3)}
+  else if(n.act==='face'){const o=n.tgt.g;yawTo(n,o.position.x,o.position.z,dt,4);g.position.y=Math.max(0,Math.sin(n.t*7))*.06}
+  
+  if(n.act!=='hop'&&n.act!=='face')g.position.y=Math.max(0,g.position.y-dt*2);
+  g.position.x=Math.max(AREA.x0,Math.min(AREA.x1,g.position.x));g.position.z=Math.max(AREA.z0,Math.min(AREA.z1,g.position.z));
+  /* ぶつからないように少し離れる */for(const o of TN){if(o===n)continue;const dx=g.position.x-o.g.position.x,dz=g.position.z-o.g.position.z,d=Math.hypot(dx,dz);if(d<1.25&&d>1e-4){g.position.x+=dx/d*(1.25-d)*.5;g.position.z+=dz/d*(1.25-d)*.5}}
+  nut2Anim(dt,n.mode,g);{const bd=g.userData.bd;if(n.act==='look'&&n.lk){n.lt=Math.min(1,(n.lt||0)+dt*3);bd.rotation.x=.32*n.lt}else n.lt=0;if(n.act==='rest'){n.rs=Math.min(1,(n.rs||0)+dt*2);bd.scale.y*=1-.12*n.rs;bd.position.y-=.04*n.rs}else n.rs=0}
+  if(done){n.lk=0;n.sp=1.2+.25*n.i;tnPick(n)}}}
+function tnShow(on){for(const n of TN)n.g.visible=on;for(const p of PEB)p.visible=on}
+let tnWas=null;const _t1=st1Tick;st1Tick=function(dt){try{tnFrame()}catch(e){}return _t1(dt)};
+function tnFrame(){const on=state==='title';if(on&&!TN.length){try{tnMake()}catch(e){console.warn(e)}}if(on!==tnWas){const was=tnWas;tnWas=on;tnShow(on);if(!on&&was){PM.g.visible=true}}if(on&&TN.length){PM.g.visible=false}if(on){const now=performance.now(),dt=Math.min(.05,(now-(tnT||now))/1000);tnT=now;tnTick(dt)}else tnT=0}
+
+/* ---------- ゲームスタートの短い案内 ---------- */
+try{const gi=document.querySelector('#gStart .gsIn');if(gi&&!$('gsHint')){const h=document.createElement('div');h.id='gsHint';h.textContent='ボタンを押すと主人公が目覚めます。攻撃を選んだら戦闘開始です';h.style.cssText='margin-top:6px;font:700 13px sans-serif;color:#fff6dc;text-shadow:0 1px 2px #000a';gi.appendChild(h)}}catch(e){}
+try{delete window.minotta}catch(e){window.minotta=undefined}
+window.COMPANY=true;
+})();
+
 for(const el of document.querySelectorAll('.ov,#title'))jbify(el);jbWatch();resize();refreshTitle();titleVersionCheck();requestAnimationFrame(loop);
 }
 </script>
