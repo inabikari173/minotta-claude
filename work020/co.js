@@ -1,0 +1,104 @@
+/* =====================================================================
+   会社提示版（COMPANY）：起動画面・通常攻撃Aだけで進行・開発者UIを隠す・固有名称の非表示（常時有効・解除不可）
+   通常版のビルドにはこのファイルを入れない。中身の機能は消さず、表示と入口だけを閉じる。
+   ===================================================================== */
+(function(){
+
+/* ---------- 名称マスク（長い名前から順に置きかえる） ---------- */
+const NM=[
+ ['ネグサレノヌシ','敵ボスB（仮）'],['ネグサレグモ','敵ボスA（仮）'],['ムシャメ','敵キャラA（仮）'],['ガラドン','敵キャラB（仮）'],['トビツル','敵キャラC（仮）'],['ミツメダケ','敵キャラD（仮）'],['カッサラ','敵キャラE（仮）'],
+ ['シードショット','通常攻撃A（仮）'],['ネクタースプレー','通常攻撃B（仮）'],['アロマリンク','通常攻撃C（仮）'],['フルーツボム','通常攻撃D（仮）'],['レモンリング','必殺技A（仮）'],
+ ['レモンフルッツ','主人公形態B（仮）'],['ベビーフルッツ','主人公形態A（仮）'],['レモリン','主人公形態B（仮）'],['フルッツ','主人公形態（仮）'],['空のナッツ','眠っている主人公（仮）'],['ナッツ','主人公（仮）'],
+ ['ヘビーシード','強化A（仮）'],['マルチシード','弾数アップ'],['ホーミングシード','追尾'],['ピアシングシード','貫通'],['ストリームネクター','開発中の強化'],['スティッキーネクター','開発中の強化'],['ワイドスプレー','開発中の強化'],['ロングスプレー','開発中の強化'],
+ ['アロマチェイン','開発中の強化'],['スロウアロマ','開発中の強化'],['フォーカスアロマ','開発中の強化'],['のこり香','開発中の強化'],['パルプバースト','開発中の強化'],['ワイドボム','開発中の強化'],['パワーボム','開発中の強化'],['はじけボム','開発中の強化'],
+ ['ハートフルーツ','回復アイテム'],['全フルーツ共通','全形態共通'],['エキス','経験値'],['ミノッタ！','3Dゲーム試作'],['ミノッタ','3Dゲーム試作'],
+ ['芽吹きの野','エリア1（仮）'],['ひらけた土原','ステージ1（仮）'],['根の通り道','ステージ2（仮）'],['胞子の林','ステージ3（仮）'],['根喰らいの広場','ステージ4（仮）'],['実りの坂','ステージ5（仮）'],['熟れの丘','ステージ6（仮）'],
+ ['ネクター','この攻撃'],['アロマ','この攻撃'],['レモン','形態B（仮）']];
+const NRE=new RegExp(NM.map(a=>a[0]).join('|'),'g'),NMAP=Object.fromEntries(NM);
+const mask=t=>typeof t==='string'&&NRE.test(t)?(NRE.lastIndex=0,t.replace(NRE,m=>NMAP[m])):(NRE.lastIndex=0,t);
+/* ゲームのデータの名前（当たり判定の文字の比較にも使われるので、データごとそろえて置きかえる） */
+const UPN={pow:'攻撃力アップ',rate:'攻撃速度アップ',spd:'移動速度アップ',multi:'弾数アップ',homing:'追尾',pierce:'貫通',lifeup:'最大体力アップ',enup:'最大エネルギーアップ',enrec:'エネルギー回復',heal:'回復',magnet:'吸収範囲アップ',ensave:'エネルギー節約',sheavy:'強化A（仮）'};
+try{for(const k in UPS){const U=UPS[k];U.name=UPN[k]||(U.line&&U.line!=='seed'?'開発中の強化':mask(U.name));U.what=mask(U.what)}}catch(e){}
+try{for(const k in ET){ET[k].name=mask(ET[k].name)}}catch(e){}
+try{for(const k in ATK){ATK[k].n=mask(ATK[k].n);ATK[k].d=mask(ATK[k].d)}ATK.seed.d='小さく速い弾を、ねらった方向へ撃つ'}catch(e){}
+try{LINE.seed[0]='A';LINE.mitsu[0]='B';LINE.aroma[0]='C';LINE.fruit[0]='D'}catch(e){}
+try{for(const s of STAGES)s.name=mask(s.name)}catch(e){}
+try{for(const r of REGIONS)r.n=mask(r.n)}catch(e){}
+try{for(const k in FOEL)FOEL[k]=mask(FOEL[k])}catch(e){}
+/* 画面の文字：表示される前に置きかえる（DOMの変化を見張る。文字・属性・タブ名） */
+const fixNode=n=>{if(n.nodeType===3){const v=n.nodeValue;if(NRE.test(v)){NRE.lastIndex=0;n.nodeValue=v.replace(NRE,m=>NMAP[m])}NRE.lastIndex=0}else if(n.nodeType===1){for(const a of['aria-label','title','placeholder','alt']){const v=n.getAttribute&&n.getAttribute(a);if(v&&NRE.test(v)){NRE.lastIndex=0;n.setAttribute(a,v.replace(NRE,m=>NMAP[m]))}NRE.lastIndex=0}const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode()))fixNode(t)}};
+fixNode(document.body);document.title='3Dゲーム試作';
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fixNode(m.target);else if(m.type==='attributes')fixNode(m.target);else for(const n of m.addedNodes)fixNode(n)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt']});
+new MutationObserver(()=>{if(document.title!=='3Dゲーム試作')document.title='3Dゲーム試作'}).observe(document.querySelector('title')||document.head,{subtree:true,childList:true,characterData:true});
+/* キャンバスに描く文字も念のため */try{const P=CanvasRenderingContext2D.prototype,f0=P.fillText,s0=P.strokeText;P.fillText=function(t,...a){return f0.call(this,mask(String(t)),...a)};P.strokeText=function(t,...a){return s0.call(this,mask(String(t)),...a)}}catch(e){}
+
+/* ---------- 開発者UIを隠す（会社向け版では表示も操作もできない。機能は消さない） ---------- */
+const lockCfg=()=>{cfg.inf=false;cfg.upAll=false;cfg.upm='rand';cfg.oldLook=false;cfg.cutEvery=false};lockCfg();try{store.set(CFG,cfg)}catch(e){}
+const css=document.createElement('style');css.textContent=`#s1Q,#infT,#upAllB,.tst,#zkDev,#zkDsg,#zkNutR,#zkWake,#galBar,#vchk,#vchkT{display:none!important}
+#title .logo{display:none!important}#title .tbox{position:absolute;right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 16px);left:auto;top:auto;transform:none;width:auto;max-width:270px;padding:0;background:none;box-shadow:none;border:0}
+#title .tbtns{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:220px}#title .tbtns .btn{width:100%}#title #verT{position:fixed;left:calc(env(safe-area-inset-left) + 10px);bottom:6px;opacity:.6;font-size:10px}
+#atkCards .card.devc{opacity:.78;filter:saturate(.45)}#atkCards .devTag{position:absolute;top:6px;right:6px;z-index:3;pointer-events:none;background:#5a4a3a;color:#fff6dc;font:800 11px sans-serif;padding:2px 7px;border-radius:9px;border:2px solid #fff6dc}#atkCards .card{position:relative}
+#atkGo.devlock{background:#9a8f80!important;filter:none}`;document.head.appendChild(css);
+try{const _sv=setView;setView=function(){lockCfg();_sv()}}catch(e){}
+try{ST1.want=true}catch(e){}
+/* 体力無限・強化の出方・カットイン確認などの入口は、関数側でも止める */
+try{lemonTest=function(){};galStart=function(){}}catch(e){}
+
+/* ---------- 保存データ：会社向け版のAで始めた中断データだけ再開できる ---------- */
+const badSave=d=>!d||!d.p||(d.p.atk&&d.p.atk!=='seed')||d.co!==1;
+try{const _ser=serialize;serialize=function(){const o=_ser();o.co=1;return o}}catch(e){}
+try{const _rt=refreshTitle;refreshTitle=function(){const d=store.get(SAVE);if(d&&badSave(d))store.del(SAVE);_rt()}}catch(e){}
+try{const _rs=restore;restore=function(){const d=store.get(SAVE);if(badSave(d)){store.del(SAVE);refreshTitle();return}_rs()}}catch(e){}
+
+/* ---------- 通常攻撃Aだけで開始・進行（B〜Dは「開発中」のカードとして見るだけ） ---------- */
+const devMsg='<p><b>開発中</b>　この攻撃は開発中のため開始できません。通常攻撃A（仮）を選ぶと開始できます</p>';
+const lockGo=on=>{const b=$('atkGo');if(!b)return;b.classList.toggle('devlock',on);if(on){b.disabled=true;b.textContent='開発中のため開始できません';$('atkPv').innerHTML=devMsg}};
+try{const _oa=openAtk;openAtk=function(){_oa();for(const c of $('atkCards').querySelectorAll('.card')){const dv=c.dataset.a!=='seed';c.classList.toggle('devc',dv);if(dv&&!c.querySelector('.devTag')){const t=document.createElement('span');t.className='devTag';t.textContent='開発中';c.appendChild(t)}}luLock=0;atkSel=null;selAtk('seed')}}catch(e){}
+try{const _sa=selAtk;selAtk=function(k){const was=atkSel;_sa(k);if(state!=='choose')return;if(atkSel!=='seed')lockGo(true);else{$('atkGo').classList.remove('devlock');if(was!=='seed'||$('atkGo').disabled){$('atkGo').disabled=false;$('atkGo').textContent=`${ATK.seed.n}で出発`;$('atkPv').innerHTML=`<span class="pvIc">${icon(ATKIC.seed)}</span><p><b>${ATK.seed.n}</b>　${ATK.seed.d}<small>エネルギー：${ATK.seed.e}</small></p>`}}}}catch(e){}
+$('atkGo').addEventListener('click',e=>{if(atkSel!=='seed'){e.stopImmediatePropagation();e.preventDefault();lockGo(true)}},{capture:true});
+try{const _ga=goAtk;goAtk=function(){if(atkSel!=='seed')return;_ga()}}catch(e){}
+try{const _pa=pickAtk;pickAtk=function(k,f){if(k!=='seed')return;_pa(k,f)}}catch(e){}
+try{const _ng=newGame;newGame=function(a){_ng(a==='seed'?a:undefined)}}catch(e){}
+
+/* ---------- 起動画面：タイトル・ロゴなし。新しい主人公が3〜4体、それぞれ別の行動で自由に遊ぶ ---------- */
+const bn=$('bNew'),bc=$('bCont'),bz=$('bZk');
+const setLbl=(b,t)=>{if(!b)return;const ic=b.querySelector('.ic');b.textContent='';if(ic)b.appendChild(ic);b.appendChild(document.createTextNode(t))};
+setLbl(bn,'はじめる');setLbl(bc,'つづきから');setLbl(bz,'キャラクターを見る');
+const TN=[];let tnT=0;const PEB=[];
+function tnMake(){if(TN.length)return;const k1=NUT2;const make=()=>{NUT2=null;const g=mkNut2();NUT2=k1;nutWake(g,99);g.traverse(o=>{if(o.isMesh)o.castShadow=true});S.add(g);return g};
+ const pm=new THREE.MeshLambertMaterial({color:0x9a9284});[[-1.3,-2.4,.34],[.2,-1.0,.26],[-3.3,-1.2,.3]].forEach(([x,z,s])=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),pm);m.scale.set(s*1.25,s*.7,s);m.position.set(x,s*.35,z);m.castShadow=true;m.receiveShadow=true;S.add(m);PEB.push(m)});
+ const start=[[-3.4,-2.6],[-1.9,-.9],[-.3,-2.9],[.4,-1.4]];for(let i=0;i<4;i++){const g=make();g.position.set(start[i][0],0,start[i][1]);g.rotation.y=Math.random()*6.28;g.scale.setScalar(.8+((i*37)%10)/120);TN.push({g,i,act:'idle',t:Math.random()*1.5+.3*i,tx:0,tz:0,tgt:null,sp:1.2+.25*i,mode:'idle'})}}
+const AREA={x0:-4.6,x1:.8,z0:-3.9,z1:-.7};
+const rndIn=()=>[AREA.x0+Math.random()*(AREA.x1-AREA.x0),AREA.z0+Math.random()*(AREA.z1-AREA.z0)];
+const ACTS=['walk','hop','look','approach','chase','face','rest'];
+function tnPick(n){const others=TN.filter(o=>o!==n);let a=ACTS[Math.floor(Math.random()*ACTS.length)];
+ /* 同じ行動ばかりにならないよう、直前と同じなら選び直す */if(a===n.last)a=ACTS[(ACTS.indexOf(a)+1+Math.floor(Math.random()*3))%ACTS.length];n.last=a;n.act=a;n.tgt=null;
+ if(a==='walk'){[n.tx,n.tz]=rndIn();n.t=6}else if(a==='hop'){n.t=1.6+Math.random()*1.2;n.hp=0}else if(a==='look'){const p=PEB[Math.floor(Math.random()*PEB.length)];n.tgt=p;n.tx=p.position.x+(Math.random()-.5)*.6;n.tz=p.position.z+1.0;n.t=7}
+ else if(a==='approach'||a==='chase'){n.tgt=others[Math.floor(Math.random()*others.length)];n.t=a==='chase'?4.5:6;if(a==='chase'&&n.tgt.act!=='walk'){n.tgt.act='walk';[n.tgt.tx,n.tgt.tz]=rndIn();n.tgt.t=5}}
+ else if(a==='face'){const o=others.reduce((b,o)=>Math.hypot(o.g.position.x-n.g.position.x,o.g.position.z-n.g.position.z)<Math.hypot(b.g.position.x-n.g.position.x,b.g.position.z-n.g.position.z)?o:b,others[0]);n.tgt=o;n.t=2.5+Math.random()*1.5}
+ else if(a==='rest'){n.t=3+Math.random()*3}}
+const yawTo=(n,x,z,dt,k=6)=>{const g=n.g,ty=Math.atan2(x-g.position.x,z-g.position.z);let d=ty-g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));g.rotation.y+=d*Math.min(1,dt*k);return Math.abs(d)};
+const moveTo=(n,x,z,dt,stop=.15)=>{const g=n.g,dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d<stop)return true;yawTo(n,x,z,dt);const s=Math.min(d,n.sp*dt);g.position.x+=dx/d*s;g.position.z+=dz/d*s;n.mode='move';return false};
+function tnTick(dt){if(!TN.length)return;
+ for(const n of TN){const g=n.g;n.mode='idle';n.t-=dt;let done=n.t<=0;
+  if(n.act==='walk'){if(moveTo(n,n.tx,n.tz,dt))done=true}
+  else if(n.act==='hop'){n.hp+=dt;const ph=(n.hp*2.2)%1;g.position.y=Math.sin(ph*Math.PI)*.35;g.rotation.y+=dt*1.2;n.mode=ph<.5?'move':'idle'}
+  else if(n.act==='look'){if(moveTo(n,n.tx,n.tz,dt,.2)){yawTo(n,n.tgt.position.x,n.tgt.position.z,dt);if(!n.lk){n.lk=1;n.t=Math.min(n.t,2.2+Math.random())}}}
+  else if(n.act==='approach'){const o=n.tgt.g;if(moveTo(n,o.position.x,o.position.z,dt,1.35)){yawTo(n,o.position.x,o.position.z,dt);if(!n.lk){n.lk=1;n.t=Math.min(n.t,1.6)}}}
+  else if(n.act==='chase'){const o=n.tgt.g;n.sp=2.1;moveTo(n,o.position.x,o.position.z,dt,1.3)}
+  else if(n.act==='face'){const o=n.tgt.g;yawTo(n,o.position.x,o.position.z,dt,4);g.position.y=Math.max(0,Math.sin(n.t*7))*.06}
+  
+  if(n.act!=='hop'&&n.act!=='face')g.position.y=Math.max(0,g.position.y-dt*2);
+  g.position.x=Math.max(AREA.x0,Math.min(AREA.x1,g.position.x));g.position.z=Math.max(AREA.z0,Math.min(AREA.z1,g.position.z));
+  /* ぶつからないように少し離れる */for(const o of TN){if(o===n)continue;const dx=g.position.x-o.g.position.x,dz=g.position.z-o.g.position.z,d=Math.hypot(dx,dz);if(d<1.25&&d>1e-4){g.position.x+=dx/d*(1.25-d)*.5;g.position.z+=dz/d*(1.25-d)*.5}}
+  nut2Anim(dt,n.mode,g);{const bd=g.userData.bd;if(n.act==='look'&&n.lk){n.lt=Math.min(1,(n.lt||0)+dt*3);bd.rotation.x=.32*n.lt}else n.lt=0;if(n.act==='rest'){n.rs=Math.min(1,(n.rs||0)+dt*2);bd.scale.y*=1-.12*n.rs;bd.position.y-=.04*n.rs}else n.rs=0}
+  if(done){n.lk=0;n.sp=1.2+.25*n.i;tnPick(n)}}}
+function tnShow(on){for(const n of TN)n.g.visible=on;for(const p of PEB)p.visible=on}
+let tnWas=null;const _t1=st1Tick;st1Tick=function(dt){try{tnFrame()}catch(e){}return _t1(dt)};
+function tnFrame(){const on=state==='title';if(on&&!TN.length){try{tnMake()}catch(e){console.warn(e)}}if(on!==tnWas){const was=tnWas;tnWas=on;tnShow(on);if(!on&&was){PM.g.visible=true}}if(on&&TN.length){PM.g.visible=false}if(on){const now=performance.now(),dt=Math.min(.05,(now-(tnT||now))/1000);tnT=now;tnTick(dt)}else tnT=0}
+
+/* ---------- ゲームスタートの短い案内 ---------- */
+try{const gi=document.querySelector('#gStart .gsIn');if(gi&&!$('gsHint')){const h=document.createElement('div');h.id='gsHint';h.textContent='ボタンを押すと主人公が目覚めます。攻撃を選んだら戦闘開始です';h.style.cssText='margin-top:6px;font:700 13px sans-serif;color:#fff6dc;text-shadow:0 1px 2px #000a';gi.appendChild(h)}}catch(e){}
+try{delete window.minotta}catch(e){window.minotta=undefined}
+window.COMPANY=true;
+})();
