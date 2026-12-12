@@ -85,7 +85,7 @@ const yawTo=(n,x,z,dt,k=6)=>{const g=n.g,ty=Math.atan2(x-g.position.x,z-g.positi
 const moveTo=(n,x,z,dt,stop=.15)=>{const g=n.g,dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d<stop)return true;yawTo(n,x,z,dt);const s=Math.min(d,n.sp*dt),nx=g.position.x+dx/d*s,nz=g.position.z+dz/d*s;
  /* 0.21.1：進む先に他の個体がいたら、そこで待つ（重なって押し合わない） */for(const o of TN){if(o===n)continue;const od=Math.hypot(o.g.position.x-nx,o.g.position.z-nz);if(od<1.15&&od<Math.hypot(o.g.position.x-g.position.x,o.g.position.z-g.position.z)){n.mode='idle';n.blk=(n.blk||0)+dt;if(n.blk>1.2){n.blk=0;n.t=0}return false}}n.blk=0;g.position.x=nx;g.position.z=nz;n.mode='move';return false};
 /* 0.21.7：待機画面のナッツ同士・石との重なりを毎フレーム解消する（見かけの重なり・貫通を0に）。押し分けは少しずつ（ブルブルさせない） */
-function tnSep(){for(let it=0;it<2;it++){for(let a=0;a<TN.length;a++){const A=TN[a].g;for(let b=a+1;b<TN.length;b++){const B=TN[b].g,dx=B.position.x-A.position.x,dz=B.position.z-A.position.z,d=Math.hypot(dx,dz)||.001,m=.62*(A.scale.x+B.scale.x)+.12;if(d<m){const o=(m-d)*.5;A.position.x-=dx/d*o;A.position.z-=dz/d*o;B.position.x+=dx/d*o;B.position.z+=dz/d*o}}
+function tnSep(){for(let it=0;it<2;it++){for(let a=0;a<TN.length;a++){const A=TN[a].g;for(let b=a+1;b<TN.length;b++){const B=TN[b].g,dx=B.position.x-A.position.x,dz=(B.position.z-A.position.z)*.6,d=Math.hypot(dx,dz)||.001,m=.7*(A.scale.x+B.scale.x)+.15;if(d<m){const o=(m-d)*.5;A.position.x-=dx/d*o;A.position.z-=dz/d*o/.6;B.position.x+=dx/d*o;B.position.z+=dz/d*o/.6}}
   for(const p of PEB){const dx=A.position.x-p.position.x,dz=A.position.z-p.position.z,d=Math.hypot(dx,dz)||.001,m=p.scale.x*.9+.55*A.scale.x;if(d<m){A.position.x+=dx/d*(m-d);A.position.z+=dz/d*(m-d)}}}}}
 function tnTick(dt){if(!TN.length)return;tnSep();
  for(const n of TN){const g=n.g;n.mode='idle';if(n.rx>0){tnReact(n,dt);nut2Anim(dt,n.mode,g);continue}n.t-=dt;let done=n.t<=0;
@@ -124,7 +124,7 @@ function tnTouch(e){if(state!=='title'||!TN.length||e.target.closest('button,#up
 $('title').addEventListener('pointerdown',tnTouch);
 function tnShow(on){for(const n of TN)n.g.visible=on;for(const p of PEB)p.visible=on}
 let tnWas=null;const _t1=st1Tick;st1Tick=function(dt){try{tnFrame()}catch(e){}return _t1(dt)};
-function tnFrame(){const on=state==='title';if(on&&!TN.length){try{tnMake()}catch(e){console.warn(e)}}if(on!==tnWas){const was=tnWas;tnWas=on;tnShow(on);if(!on&&was){PM.g.visible=true}}if(on&&TN.length){PM.g.visible=false}if(on){const now=performance.now(),dt=Math.min(.05,(now-(tnT||now))/1000);tnT=now;tnTick(dt)}else tnT=0}
+function tnFrame(){const on=state==='title';if(on&&!TN.length){try{tnMake()}catch(e){console.warn(e)}}if(on!==tnWas){const was=tnWas;tnWas=on;tnShow(on);if(!on&&was){PM.g.visible=true}}if(on&&TN.length){PM.g.visible=false}if(on){const now=performance.now(),dt=Math.min(.05,(now-(tnT||now))/1000);tnT=now;tnTick(dt);tnSep()}else tnT=0}
 
 /* ---------- ゲームスタートの短い案内 ---------- */
 try{const gi=document.querySelector('#gStart .gsIn');if(gi&&!$('gsHint')){const h=document.createElement('div');h.id='gsHint';h.textContent='ボタンを押すと主人公が目覚めます。攻撃を選んだら戦闘開始です';h.style.cssText='margin-top:6px;font:700 13px sans-serif;color:#fff6dc;text-shadow:0 1px 2px #000a';gi.appendChild(h)}}catch(e){}

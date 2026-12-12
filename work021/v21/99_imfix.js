@@ -1,0 +1,3 @@
+/* 0.21.7: 色付きとそうでないインスタンス描画が同じ素材を共有するとthree r128で描画が止まるため、素材を分ける */
+(function(){const fix=()=>{try{const M=new Map();S.traverse(o=>{if(!o.isInstancedMesh||Array.isArray(o.material))return;const m=o.material;if(!M.has(m))M.set(m,[]);M.get(m).push(o)});M.forEach((L,m)=>{const a=L.filter(o=>o.instanceColor),b=L.filter(o=>!o.instanceColor);if(a.length&&b.length){const c=m.clone();if(m.onBeforeCompile)c.onBeforeCompile=m.onBeforeCompile;if(m.customProgramCacheKey)c.customProgramCacheKey=m.customProgramCacheKey;b.forEach(o=>o.material=c)}})}catch(x){console.warn('IMFIX',x)}};
+const _s=setupStage;setupStage=function(){const r=_s.apply(this,arguments);fix();return r};setTimeout(fix,0);setTimeout(fix,3000);window.__imfix=fix})();
