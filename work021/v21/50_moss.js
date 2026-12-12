@@ -28,7 +28,7 @@
  const mM=new THREE.MeshLambertMaterial({vertexColors:true,map:mT});
  const flat=new THREE.Mesh(build(()=>0),mM),hill=new THREE.Mesh(build((x,z)=>s1H(x,z)),mM);[flat,hill].forEach(m=>{m.receiveShadow=true;S.add(m)});
  /* 大中小の苔のかたまり（共有の形1つ・インスタンス）。密度に差をつけ、塊になる所とまばらな所を作る */
- const cg=new THREE.SphereGeometry(1,14,6,0,6.2832,0,1.9);{const P=cg.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=1+.12*Math.sin(x*5+z*3)+.08*Math.sin(y*7+x*2);P.setXYZ(i,x*k,Math.max(-.2,y)*k,z*k)}cg.computeVertexNormals()}
+ const cg=new THREE.SphereGeometry(1,10,5,0,6.2832,0,1.9);{const P=cg.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=1+.12*Math.sin(x*5+z*3)+.08*Math.sin(y*7+x*2);P.setXYZ(i,x*k,Math.max(-.2,y)*k,z*k)}cg.computeVertexNormals()}
  const cm=new THREE.MeshLambertMaterial({color:0xffffff,map:mT});const L=[];let sd=91;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
  for(let i=0;i<per.length;i+=1){const [px,pz,nx,nzv]=per[i];const dens=.5+.5*Math.sin(px*.21+pz*.17+1.1);if(rnd()>.25+dens*.55)continue;const n=1+Math.floor(rnd()*2.5*dens);
   for(let k=0;k<n;k++){const d=1.9+rnd()*2,s=(.22+rnd()*.5)*(rnd()<.15?1.8:1)*(d<.6?.7:1),tx=-nzv,tz=nx,o=(rnd()-.5)*.8;const x=px+nx*d+tx*o,z=pz+nzv*d+tz*o;L.push([x,z,s*.85,rnd(),d])}}

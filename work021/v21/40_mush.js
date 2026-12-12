@@ -5,7 +5,7 @@
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x),k=1+.06*Math.sin(a*3+y*5);P.setXYZ(i,x*k,y,z*k);const t=Math.max(0,Math.min(1,y));const c=t<.15?.55+t*2.2:.9+.1*t;cl.push(c,c*.96,c*.88)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.computeVertexNormals();return g})();
  /* 傘：中央が少し盛り上がり、ふちは厚みがあって内側へ巻く。裏はひだの色で暗い */
- const gC=(()=>{const g=lath([[0,.5],[.4,.45],[.72,.31],[.93,.12],[1.02,-.02],[.94,-.07],[.62,-.03],[.25,-.01],[0,-.01]].reverse(),18),P=g.attributes.position,cl=[];
+ const gC=(()=>{const g=lath([[0,.5],[.4,.45],[.72,.31],[.93,.12],[1.02,-.02],[.94,-.07],[.62,-.03],[.25,-.01],[0,-.01]].reverse(),14),P=g.attributes.position,cl=[];
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(z,x),r=Math.hypot(x,z),w=1+.05*Math.sin(a*5)+.03*Math.sin(a*11);P.setXYZ(i,x*w,y+.03*Math.sin(a*3)*r,z*w);
    const under=y<-.005&&r<.97;const c=under?[.6,.53,.44]:[1-.12*(1-y*2)*.5,1-.12*(1-y*2)*.6,1-.12*(1-y*2)*.8];cl.push(...c)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.computeVertexNormals();return g})();
