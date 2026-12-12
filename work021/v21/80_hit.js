@@ -37,15 +37,16 @@ V21F.push(dt=>{dt=Math.min(dt||0,.05);HF.hs.clear();HF._fid=(HF._fid||0)+1;if(!G
   const b=e.m&&e.m.children[0];if(!b)continue;
   if(e._hr){const h=e._hr;h.t+=dt;const k=h.t/.16;if(k>=1){e._hr=null;HF.tmp(b,null)}else{const w=Math.sin(k*Math.PI);HF.tmp(b,o=>{o.scale.set(o.scale.x*(1+.1*w),o.scale.y*(1-.14*w),o.scale.z*(1+.1*w));const lx=-h.dz,lz=h.dx;/* 主人公と反対へのけぞる（体の向きに合わせて回す） */const ry=e.m.rotation.y,fx=Math.sin(ry),fz=Math.cos(ry);const back=-(h.dx*fx+h.dz*fz),side=(h.dx*Math.cos(ry)-h.dz*Math.sin(ry));o.rotation.x+= -back*.2*w;o.rotation.z+=side*.16*w})}}
   else if(HF.hs.has(b))HF.tmp(b,null)}
- /* 2) 0.21.8 撃破：最後の一撃で体が反応 → 大きさを保ったまま輪郭から崩れ → 紫の微粒子になって散り → 空気に溶ける。通常敵は短く、ボスは重く */
+ /* 2) 0.21.9：体力が0になったら弾けるように短く消す（通常 約0.24秒・ボス 約1.2秒）。紫の粒は外へ勢いよく散ってすぐ溶ける。
+    0.21.8 撃破：最後の一撃で体が反応 → 大きさを保ったまま輪郭から崩れ → 紫の微粒子になって散り → 空気に溶ける。通常敵は短く、ボスは重く */
  for(let i=HF.dying.length-1;i>=0;i--){const d=HF.dying[i],e=d.e;d.t+=dt;const k=Math.min(1,d.t/d.L),b=d.b;
   /* 反応：一瞬ふくらんで震える（ボスは長く重く、少し沈む） */const rk=Math.min(1,d.t/d.R),w=Math.sin(rk*Math.PI)*(1-rk*.3);
   b.scale.set(d.s0.x*(1+.07*w),d.s0.y*(1+.05*w-(d.boss?.05*k:0)),d.s0.z*(1+.07*w));b.position.y=d.y0-(d.boss?.35*k*k:.04*k);
   e.m.rotation.y=d.ry+Math.sin(d.t*(d.boss?22:46))*(d.boss?.025:.05)*(1-k);if(d.boss){e.m.rotation.z=Math.sin(d.t*9)*.03*(1-k)+.06*k*k}
-  /* 崩れ：反応のあとで進む（輪郭のふちが紫に光りながら欠ける） */const dk=Math.max(0,(d.t-d.R*.6)/(d.L-d.R*.6));const dis=Math.min(1.02,Math.pow(dk,d.boss?1.25:.9)*1.02);for(const u of d.U){u.uDis.value=dis;u.uTn.value=Math.min(1,rk*.6+dk*.8)}
+  /* 崩れ：反応のあとで進む（輪郭のふちが紫に光りながら欠ける） */const dk=Math.max(0,(d.t-d.R*.6)/(d.L-d.R*.6));const dis=Math.min(1.02,Math.pow(dk,d.boss?1.1:.6)*1.02);for(const u of d.U){u.uDis.value=dis;u.uTn.value=Math.min(1,rk*.6+dk*.8)}
   /* 微粒子：崩れた量に合わせて体の表面から出る。ふわっと上へ、ゆっくり溶けて消える */
-  const want=Math.floor(dis*d.NP);while(d.ne<want&&d.SP.length){const q=d.SP[(d.ne*7)%d.SP.length];d.ne++;const a=Math.random()*6.283,sp=d.boss?.7:1.1;
-   HF.emit(q[0]+(Math.random()-.5)*.1,q[1],q[2]+(Math.random()-.5)*.1,Math.cos(a)*sp*Math.random(),(d.boss?.5:.8)+Math.random()*.9,Math.sin(a)*sp*Math.random(),(d.boss?1.1:.6)+Math.random()*(d.boss?.9:.5),(d.boss?.42:.3)+Math.random()*.2,Math.random()<.35?[.85,.45,1]:[.48,.16,.62],-(.3+Math.random()*.5))}
+  const want=Math.floor(dis*d.NP);while(d.ne<want&&d.SP.length){const q=d.SP[(d.ne*7)%d.SP.length];d.ne++;const a=Math.random()*6.283,sp=d.boss?1.3:2.6;
+   HF.emit(q[0]+(Math.random()-.5)*.1,q[1],q[2]+(Math.random()-.5)*.1,Math.cos(a)*sp*Math.random(),(d.boss?.6:1.1)+Math.random()*1.1,Math.sin(a)*sp*Math.random(),(d.boss?.8:.38)+Math.random()*(d.boss?.6:.3),(d.boss?.42:.3)+Math.random()*.2,Math.random()<.35?[.85,.45,1]:[.48,.16,.62],-(.3+Math.random()*.5))}
   if(d.t>=d.L){HF.dying.splice(i,1);if(d.B&&--d.B.ref<=0){for(const m of d.B.Ms)try{m.dispose()}catch(x){}if(HF._bt===d.B)HF._bt=null}try{HF.kill(e)}catch(x){}}}
  /* 3) 粒子の更新 */
  for(let i=0;i<HF.N;i++){if(pool.life[i]<=0){if(pool.Sz[i]){pool.Sz[i]=0;pool.P[i*3+1]=-99}continue}pool.life[i]-=dt;const u=Math.max(0,pool.life[i]/pool.max[i]);pool.v[i*3+1]-=pool.grav[i]*dt;
@@ -66,7 +67,7 @@ HF.disMat=(m,ns,U)=>{const c=m.clone();const prev=m.onBeforeCompile,pk=m.customP
   sh.fragmentShader=HF.DIS+sh.fragmentShader.replace(/}\s*$/,'{float n=dn(vWD*uNs)*.72+dn(vWD*uNs*3.1)*.28;if(n<uDis)discard;float ed=smoothstep(uDis+.09,uDis,n)*step(.001,uDis);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.30,.10,.36),uTn*.55);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.82,.42,1.0),ed);}\n}')};
  c.customProgramCacheKey=()=>(pk?pk.call(m):'')+'|dis';return c};
 HF.mkDie=(e,b)=>{const boss=e.type==='boss',r=(e.T&&e.T.r)||.5;const many=HF.dying.length>18;
- const d={e,t:0,b,s0:b.scale.clone(),y0:b.position.y,ry:e.m.rotation.y,boss,L:boss?2.2:(many?.42:.55),R:boss?.55:.1,U:[],Ms:[],SP:[],ne:0,NP:boss?150:(many?6:Math.round(10+r*10))};
+ const d={e,t:0,b,s0:b.scale.clone(),y0:b.position.y,ry:e.m.rotation.y,boss,L:boss?1.2:(many?.2:.24),R:boss?.3:.05,U:[],Ms:[],SP:[],ne:0,NP:boss?150:(many?7:Math.round(14+r*12))};
  const ns=Math.max(1.4,4.2/Math.max(.4,r));/* 同じ瞬間に倒れた敵は崩れの材質を共有（大量撃破でも材質を増やさない） */const bk=(HF._fid||0)+(boss?'b':many?'m':'n');let B=HF._bt&&HF._bt.k===bk?HF._bt:null;if(!B){B=HF._bt={k:bk,mm:new Map(),U:[],Ms:[],ref:0}}B.ref++;d.B=B;d.U=B.U;d.Ms=B.Ms;const mm=B.mm;e.m.updateMatrixWorld(true);const v=new THREE.Vector3();
  e.m.traverse(o=>{if(o.isSprite||o.isPoints){o.visible=false;return}if(!o.isMesh||!o.material||Array.isArray(o.material))return;if(o.material.isShaderMaterial){o.visible=false;return}
   let c=mm.get(o.material);if(!c){if(B.mm.size&&[...B.mm.values()].includes(o.material)){c=o.material}else{c=HF.disMat(o.material,ns,d.U);mm.set(o.material,c);d.Ms.push(c)}}o.material=c;

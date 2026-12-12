@@ -14,6 +14,8 @@ R=[("i.isInstancedMesh&&!1===c.instancing?u=!0:","i.isInstancedMesh&&!1===c.inst
 # 0.21.8: ラスボスの前脚2本を地面につける（振り上げたままにしない）。構え中・根の突き上げ中だけ少し持ち上げる
 ("lg.userData.raise=lg.position.x>0?1:-1;lg.rotation.z=lg.userData.raise*.8;","lg.userData.raise=lg.position.x>0?1:-1;lg.rotation.z=lg.userData.raise*.1;"),
 ("lg.rotation.z=lg.userData.raise*(.8+.12*Math.sin(G.time*3+k)+(e.st==='windR'?.4:0));lg.rotation.x=-.25;","lg.rotation.z=lg.userData.raise*(.1+.03*Math.sin(G.time*3+k)+(e.st==='windR'?.35:0)+(e.st==='windC'||e.st==='windS'?.3*Math.min(1,(1.1-e.t)/.5):0));lg.rotation.x=-.06;")]
+# 0.21.9: ヘビーシードの命中ごとの一時停止（ヒットストップ）をやめる。連射中にカクつき（ラグ）に見えていた。重さは 89_heavy.js の飛行・着弾の演出で出す
+R.append(("if(b.hv)hitStop(.035);","if(b.hv&&typeof hvHit==='function')hvHit(hit,b);"))
 for a,b in R:
     assert s.count(a)==1,a; s=s.replace(a,b)
 open(sys.argv[2],'w').write(s)
