@@ -1,3 +1,4 @@
+var MU2={};
 /* ==== 0.21 #6 自然なキノコ：傘・軸・厚み・根元・接地を自然に。2〜5本の群れ、落ち着いた色、背景物なので輪郭線なし ==== */
 {const lath=(pr,n)=>new THREE.LatheGeometry(pr.map(([r,y])=>new THREE.Vector2(r,y)),n);
  /* 軸：根元がふくらみ土に埋まる。上へ細く、傘の下で少し広がる。下は土で汚れた色 */
@@ -31,7 +32,7 @@
  /* 主の位置は軸の位置に合わせる */
  LK.st.forEach(q=>{const s=q.s[1]/1.5;cluster(q.p[0],q.p[2],s,s>1.5)});LK.ms.forEach(q=>{const s=q.s[1]/.44;cluster(q.p[0],q.p[2],s*.9,false)});
  const mk=(geo,mat,L)=>{const im=new THREE.InstancedMesh(geo,mat,L.length),c=new THREE.Color();L.forEach((it,i)=>{im.setMatrixAt(i,it.m);im.setColorAt(i,c.setHex(it.c))});im.castShadow=true;im.receiveShadow=true;S.add(im);return im};
- const imS=mk(gS,mS,SL),imC=mk(gC,mC,CL);window.__v21mush=[imS,imC];
+ const imS=mk(gS,mS,SL),imC=mk(gC,mC,CL);window.__v21mush=[imS,imC];MU2.gS=gS;MU2.gC=gC;MU2.CAP=CAP;MU2.STEM=STEM;
  /* ステージ3の「身を隠せるキノコ」も同じ作りに（当たり判定はそのまま） */
  const _s1=st1Stage;st1Stage=function(si){_s1(si);for(const g of STX){if(!g.isGroup||!g.children.some(c=>c.geometry===geoGill))continue;const sz=g.children.find(c=>c.geometry===geoStem).scale.y/1.5;while(g.children.length)g.remove(g.children[0]);
    const sl=[],cl=[];const sv=[SL.length,CL.length];cluster(0,0,sz,true);const L1=SL.splice(sv[0]),L2=CL.splice(sv[1]);const a=mk(gS,mS,L1),b=mk(gC,mC,L2);S.remove(a);S.remove(b);g.add(a,b);

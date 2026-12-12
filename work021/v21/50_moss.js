@@ -12,15 +12,16 @@
  const DS=[-.12,.04,.3,.6,.9,1.2,1.5,1.8,2.3,2.9,3.6,4.3];
  const SOD=new THREE.Color(0x3e2e20);
  /* 0.21.1 #1：境界は「土手」。判定の線から内側へは出ず、線の上で土が立ち上がり、上は苔。四隅も丸くつながる（三角の隙間なし） */
- const bankH=(d,u,pk)=>{if(d<=0)return 0;const rise=Math.min(1,d/1.6),r2=rise*rise*(3-2*rise);const top=.75+.3*pk;return top*r2*(u>.8?Math.max(0,1-(u-.8)/.2)**1.4:1)};
+ const bW=(x,z)=>x===undefined?0:Math.sin(x*.23+z*.31+1.3)*Math.cos(x*.17-z*.29)+.35*Math.sin(x*.61-z*.47);/* 0.21.3 #1：土手の立ち上がりの長さを場所ごとに変え、ふちを直線に見せない */
+ const bankH=(d,u,pk,x,z)=>{if(d<=0)return 0;const rise=Math.min(1,d/(1.6*(1+.32*bW(x,z)))),r2=rise*rise*(3-2*rise);const top=.75+.3*pk;return top*r2*(u>.8?Math.max(0,1-(u-.8)/.2)**1.4:1)};
  const MC=[new THREE.Color(0x4a6630),new THREE.Color(0x587636),new THREE.Color(0x66843c),new THREE.Color(0x40592a)],SO=new THREE.Color(0x5a4632);
  const build=(base)=>{const pos=[],col=[],idx=[];const NP=per.length,ND=DS.length;
   for(let i=0;i<NP;i++){const [px,pz,nx,nzv]=per[i];const n1=nz(px,pz),wid=3.3+1.1*n1;
    for(let j=0;j<ND;j++){let d=DS[j];if(j===0)d-=.12*(.5+.5*Math.sin(px*1.7+pz*2.3));/* 内側のふちは少しだけ不ぞろい（判定の線から内へは最大0.25） */
     const u=Math.min(1,Math.max(0,(d+.12)/wid)),x=px+nx*d,z=pz+nzv*d;
     const lump=.5+.5*Math.sin(x*1.9+z*.7)*Math.cos(z*1.6-x*.4),pk=.32+.28*n1+.22*lump+.12*hs(Math.round(x*2),Math.round(z*2));
-    const y=base(x,z)+.015+bankH(d,u,pk);const soil=d<1.75;
-    pos.push(x,y,z);const c=MC[(Math.floor(hs(Math.floor(x*.8),Math.floor(z*.8))*4))%4].clone().lerp(MC[(i+j)%4],.3);if(soil){/* 内側の斜面は土：ゆるい地層の縞と、根元の湿った暗さ */const yy=y-base(x,z);c.copy(SO).lerp(SOD,.35+.35*Math.sin(yy*22+px*.3)*.5+.15*hs(Math.round(x*3),Math.round(z*3)));if(d>1.35)c.lerp(MC[1],(d-1.35)/.4*.85);c.multiplyScalar(.78+.3*Math.min(1,yy/.6))}else c.multiplyScalar(.85+.2*pk);col.push(c.r,c.g,c.b)}}
+    const y=base(x,z)+.015+bankH(d,u,pk,x,z);const sw=1+.32*bW(x,z),soil=d<1.75*sw;
+    pos.push(x,y,z);const c=MC[(Math.floor(hs(Math.floor(x*.8),Math.floor(z*.8))*4))%4].clone().lerp(MC[(i+j)%4],.3);if(soil){/* 内側の斜面は土：ゆるい地層の縞と、根元の湿った暗さ */const yy=y-base(x,z);c.copy(SO).lerp(SOD,.35+.35*Math.sin(yy*22+px*.3)*.5+.15*hs(Math.round(x*3),Math.round(z*3)));if(d>1.35*sw)c.lerp(MC[1],(d-1.35*sw)/(.4*sw)*.85);c.multiplyScalar(.78+.3*Math.min(1,yy/.6))}else c.multiplyScalar(.85+.2*pk);col.push(c.r,c.g,c.b)}}
   for(let i=0;i<NP;i++){const i2=(i+1)%NP;for(let j=0;j<ND-1;j++){const a=i*ND+j,b=i2*ND+j,c=a+1,d=b+1;idx.push(a,c,b,b,c,d)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);{const uv=[];for(let i=0;i<pos.length;i+=3)uv.push(pos[i]*.35,pos[i+2]*.35);g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))}g.computeVertexNormals();{const N=g.attributes.normal;let sy=0;for(let k=0;k<N.count;k++)sy+=N.getY(k);if(sy<0){const I=g.index.array;for(let k=0;k<I.length;k+=3){const t=I[k+1];I[k+1]=I[k+2];I[k+2]=t}g.index.needsUpdate=true;g.computeVertexNormals()}}/* 面の向きが下向きだと暗く見えるため、上向きにそろえる */return g};
  const mT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#c8c8c8';x.fillRect(0,0,128,128);let q=5;const r=()=>(q=(q*9301+49297)%233280)/233280;
@@ -50,4 +51,8 @@
  const mS=new THREE.MeshLambertMaterial({vertexColors:true});const PCs=[0x8d877c,0x9a8f7a,0x7e8084,0x8f7868,0x86827a];
  const mkS=(base)=>SG.map((g,v)=>{const L2=SL[v];if(!L2.length)return null;const im=new THREE.InstancedMesh(g,mS,L2.length),o=new THREE.Object3D(),c=new THREE.Color();L2.forEach(([x,z,s,ry,d],i)=>{o.position.set(x,base(x,z)+bankH(d,d/3.8,.5)-s*.18,z);o.scale.set(s,s,s*.9);o.rotation.set((rnd()-.5)*.3,ry,(rnd()-.5)*.3);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(PCs[i%5]))});im.castShadow=true;im.receiveShadow=true;S.add(im);return im}).filter(Boolean);
  const sF=mkS(()=>0),sH=mkS((x,z)=>s1H(x,z));
- const mossVis=()=>{const on=!!ST1.on;hill.visible=cH.visible=on;flat.visible=cF.visible=!on;if(rmH)rmH.visible=on;if(rmF)rmF.visible=!on;for(const m of sH)m.visible=on;for(const m of sF)m.visible=!on};V21F.push(mossVis);{const _t=st1Tick;st1Tick=function(dt){const r=_t(dt);mossVis();return r}}/* st1 の表示切り替えの後にも掛け直す */}
+ /* 0.21.3 #1：土手のふもと（場内側）に、こぼれた土・小石・落ち葉のかけらをまばらに置き、判定の線のまっすぐさを見せない（高さ0.1未満で当たり判定なし） */
+ const spH=(()=>{let q=91;const r=()=>(q=(q*16807)%2147483647)/2147483647;const L=[];for(let i=0;i<per.length;i+=1){if(r()<.55)continue;const [px,pz,nx,nzv]=per[i];const n=2+Math.floor(r()*4);for(let k=0;k<n;k++){const d=-(.1+Math.pow(r(),1.6)*1.2),tx=-nzv,tz=nx,o=(r()-.5)*1.8,x=px+nx*d+tx*o,z=pz+nzv*d+tz*o;if(SP.some(h=>Math.hypot(h[0]-x,h[1]-z)<3))continue;L.push([x,z,(.1+r()*.28)*(1+d*.4),r()])}}
+  const g=new THREE.SphereGeometry(1,8,4,0,6.2832,0,1.5708);const m=new THREE.MeshLambertMaterial({vertexColors:false});const im=new THREE.InstancedMesh(g,m,L.length),o=new THREE.Object3D(),c=new THREE.Color();
+  L.forEach(([x,z,sc,rv],i)=>{o.position.set(x,s1H(x,z)-.02,z);o.scale.set(sc*(1+rv*.5),sc*(.35+.4*rv),sc*(.7+rv*.5));o.rotation.set(0,rv*6.28,0);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(0x7a5c40).lerp(SO,rv*.7).multiplyScalar(.95+rv*.25))});im.receiveShadow=true;S.add(im);return im})();
+ const mossVis=()=>{const on=!!ST1.on;hill.visible=cH.visible=spH.visible=on;flat.visible=cF.visible=!on;if(rmH)rmH.visible=on;if(rmF)rmF.visible=!on;for(const m of sH)m.visible=on;for(const m of sF)m.visible=!on};V21F.push(mossVis);{const _t=st1Tick;st1Tick=function(dt){const r=_t(dt);mossVis();return r}}/* st1 の表示切り替えの後にも掛け直す */}

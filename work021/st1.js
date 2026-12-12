@@ -266,7 +266,7 @@ function st1PR(){const pm=prMax();if(typeof prNow!=='undefined'&&Math.abs(R.getP
 const S1L={rim:.2,spec:.05,hemi:.34,fill:.06,sun:.62,rimL:.2};
 let S1LK=null;function st1Light(on){if(on){if(!S1LK)S1LK=Object.assign({},LOOKH,{sun:S1L.sun,hemi:S1L.hemi,fill:S1L.fill,rim:S1L.rimL});LOOK=S1LK;RIMU.value=S1L.rim;SPU.value=S1L.spec;hemi.intensity=S1L.hemi;fill.intensity=S1L.fill;sun.intensity=S1L.sun;rim.intensity=S1L.rimL}else{LOOK=LK.on?LOOKH:LOOK0;RIMU.value=LK.on?.55:0;SPU.value=LK.on?.13:0;hemi.intensity=LOOK.hemi;fill.intensity=LOOK.fill;sun.intensity=LOOK.sun;rim.intensity=LOOK.rim}}
 function st1Set(on){on=!!on;if(on&&!ST1.built)st1Build();ST1.on=on;st1Vis(on);st1Light(on);st1PR();st1UI()}
-function st1Stage(si){st1Set(si===0&&!cfg.oldLook&&ST1.want!==false)}
+function st1Stage(si){st1Set(!cfg.oldLook&&ST1.want!==false)}/* 0.21.3：森の床をステージ2〜6にも（見た目だけ。当たり判定はステージごとのまま） */
 /* 画面に映る地面の範囲と、影の範囲にかかるかたまりだけ描く */
 const S1CV=[0,1,2,3].map(()=>new SV3()),S1CW=new SV3();
 function st1Cull(){if(!ST1.on)return;C.updateMatrixWorld();let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b],i)=>{const v=S1CV[i].set(a,b,.5).unproject(C).sub(C.position);const t=v.y<-1e-3?Math.min(60,-C.position.y/v.y):60;const x=C.position.x+v.x*t,z=C.position.z+v.z*t;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)});
