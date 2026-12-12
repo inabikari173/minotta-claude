@@ -13,6 +13,7 @@ const FA={};
  const fin=acc=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(acc.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(acc.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(acc.c,3));g.setIndex(acc.i);g.computeBoundingSphere();g.computeBoundingBox();return g};
  const outl=(g,w)=>{const o=g.clone();o.deleteAttribute('color');const P=o.attributes.position,N=o.attributes.normal;for(let i=0;i<P.count;i++)P.setXYZ(i,P.getX(i)+N.getX(i)*w,P.getY(i)+N.getY(i)*w,P.getZ(i)+N.getZ(i)*w);return o};
  const mt=(p,s,r)=>{const m=new M4();m.compose(new V(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(...(r||[0,0,0]))),new V(...s));return m};
+ FA.add=add;FA.fin=fin;FA.outl=outl;FA.mt=mt;
  const C=h=>new THREE.Color(h);const BODY=C(0x5c5682),BODY2=C(0x4e486c),FOLD=C(0x332d4a),BELLY=C(0x857aa0),DARK=C(0x3a2a3a),LIGHT=C(0xb48ab8),MAW=C(0x2a0f20),LIP=C(0x4c3a5e),TOOTH=C(0xe8e2cc),FANG=C(0xd8cfb6);
  const gS=new THREE.SphereGeometry(1,16,10),gSs=new THREE.SphereGeometry(1,10,7),gT=new THREE.TorusGeometry(1,.16,6,18),gCn=new THREE.ConeGeometry(1,1,6);
  /* 体の上を少し明るく、下を暗く（ステージの光と合わせる） */const shade=(c)=>(v,n)=>c.clone().multiplyScalar(.86+.2*Math.max(0,n.y));
