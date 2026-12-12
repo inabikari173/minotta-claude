@@ -94,7 +94,7 @@
   return g};
  const N_=(g,i)=>g.attributes.normal.getY(i);
  if(SG.length)SG.push(bigRock(1,0),bigRock(2,1),bigRock(3,0));const NSM=5;
- const SL=SG.map(()=>[]),RTS=[],TRK=[];
+ let sd4=9157;const r4=()=>(sd4=(sd4*16807)%2147483647)/2147483647;const SL=SG.map(()=>[]),RTS=[],TRK=[];
  const atS=(s,d,o)=>{const i=Math.round(((s%LT)+LT)%LT/LT*NB)%NB,p=LP[i];const tx=-p[3],tz=p[2];return[p[0]+p[2]*d+tx*o,p[1]+p[3]*d+tz*o,p]};
  const okOut=(x,z,r)=>{const n=near(x,z);return n&&n.d>r+.25&&!SP.some(h=>Math.hypot(h[0]-x,h[1]-z)<r+2.2)};
  const rock=(x,z,s,v)=>{if(!okOut(x,z,s*.95))return false;SL[SG.length>NSM&&s>=.95?NSM+v%3:v%NSM].push([x,z,s,rn()*6.28]);return true};
@@ -109,8 +109,10 @@
     if(rn()<.45){const s2=sz*(.45+rn()*.3);const [x3,z3]=atS(s+(rn()-.5)*sz,d+sz*.9+s2,0);rock(x3,z3,s2,Math.floor(rn()*5))}
     const np=1+Math.floor(rn()*4);for(let m=0;m<np;m++){const ps=.12+rn()*.2,[x4,z4]=atS(s+(rn()-.5)*sz*1.6,ps+.32+rn()*.35,0);rock(x4,z4,ps,Math.floor(rn()*5))}
     s+=sz*(1.1+rn()*.6)}}
-  else if(g.t==='roots'){const L=s1-s0,mid=(s0+s1)/2,nr=2+(rn()<.5?1:0);for(let m=0;m<nr;m++){const r=.26+rn()*.2,half=Math.min(L*.5+.6,4.2)*(.75+rn()*.25),d0=r+.42+m*(r*1.6+.35)+rn()*.25,d1=d0+(rn()-.5)*.6;RTS.push({s:mid+(rn()-.5)*.8,o0:-half,o1:half,r,d0,d1,par:1});
-    const nb=2+Math.floor(rn()*3);for(let b=0;b<nb;b++){const o=(rn()*2-1)*half*.8,r2=.07+rn()*.06,dd=d0+(rn()<.5?-1:1)*(.3+rn()*.5);RTS.push({s:mid+o,o0:0,o1:(rn()-.5)*1.6,r:r2,d0:d0,d1:Math.max(r2+.35,dd+(rn()-.2)*1.2),thin:1})}}}
+  else if(g.t==='roots'){const L=s1-s0,mid=(s0+s1)/2,nr=2+(rn()<.5?1:0);for(let m=0;m<nr;m++){const r=.26+rn()*.2,half=Math.min(L*.5+.6,4.2)*(.75+rn()*.25),d0=r+.42+m*(r*1.6+.35)+rn()*.25,d1=d0+(rn()-.5)*.6;/* 0.21.10：太い根も平行の束にしない（2本目からは半分ほど省き、斜めの向き・長さ・ずれをばらばらに） */const sk=m>0&&r4()<.5;if(!sk){const tl=(r4()-.5)*2.4,hl=half*(.55+r4()*.6),sh=(r4()-.5)*2.2;RTS.push({s:mid+(rn()-.5)*.8+sh,o0:-hl,o1:hl*(.7+r4()*.6),r:r*(.8+r4()*.4),d0:Math.max(r+.4,d0-tl*.5),d1:Math.max(r+.4,d1+tl*.5),par:1,wa:.2+r4()*.6,wf:1.5+r4()*3.5,wp:r4()*6.28})}else rn();
+    const nb=2+Math.floor(rn()*3);for(let b=0;b<nb;b++){const o=(rn()*2-1)*half*.8,r2=.07+rn()*.06,dd=d0+(rn()<.5?-1:1)*(.3+rn()*.5),o1=(rn()-.5)*1.6,d1=Math.max(r2+.35,dd+(rn()-.2)*1.2);
+     /* 0.21.10：細い根は減らして（半分ほど）ばらばらに。長さ・向き・太さ・曲がり方を1本ずつ変え、ときどき遠くまで這う長い根も */
+     if(r4()<.5)continue;const lg=r4()<.25;RTS.push({s:mid+o+(r4()-.5)*1.2,o0:(r4()-.5)*.6,o1:o1*(.6+r4()*1.8)*(lg?1.8:1),r:r2*(.7+r4()*.7),d0:d0+(r4()-.5)*.3,d1:lg?d1+(r4()<.5?-1:1)*(.8+r4()*1.2):d1*(.8+r4()*.4),thin:1,wa:.15+r4()*.75,wf:1.5+r4()*5,wp:r4()*6.28})}}}
   else if(g.t==='soil'){let s=s0+.3;while(s<s1){const c=.14+rn()*.32,[x,z]=atS(s,c+.3+rn()*1.6,(rn()-.5)*.8);if(okOut(x,z,c))CLD.push([x,z,c,rn()*6.28,rn()]);s+=.35+rn()*.55}}
   else if(g.t==='moss'){if(rn()<.5){const [x,z]=atS((s0+s1)/2,1.6+rn(),0);rock(x,z,.5+rn()*.4,0)}}}
  /* 四隅：それぞれ違う物を1つずつ（三角に埋めない・同じ物を並べない） */
@@ -131,13 +133,13 @@
  const cG=(()=>{const g=new THREE.IcosahedronGeometry(1,1),P=g.attributes.position;let q=91;const r=()=>(q=(q*16807)%2147483647)/2147483647;const m=new Map();for(let i=0;i<P.count;i++){const k=P.getX(i).toFixed(3)+P.getY(i).toFixed(3)+P.getZ(i).toFixed(3);if(!m.has(k))m.set(k,.8+r()*.4);const f=m.get(k);P.setXYZ(i,P.getX(i)*f,P.getY(i)*f*.62,P.getZ(i)*f)}g.computeVertexNormals();return g})();
  const mCl=new THREE.MeshLambertMaterial({color:0xffffff});seeThru(mCl);const CLC=[0x6a4a30,0x5a3e28,0x74543a,0x4e3624];
  const mkC=bf=>{if(!CLD.length)return null;const im=new THREE.InstancedMesh(cG,mCl,CLD.length),o=new THREE.Object3D(),c=new THREE.Color();CLD.forEach(([x,z,sz,ry,v],i)=>{let y=1e9;for(let a=0;a<5;a++){const an=a/5*6.283;y=Math.min(y,surfY(x+Math.cos(an)*sz*.8,z+Math.sin(an)*sz*.8,bf))}o.position.set(x,y-sz*.25,z);o.scale.set(sz*(1+v*.4),sz*(.8+v*.4),sz);o.rotation.set((v-.5)*.5,ry,(hs(i,7)-.5)*.5);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(CLC[i%4]))});im.castShadow=true;im.receiveShadow=true;S.add(im);return im};
- EDGE.cnt={rocks:SL.reduce((a,l)=>a+l.length,0),roots:RTS.length,clods:CLD.length};const cF=mkC(()=>0),cH=mkC(hB);if(cF)sF.push(cF);if(cH)sH.push(cH);
+ EDGE.ROCKS=SL.flat();EDGE.cnt={rocks:SL.reduce((a,l)=>a+l.length,0),roots:RTS.length,clods:CLD.length};const cF=mkC(()=>0),cH=mkC(hB);if(cF)sF.push(cF);if(cH)sH.push(cH);
  /* 根：表面の高さに沿わせ、太さの3割ほど土にうめる。両端は土の中へ */
  const rootGeo=bf=>{const P=[],N=[],UV=[],I=[];for(const q of RTS){const pts=[];const L0=Math.abs(q.d0-q.d1)+Math.abs(q.o1-q.o0)*.5;
    /* 0.21.9：根の輪の各点を、その場所の土手の高さに合わせて置く（斜面でも浮かず、片側だけ埋まらない＝土手に這う）。
       外の端は太く、ふもとへ向かって細く。中ほどは太さの4〜5割を土にうめ、両端は土の中へ */
    const rad=t=>q.r*(q.par?(1.3-.75*Math.pow(Math.abs(2*t-1),1.6)):(1.7-1.25*t))*(1+.12*Math.sin(t*17+q.s)+.08*Math.sin(t*41+q.o0));
-   for(let k=0;k<=24;k++){const t=k/24,d=q.d0+(q.d1-q.d0)*t,o=q.o0+(q.o1-q.o0)*t+Math.sin(t*3.3+q.s)*.5;const [x,z]=atS(q.s,d,o);const r=rad(t),sink=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));pts.push([x,z,r,sink])}
+   for(let k=0;k<=24;k++){const t=k/24,d=q.d0+(q.d1-q.d0)*t,o=q.o0+(q.o1-q.o0)*t+Math.sin(t*(q.wf||3.3)+(q.wp??q.s))*(q.wa??.5);const [x,z]=atS(q.s,d,o);const r=rad(t),sink=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));pts.push([x,z,r,sink])}
    const cv=new THREE.CatmullRomCurve3(pts.map(([x,z,r,sk])=>new THREE.Vector3(x,surfY(x,z,bf)+r-sk,z)));const NS=44,RS=9,fr=cv.computeFrenetFrames(NS,false),b0=P.length/3;
    for(let i=0;i<=NS;i++){const t=i/NS,c=cv.getPoint(t),r=rad(t);for(let j=0;j<=RS;j++){const a=j/RS*6.283,nx=fr.normals[i].x*Math.cos(a)+fr.binormals[i].x*Math.sin(a),ny=fr.normals[i].y*Math.cos(a)+fr.binormals[i].y*Math.sin(a),nz3=fr.normals[i].z*Math.cos(a)+fr.binormals[i].z*Math.sin(a);
      const k=1+.1*Math.sin(a*3+t*23+q.s)/* 樹皮のうね */;const vx=c.x+nx*r*k,vz=c.z+nz3*r*k,sk=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));P.push(vx,surfY(vx,vz,bf)+r-sk+ny*r*k*.85,vz);N.push(nx,ny,nz3);UV.push(j/RS*2,t*L0*.9)}}

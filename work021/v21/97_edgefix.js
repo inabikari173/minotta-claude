@@ -3,8 +3,10 @@
    ステージごとの岩・キノコが土手に埋まる位置に出た時は、見た目と当たり判定の両方を外す（通れる範囲は変わらない） */
 {const E=window.__EDGE;if(E){const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0),HID=new Map();
  const inBank=(x,z,m)=>Math.abs(x)<AX+.6&&Math.abs(z)<AZ+.6&&!E.inner(x,z)&&E.sd(x,z)>m;
+ /* 0.21.10：石や岩の上に草・花を生やさない（外周の岩とステージの岩の上にある草・花・落ち葉は隠す。苔は岩の色に入っているのでそのまま） */
+ const onRock=(x,z)=>{for(const r of (E.ROCKS||[]))if(Math.abs(x-r[0])<r[2]&&Math.abs(z-r[1])<r[2]&&Math.hypot(x-r[0],z-r[1])<r[2]*.92)return true;for(const o of OBS)if(o.r&&Math.hypot(x-o.x,z-o.z)<o.r*.85)return true;return false};
  const pass=()=>{S.traverse(o=>{if(!o.isInstancedMesh||E.mine.has(o)||!o.count)return;let ch=0;const a=o.instanceMatrix.array;
-   for(let i=0;i<o.count;i++){const k=i*16,x=a[k+12],z=a[k+14];if(a[k]===0&&a[k+5]===0&&a[k+10]===0)continue;if(inBank(x,z,-.12)){o.setMatrixAt(i,Z);ch=1;let h=HID.get(o);if(!h)HID.set(o,h=0);HID.set(o,h+1)}}if(ch)o.instanceMatrix.needsUpdate=true});
+   for(let i=0;i<o.count;i++){const k=i*16,x=a[k+12],z=a[k+14];if(a[k]===0&&a[k+5]===0&&a[k+10]===0)continue;if(inBank(x,z,-.12)||onRock(x,z)){o.setMatrixAt(i,Z);ch=1;let h=HID.get(o);if(!h)HID.set(o,h=0);HID.set(o,h+1)}}if(ch)o.instanceMatrix.needsUpdate=true});
   /* ステージの障害物 */for(let i=OBS.length-1;i>=0;i--){const o=OBS[i];if(inBank(o.x,o.z,-(o.r||1)*.45)){OBS.splice(i,1);const g=(STX||[]).find(m=>Math.hypot(m.position.x-o.x,m.position.z-o.z)<.8);if(g)g.visible=false}}};
  /* 0.21.7 P1-10：ステージ6（熟れの丘）の岩は、開始地点を囲む等間隔の楕円の列だった（9個）。最終ボス戦の回避スペースが狭く、通れる所が読みにくい。
     4〜5個の大きさの違う岩を、外側へ不ぞろいに散らす（出現穴・ほかの障害物・輪郭から離す）。真ん中は広い戦いの場として空ける */
