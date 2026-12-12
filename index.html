@@ -2096,7 +2096,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.21.8',b:52,date:'2026-12-11'};
+const BUILD={v:'0.21.9',b:53,date:'2026-12-11'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -2582,7 +2582,7 @@ function update(dt){const p=G.p,inp=readInput();G.time+=dt;/* 0.16.5：プレイ
   {/* ホーミングなしでも、近くを通る種は少しだけ敵へ寄る（強化前でも当たりやすく） */let tg=null,td=hom?10+hom*1.5:3.2;for(const e of G.enemies){if(e.hp<=0||b.hs.includes(e))continue;const ex=e.x-b.x,ez=e.z-b.z,d=Math.hypot(ex,ez);if(d<td&&(ex*b.vx+ez*b.vz)>0){td=d;tg=e}}if(tg){const cur=Math.atan2(b.vx,b.vz),want=Math.atan2(tg.x-b.x,tg.z-b.z);let da=want-cur;da=Math.atan2(Math.sin(da),Math.cos(da));if(!hom&&Math.abs(da)>.7)da=0;const tr=(hom?2.6+hom*1.6:1.7)*dt/* 0.16.3：曲がる速さを抑えて急旋回にしない（最大12→7.4rad/秒）。強化前の吸い寄せも弱める（2.2→1.7） */,na=cur+clamp(da,-tr,tr);b.vx=Math.sin(na)*SEED_SPD;b.vz=Math.cos(na)*SEED_SPD;b.m.rotation.y=na}}
   b.x+=b.vx*dt;b.z+=b.vz*dt;b.t-=dt;let hit=null;/* 0.16.1：強化ごとの軌跡（ヘビー＝重い土ぼこり、ホーミング＝曲がった跡が残る水色の粒、マルチ＝若葉色の筋、ピアシング＝白い筋） */if(Math.random()<dt*(b.hl?60:32)){if(b.hv)puff('g',b.x,.55,b.z,0xc09a5a,1,.3,.5+.1*b.hv,.32,1);else if(b.hm)puff('g',b.x,.6,b.z,0x9fe8ff,1,.05,.34,.55,1);else if(b.pc>0)puff('g',b.x,.6,b.z,0xffffff,1,.1,.3,.22,1);else if(b.mu)puff('g',b.x,.6,b.z,0xc8f0a0,1,.1,.3,.22,1)}if(b.hl&&Math.random()<dt*45)puff('g',b.x,.6,b.z,0x9fe8ff,1,.2,.45,.5,1);
   for(const e of G.enemies)if(e.hp>0&&!b.hs.includes(e)&&Math.hypot(e.x-b.x,e.z-b.z)<e.T.r+.35){hit=e;break}
-  if(hit){b.hs.push(hit);se('s_hit',{hv:b.hv,pan:sePan(hit.x)});if(b.el){zapE(hit,ZAP.seed);puff('g',hit.x,.6+hit.T.r*.5,hit.z,Math.random()<.5?0xffffff:0xfff36a,3,2.6,.22,.16,1)/* 着弾の火花 */}knock(hit,b.vx,b.vz,.12+.22*(b.hv||0));if(b.hv)hitStop(.035);G.dn.push({x:hit.x,z:hit.z,v:b.dm,t:0});{const r=RS(),d=Math.min(b.dm,hit.hp);r.dmg+=d;r.hits++;const T=TOT();T.dmg+=d;T.hits++}hit.hp-=b.dm;hit.fl=.08;puff('g',b.x,.6,b.z,0xffe39a,4,3,.45,.22,1);if(b.hv){addFx(hit.x,hit.z,0xc09a5a,1.3+.3*b.hv,.25);puff('n',hit.x,.3,hit.z,0x9a7a4a,6,3.5,.45,.35,1,8)}/* ヘビー：重い当たり */const l=Math.hypot(b.vx,b.vz);if(hit.type!=='tank'&&hit.st==='chase'){hit.x+=b.vx/l*.14;hit.z+=b.vz/l*.14}}
+  if(hit){b.hs.push(hit);se('s_hit',{hv:b.hv,pan:sePan(hit.x)});if(b.el){zapE(hit,ZAP.seed);puff('g',hit.x,.6+hit.T.r*.5,hit.z,Math.random()<.5?0xffffff:0xfff36a,3,2.6,.22,.16,1)/* 着弾の火花 */}knock(hit,b.vx,b.vz,.12+.22*(b.hv||0));if(b.hv&&typeof hvHit==='function')hvHit(hit,b);G.dn.push({x:hit.x,z:hit.z,v:b.dm,t:0});{const r=RS(),d=Math.min(b.dm,hit.hp);r.dmg+=d;r.hits++;const T=TOT();T.dmg+=d;T.hits++}hit.hp-=b.dm;hit.fl=.08;puff('g',b.x,.6,b.z,0xffe39a,4,3,.45,.22,1);if(b.hv){addFx(hit.x,hit.z,0xc09a5a,1.3+.3*b.hv,.25);puff('n',hit.x,.3,hit.z,0x9a7a4a,6,3.5,.45,.35,1,8)}/* ヘビー：重い当たり */const l=Math.hypot(b.vx,b.vz);if(hit.type!=='tank'&&hit.st==='chase'){hit.x+=b.vx/l*.14;hit.z+=b.vz/l*.14}}
   if(hit&&b.pc>0){b.pc--;addFx(hit.x,hit.z,0xffffff,.9,.18);puff('g',hit.x+b.vx*.03,.6,hit.z+b.vz*.03,0xffffff,5,5,.35,.2,1);hit=null}/* 0.16.1：貫通した瞬間に白い抜け */
   if(!hit&&OBS.some(o=>Math.hypot(b.x-o.x,b.z-o.z)<o.r*.8)){/* 岩やキノコのふちをかすめた種は消さない */b.t=0;puff('g',b.x,.6,b.z,0xd8cfb0,3,2,.35,.2,1)}
   if(hit||b.t<=0||Math.abs(b.x)>AX+2||Math.abs(b.z)>AZ+2){rm(b.m);G.seeds.splice(i,1)}else{b.m.position.set(b.x,.6,b.z);if(Math.random()<dt*25)puff('g',b.x,.6,b.z,0xffd27a,1,.3,.3,.18)}}
@@ -2782,13 +2782,13 @@ const HR={H:[],k:[],ug:null};
  for(const b of HBI){b.M=b.M.map(()=>Z0.clone());b.l.forEach((it,i)=>b.im.setMatrixAt(i,Z0));b.im.instanceMatrix.needsUpdate=true}
  for(const m of CKM)if(m&&m.material)m.material.visible=false;for(const c of CGL)if(c&&c.gm)c.gm.visible=false;/* 黒い割れ線の絵は使わない（段差・影・紫の内光で見せる） */
  for(const m of CRM)if(m&&m.material){m.material.opacity=.45;m.material.userData.v21=1}
- const pos=[],col=[],nrm=[],aH=[],aI=[],idx=[],ranges=[];const C=new THREE.Color();
+ const CRD=new THREE.Color(0x1a0a1e),pos=[],col=[],nrm=[],aH=[],aI=[],idx=[],ranges=[];const C=new THREE.Color();
  const push=(v,c,h,inn)=>{pos.push(v.x,v.y,v.z);col.push(c.r,c.g,c.b);aH.push(h);aI.push(inn);return pos.length/3-1};
  const soilTop=new THREE.Color(0x6b4a2e),soilDk=new THREE.Color(0x4a3220),layA=new THREE.Color(0x7a5636),layB=new THREE.Color(0x3a2618),inner=new THREE.Color(0x24140e),crumb=new THREE.Color(0x5c3e26),gnd=new THREE.Color(0x6e5038);
  const M4=new THREE.Matrix4(),O=new THREE.Object3D();
  SP.forEach(([hx,hz],hi)=>{const i0=idx.length,R=hr(hi*7.31+2.2),sd=hi*1.7+.3,rot=hi*2.1;O.position.set(hx,0,hz);O.rotation.set(-Math.PI/2,0,rot);O.updateMatrix();M4.copy(O.matrix);
   const k0=a=>1.05*(1+.22*Math.sin(a*3+sd)+.12*Math.sin(a*5+sd*2.3)+.08*Math.sin(a*2-sd));/* 穴の外側の輪郭と同じ形 */
-  const nb=3+Math.floor(R()*2),bigA=[],cr=[];for(let k=0;k<nb;k++)bigA.push(R()*PI2);const nc=4+Math.floor(R()*3);for(let k=0;k<nc;k++)cr.push(R()*PI2);
+  const nb=3+Math.floor(R()*2),bigA=[],cr=[];/* 0.21.9：ひびと土塊は穴のまわりに均等に（ゆらぎは間隔の半分まで）＝片側に寄らない */const b0=R()*PI2;for(let k=0;k<nb;k++)bigA.push(b0+(k+(R()-.5)*.45)*PI2/nb);const nc=4+Math.floor(R()*3),c0=R()*PI2;for(let k=0;k<nc;k++)cr.push(c0+(k+(R()-.5)*.5)*PI2/nc);
   const ad=(a,b)=>{let d=Math.abs(a-b)%PI2;return d>Math.PI?PI2-d:d};
   const Hf=a=>{let h=.15+.07*Math.sin(a*4+sd*1.3)+.05*Math.sin(a*9+sd*.7)+.03*Math.sin(a*17+sd);for(const b of bigA)h+=.42*Math.max(0,1-ad(a,b)/.75)**1.6;for(const c of cr)h*=1-.9*Math.max(0,1-ad(a,c)/.13);return Math.max(.015,h)};
   const Wf=a=>.75+.35*Math.sin(a*2+sd)+(bigA.some(b=>ad(a,b)<.6)?.35:0);
@@ -2817,8 +2817,9 @@ const HR={H:[],k:[],ug:null};
   /* 大きく割れた方向：縁の切れ目から外へ伸びる浅い溝（奥は紫の内光） */
   cr.forEach(c=>{const L=1.1+R()*1.1,r0=k0(c)*.9+.05,steps=7,base=pos.length/3;for(let s=0;s<=steps;s++){const t=s/steps,r=r0+t*L,w=.11*(1-t*.75),a=c+Math.sin(t*5+hi)*.04;
     const px=Math.cos(a)*r,py=Math.sin(a)*r*.85,nx=-Math.sin(a),ny=Math.cos(a)*.85;
-    [[-w*1.9,.035*(1-t)],[-w,.004],[w,.004],[w*1.9,.035*(1-t)]].forEach(([o,y],q)=>{push(new THREE.Vector3(px+nx*o,py+ny*o,y+.006).applyMatrix4(M4),q===1||q===2?inner:soilDk,hi,q===1||q===2?1.5*(1-t*.6):.25)})}
-   for(let s=0;s<steps;s++)for(let q=0;q<3;q++){const a=base+s*4+q,b=a+1,c2=a+4,d=a+5;idx.push(a,c2,b,b,c2,d)}});
+    /* 0.21.9：ひびに深さ。両側のふちを盛り上げ、内側の壁は下へ向かって暗く、いちばん奥の細い筋だけ紫に光る（V字の谷に見える） */
+    const lip=.075*(1-t*.55),wl=w*1.25;[[-wl*1.9,.008,0,.1],[-wl,lip,1,.25],[-wl*.38,.022,2,.35],[0,.003,3,1.7*(1-t*.6)],[wl*.38,.022,2,.35],[wl,lip,1,.25],[wl*1.9,.008,0,.1]].forEach(([o,y,k,gi])=>{push(new THREE.Vector3(px+nx*o,py+ny*o,y+.006).applyMatrix4(M4),k===3?inner:k===2?CRD:k===1?soilDk:soilDk,hi,gi)})}
+   for(let s=0;s<steps;s++)for(let q=0;q<6;q++){const a=base+s*7+q,b=a+1,c2=a+7,d=a+8;idx.push(a,c2,b,b,c2,d)}});
   ranges[hi]=[i0,idx.length]});
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('aH',new THREE.Float32BufferAttribute(aH,1));g.setAttribute('aI',new THREE.Float32BufferAttribute(aI,1));
  HR.all=idx;HR.ranges=ranges;g.setIndex(idx.slice());g.computeVertexNormals();
@@ -2827,7 +2828,8 @@ const HR={H:[],k:[],ug:null};
  mat.onBeforeCompile=sh=>{sh.uniforms.uK=uK;sh.uniforms.uT=uT;sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>\nattribute float aH;attribute float aI;uniform float uK[${SP.length}];varying float vGl;`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvGl=aI*uK[int(aH+.5)];`);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGl;uniform float uT;').replace('vec3 outgoingLight = ','totalEmissiveRadiance+=vec3(.46,.1,.6)*vGl*(.8+.2*sin(uT*2.2));vec3 outgoingLight = ')};
  const mesh=new THREE.Mesh(g,mat);mesh.receiveShadow=true;mesh.castShadow=false;S.add(mesh);HR.mesh=mesh;
- /* 闇のオーラ：穴ごとの円盤（1回の描画）。内側から漏れる黒紫、地面に沿う影のゆらぎ、周りの土へ弱い紫 */
+ /* 0.21.9：穴の上へあふれるオーラを追加（下の HR.plume）。
+   闇のオーラ：穴ごとの円盤（1回の描画）。内側から漏れる黒紫、地面に沿う影のゆらぎ、周りの土へ弱い紫 */
  const ap=[],aa=[],ah=[],ai=[];SP.forEach(([x,z],hi)=>{const s=2.9,b=ap.length/3;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v])=>{ap.push(x+u*s,.03,z+v*s);aa.push(u,v);ah.push(hi)});ai.push(b,b+2,b+1,b,b+3,b+2)});
  const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute(ap,3));ag.setAttribute('uv2',new THREE.Float32BufferAttribute(aa,2));ag.setAttribute('aH',new THREE.Float32BufferAttribute(ah,1));ag.setIndex(ai);
  const am=new THREE.ShaderMaterial({uniforms:{uK,uT},transparent:true,depthWrite:false,vertexShader:`attribute vec2 uv2;attribute float aH;uniform float uK[${SP.length}];varying vec2 vU;varying float vK;varying float vS;void main(){vU=uv2;vK=uK[int(aH+.5)];vS=aH*1.37;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -2841,6 +2843,19 @@ const HR={H:[],k:[],ug:null};
    float aDark=inner*.3+halo*.2*(.55+.45*fl);float fillA=smoothstep(.5,.15,rr)*(.75+.2*fl);float aPur=halo*smoothstep(.75,.38,rr)*(.35+.65*fl);
    vec3 c=mix(dark,pur,clamp(aPur*1.4,0.,.7));vec3 fillC=mix(vec3(.13,.02,.2),vec3(.36,.08,.5),fl*smoothstep(.5,.0,rr));float a=clamp((aDark+aPur*.3)*vK,0.,.5);float fa=clamp(fillA*min(1.,vK*1.8),0.,.85);c=mix(c,fillC,fa/(fa+a+1e-4));gl_FragColor=vec4(c,max(a,fa));}`});
  const amesh=new THREE.Mesh(ag,am);amesh.renderOrder=3;amesh.frustumCulled=false;S.add(amesh);HR.aura=amesh;
+ /* 0.21.9：穴からあふれて立ちのぼるオーラ。穴ごとに上へ広がる筒（1回の描画）。下から上へ流れる煙のような濃い紫で、上ほど薄く消える。光らせず、地面の暗さになじませる */
+ {const pp=[],pu=[],ph=[],pi=[],NA=20,NH=6;SP.forEach(([x,z],hi)=>{const b=pp.length/3;for(let j=0;j<=NH;j++){const t=j/NH,r=.85+.55*t*t,y=.05+2.3*t;for(let a=0;a<=NA;a++){const an=a/NA*6.283;pp.push(x+Math.cos(an)*r,y,z+Math.sin(an)*r);pu.push(a/NA,t);ph.push(hi)}}
+   for(let j=0;j<NH;j++)for(let a=0;a<NA;a++){const q=b+j*(NA+1)+a,w=q+NA+1;pi.push(q,w,q+1,w,w+1,q+1)}});
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));pg.setAttribute('uv2',new THREE.Float32BufferAttribute(pu,2));pg.setAttribute('aH',new THREE.Float32BufferAttribute(ph,1));pg.setIndex(pi);
+  const pm=new THREE.ShaderMaterial({uniforms:{uK,uT},transparent:true,depthWrite:false,side:THREE.DoubleSide,
+   vertexShader:`attribute vec2 uv2;attribute float aH;uniform float uK[${SP.length}];varying vec2 vU;varying float vK;varying float vS;varying float vF;void main(){vU=uv2;vK=uK[int(aH+.5)];vS=aH*2.31;vec4 mv=modelViewMatrix*vec4(position,1.);float an=uv2.x*6.2832;vec3 nw=normalize(normalMatrix*vec3(cos(an),0.,sin(an)));vF=abs(dot(nw,normalize(-mv.xyz)));gl_Position=projectionMatrix*mv;}`,
+   fragmentShader:`uniform float uT;varying vec2 vU;varying float vK;varying float vS;varying float vF;
+   float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=fract(sin(dot(i,vec2(12.9,78.2)))*43758.5),b=fract(sin(dot(i+vec2(1,0),vec2(12.9,78.2)))*43758.5),c=fract(sin(dot(i+vec2(0,1),vec2(12.9,78.2)))*43758.5),d=fract(sin(dot(i+vec2(1,1),vec2(12.9,78.2)))*43758.5);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+   void main(){if(vK<.003)discard;float t=vU.y;float u=vU.x*6.;
+    float w=n2(vec2(u+vS+sin(t*3.+uT*.7)*.4,t*2.6-uT*.9))*.65+n2(vec2(u*2.1-vS,t*5.-uT*1.5))*.35;
+    float a=smoothstep(.38,.78,w)*smoothstep(0.,.08,t)*pow(1.-t,1.6)*.55*min(1.,vK*1.5)*smoothstep(.05,.55,vF);if(a<.01)discard;
+    vec3 c=mix(vec3(.1,.02,.15),vec3(.34,.08,.46),smoothstep(.55,.9,w)*(1.-t*.6));gl_FragColor=vec4(c,a);}`});
+  const pmesh=new THREE.Mesh(pg,pm);pmesh.renderOrder=4;pmesh.frustumCulled=false;S.add(pmesh);HR.plume=pmesh}
  const _sh=showHoles;showHoles=function(set){_sh(set);const ix=[];set.forEach(i=>{const r=HR.ranges[i];if(r)for(let q=r[0];q<r[1];q++)ix.push(HR.all[q])});HR.mesh.geometry.setIndex(ix);for(let i=0;i<SP.length;i++)if(!set.has(i)){uK.value[i]=0;HR.k[i]=0}};
  /* 強さ：有効な穴は常に基礎の強さ。出現直前・出現中（HG.k）は明るさ・広がり・脈動を強め、出たあとは基礎へ戻る。役目を終えた穴（HG.sp）は消える */
  V21F.push(dt=>{uT.value+=dt;const t=uT.value,on=G&&(state==='play'||state==='paused'||state==='levelup'||state==='cutin'||state==='resuming'||state==='down');
@@ -3001,10 +3016,23 @@ var MU2={};
  const surfY=(x,z,bf)=>{const n=near(x,z);return (bf||hB)(x,z)+.015+(n?bankY(x,z,n):0)};EDGE.surfY=surfY;
  /* 6) くびれの上の大きな物：岩の山・太い根・幹。どれも判定の線より外（d が半径より大きい所） */
  const SG=typeof s1Peb==='function'?[s1Peb(2,31,{chip:true,moss:1}),s1Peb(1,32,{ang:true,chip:true}),s1Peb(2,33,{flat:true,chip:true,moss:1}),s1Peb(1,34,{ang:true,flat:true}),s1Peb(2,35,{moss:1})]:[];
+ /* 0.21.9：外周の大岩は専用の形。分割を細かくし（輪郭がなめらか）、大小の凹凸と平らに割れた面を重ねてゴツゴツさせる。3種類 */
+ const bigRock=(seed,tall)=>{let q=seed*48271+11;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,5),P=g.attributes.position,cache={};
+  const cuts=[];for(let k=0;k<15;k++){const n=new THREE.Vector3(R()-.5,(R()-.25)*1.2,R()-.5).normalize();cuts.push([n,.56+R()*.2])}
+  const ph=[...Array(9)].map(()=>R()*9),sy=tall?.78+R()*.12:.6+R()*.12,sz=.78+R()*.2;
+  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(4)+','+y.toFixed(4)+','+z.toFixed(4);let v=cache[key];if(!v){
+   let r=1+.09*Math.sin(x*2.1+ph[0])*Math.cos(z*1.8+ph[1])+.05*Math.sin(y*4.3+x*3.1+ph[2])+.035*Math.sin(x*7.3+z*6.1+ph[3])*Math.cos(y*6.7+ph[4])+.018*Math.sin(x*13+y*11+z*12+ph[5]);
+   let px=x*r,py=y*r,pz=z*r;for(const [n,c] of cuts){const d=px*n.x+py*n.y+pz*n.z;if(d>c){const e=(d-c)*.97;px-=n.x*e;py-=n.y*e;pz-=n.z*e}}
+   py*=sy;pz*=sz;if(py<-sy*.4)py=-sy*.4+(py+sy*.4)*.3;v=cache[key]=[px,py,pz]}P.setXYZ(i,v[0],v[1],v[2])}
+  g.computeVertexNormals();{const N=g.attributes.normal,acc={},kf=i=>P.getX(i).toFixed(4)+','+P.getY(i).toFixed(4)+','+P.getZ(i).toFixed(4);for(let i=0;i<P.count;i++){const k=kf(i),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=N.getX(i);a[1]+=N.getY(i);a[2]+=N.getZ(i)}for(let i=0;i<P.count;i++){const a=acc[kf(i)],l=Math.hypot(...a)||1;N.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}}
+  {const c=[],wet=new THREE.Color(0x5a4c3e),moss=new THREE.Color(0x667d40),w=new THREE.Color(),ax=new THREE.Vector3(R()-.5,1.4,R()-.5).normalize(),band=7+R()*6;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),ny=N_(g,i);const t=(x*ax.x+y*ax.y+z*ax.z)*band;const st=.9+.07*Math.sin(t)+.05*Math.sin(t*2.7+1.3);w.setRGB(1,1,1).multiplyScalar(st*(.8+.24*Math.min(1,Math.max(0,(y+sy*.3)/(sy*.9)))));const wk=Math.min(1,Math.max(0,(-y+sy*.05)/(sy*.4)));w.lerp(wet,wk*.55);if(ny>.55&&Math.sin(x*5+z*4)>.2)w.lerp(moss,.45*(ny-.55)/.45);c.push(w.r,w.g,w.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3))}
+  return g};
+ const N_=(g,i)=>g.attributes.normal.getY(i);
+ if(SG.length)SG.push(bigRock(1,0),bigRock(2,1),bigRock(3,0));const NSM=5;
  const SL=SG.map(()=>[]),RTS=[],TRK=[];
  const atS=(s,d,o)=>{const i=Math.round(((s%LT)+LT)%LT/LT*NB)%NB,p=LP[i];const tx=-p[3],tz=p[2];return[p[0]+p[2]*d+tx*o,p[1]+p[3]*d+tz*o,p]};
  const okOut=(x,z,r)=>{const n=near(x,z);return n&&n.d>r+.25&&!SP.some(h=>Math.hypot(h[0]-x,h[1]-z)<r+2.2)};
- const rock=(x,z,s,v)=>{if(!okOut(x,z,s*.95))return false;SL[v%SG.length].push([x,z,s,rn()*6.28]);return true};
+ const rock=(x,z,s,v)=>{if(!okOut(x,z,s*.95))return false;SL[SG.length>NSM&&s>=.95?NSM+v%3:v%NSM].push([x,z,s,rn()*6.28]);return true};
  PN.forEach((q,k)=>{if(q.A<1.6)return;const [cx,cz,p]=atS(q.s,0,0),front=p[3]>.7,back=p[3]<-.7;const kind=(k*7+Math.floor(rn()*3))%4;
   if(kind===0||kind===3){/* 岩の山：大きい石を中心に、大中小を寄せる */const n=3+Math.floor(rn()*3);for(let m=0;m<n;m++){const s=(m?.45+rn()*.6:1+rn()*.7)*(front?.75:1);const d=s+.4+rn()*(q.A*.6+1.2),o=(rn()-.5)*q.W*1.2;const [x,z]=atS(q.s,d,o);rock(x,z,s,Math.floor(rn()*5))}}
   if(kind===1||kind===3){/* 太い根：土手の上から斜面を這い下り、ふもとの手前で土にもぐる */const nr=1+(rn()<.25?1:0);for(let m=0;m<nr;m++){const o0=(rn()-.5)*q.W*1.4,o1=o0+(rn()-.5)*3,r=(front?.22:.3)+rn()*.18;RTS.push({s:q.s,o0,o1,r,d0:q.A+3.6,d1:.35+r})}}
@@ -3012,7 +3040,7 @@ var MU2={};
  /* 0.21.8 #4：区間ごとの自然物。大岩の区間は大岩を並べて壁にし（高さ・大きさ・間隔をばらばらに）、ふもとに小石の群れ。根の区間は太い根を線に沿って這わせ、細い根を枝分かれさせる。崩れた土の区間は土塊 */
  const CLD=[];
  for(const g of EDGE.SEGS){const n=g.i1-g.i0;if(n<4)continue;const s0=base[g.i0][4],s1=base[Math.min(NB-1,g.i1-1)][4];
-  if(g.t==='boulders'){let s=s0+.4+rn()*.4;while(s<s1-.3){const big=rn()<.7,sz=big?1.25+rn()*1.05:.6+rn()*.4;const d=sz*.97+.3+rn()*.25;const [x,z]=atS(s,d,0);if(!rock(x,z,sz,Math.floor(rn()*5))){const [x2,z2]=atS(s,d+.5,0);rock(x2,z2,sz*.85,Math.floor(rn()*5))}
+  if(g.t==='boulders'){let s=s0+.4+rn()*.4;while(s<s1-.3){const big=rn()<.7,sz=big?1.6+rn()*1.25:.7+rn()*.45;const d=sz*.97+.3+rn()*.25;const [x,z]=atS(s,d,0);if(!rock(x,z,sz,Math.floor(rn()*5))){const [x2,z2]=atS(s,d+.5,0);rock(x2,z2,sz*.85,Math.floor(rn()*5))}
     if(rn()<.45){const s2=sz*(.45+rn()*.3);const [x3,z3]=atS(s+(rn()-.5)*sz,d+sz*.9+s2,0);rock(x3,z3,s2,Math.floor(rn()*5))}
     const np=1+Math.floor(rn()*4);for(let m=0;m<np;m++){const ps=.12+rn()*.2,[x4,z4]=atS(s+(rn()-.5)*sz*1.6,ps+.32+rn()*.35,0);rock(x4,z4,ps,Math.floor(rn()*5))}
     s+=sz*(1.1+rn()*.6)}}
@@ -3041,15 +3069,16 @@ var MU2={};
  EDGE.cnt={rocks:SL.reduce((a,l)=>a+l.length,0),roots:RTS.length,clods:CLD.length};const cF=mkC(()=>0),cH=mkC(hB);if(cF)sF.push(cF);if(cH)sH.push(cH);
  /* 根：表面の高さに沿わせ、太さの3割ほど土にうめる。両端は土の中へ */
  const rootGeo=bf=>{const P=[],N=[],UV=[],I=[];for(const q of RTS){const pts=[];const L0=Math.abs(q.d0-q.d1)+Math.abs(q.o1-q.o0)*.5;
-   /* 外の端は太く、ふもとへ向かって細く。中ほどは太さの4〜5割を土にうめ、両端は土の中へ */
+   /* 0.21.9：根の輪の各点を、その場所の土手の高さに合わせて置く（斜面でも浮かず、片側だけ埋まらない＝土手に這う）。
+      外の端は太く、ふもとへ向かって細く。中ほどは太さの4〜5割を土にうめ、両端は土の中へ */
    const rad=t=>q.r*(q.par?(1.3-.75*Math.pow(Math.abs(2*t-1),1.6)):(1.7-1.25*t))*(1+.12*Math.sin(t*17+q.s)+.08*Math.sin(t*41+q.o0));
-   for(let k=0;k<=12;k++){const t=k/12,d=q.d0+(q.d1-q.d0)*t,o=q.o0+(q.o1-q.o0)*t+Math.sin(t*3.3+q.s)*.5;const [x,z]=atS(q.s,d,o);const r=rad(t),sink=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));pts.push([x,z,r,sink])}
-   const cv=new THREE.CatmullRomCurve3(pts.map(([x,z,r,sk])=>new THREE.Vector3(x,surfY(x,z,bf)+r-sk,z)));const NS=30,RS=9,fr=cv.computeFrenetFrames(NS,false),b0=P.length/3;
+   for(let k=0;k<=24;k++){const t=k/24,d=q.d0+(q.d1-q.d0)*t,o=q.o0+(q.o1-q.o0)*t+Math.sin(t*3.3+q.s)*.5;const [x,z]=atS(q.s,d,o);const r=rad(t),sink=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));pts.push([x,z,r,sink])}
+   const cv=new THREE.CatmullRomCurve3(pts.map(([x,z,r,sk])=>new THREE.Vector3(x,surfY(x,z,bf)+r-sk,z)));const NS=44,RS=9,fr=cv.computeFrenetFrames(NS,false),b0=P.length/3;
    for(let i=0;i<=NS;i++){const t=i/NS,c=cv.getPoint(t),r=rad(t);for(let j=0;j<=RS;j++){const a=j/RS*6.283,nx=fr.normals[i].x*Math.cos(a)+fr.binormals[i].x*Math.sin(a),ny=fr.normals[i].y*Math.cos(a)+fr.binormals[i].y*Math.sin(a),nz3=fr.normals[i].z*Math.cos(a)+fr.binormals[i].z*Math.sin(a);
-     const k=1+.1*Math.sin(a*3+t*23+q.s)/* 樹皮のうね */;P.push(c.x+nx*r*k,c.y+ny*r*k,c.z+nz3*r*k);N.push(nx,ny,nz3);UV.push(j/RS*2,t*L0*.9)}}
+     const k=1+.1*Math.sin(a*3+t*23+q.s)/* 樹皮のうね */;const vx=c.x+nx*r*k,vz=c.z+nz3*r*k,sk=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));P.push(vx,surfY(vx,vz,bf)+r-sk+ny*r*k*.85,vz);N.push(nx,ny,nz3);UV.push(j/RS*2,t*L0*.9)}}
    for(let i=0;i<NS;i++)for(let j=0;j<RS;j++){const a=b0+i*(RS+1)+j,b=a+RS+1;I.push(a,b,a+1,b,b+1,a+1)}}
   if(!I.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();return g};
- const mR=seeThru(TMt(0x6a4a30,texBark,.04));const rF=rootGeo(()=>0),rH=rootGeo(hB);const rmF=rF&&new THREE.Mesh(rF,mR),rmH=rH&&new THREE.Mesh(rH,mR);[rmF,rmH].forEach(m=>{if(m){m.castShadow=true;m.receiveShadow=true;S.add(m)}});
+ const mR=seeThru(TMt(0x6a4a30,texBark,.04));const rF=rootGeo(()=>0),rH=rootGeo(hB);const rmF=rF&&new THREE.Mesh(rF,mR),rmH=rH&&new THREE.Mesh(rH,mR);/* 0.21.9：土手に這わせたので、根の影は落とさない（斜面に帯状の黒い影が出ていた） */[rmF,rmH].forEach(m=>{if(m){m.castShadow=false;m.receiveShadow=true;S.add(m)}});
  /* 幹：根元の張り出しのある太い幹を、土手の上に少しうめて立てる */
  const mTk=seeThru(TMt(0x6e4c30,texBark,.05));const tkG=[],tkH=[];for(const [x,z,r,ry] of TRK){for(const [arr,bf] of[[tkG,()=>0],[tkH,hB]]){const m=new THREE.Mesh(geoTrunk,mTk);const h=9;let y=1e9;for(let a=0;a<8;a++){const an=a/8*6.283;y=Math.min(y,surfY(x+Math.cos(an)*r*1.4,z+Math.sin(an)*r*1.4,bf))}
    m.scale.set(r,h,r);m.position.set(x,y+h/2-.35,z);m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;S.add(m);arr.push(m)}}
@@ -3419,15 +3448,16 @@ V21F.push(dt=>{dt=Math.min(dt||0,.05);HF.hs.clear();HF._fid=(HF._fid||0)+1;if(!G
   const b=e.m&&e.m.children[0];if(!b)continue;
   if(e._hr){const h=e._hr;h.t+=dt;const k=h.t/.16;if(k>=1){e._hr=null;HF.tmp(b,null)}else{const w=Math.sin(k*Math.PI);HF.tmp(b,o=>{o.scale.set(o.scale.x*(1+.1*w),o.scale.y*(1-.14*w),o.scale.z*(1+.1*w));const lx=-h.dz,lz=h.dx;/* 主人公と反対へのけぞる（体の向きに合わせて回す） */const ry=e.m.rotation.y,fx=Math.sin(ry),fz=Math.cos(ry);const back=-(h.dx*fx+h.dz*fz),side=(h.dx*Math.cos(ry)-h.dz*Math.sin(ry));o.rotation.x+= -back*.2*w;o.rotation.z+=side*.16*w})}}
   else if(HF.hs.has(b))HF.tmp(b,null)}
- /* 2) 0.21.8 撃破：最後の一撃で体が反応 → 大きさを保ったまま輪郭から崩れ → 紫の微粒子になって散り → 空気に溶ける。通常敵は短く、ボスは重く */
+ /* 2) 0.21.9：体力が0になったら弾けるように短く消す（通常 約0.24秒・ボス 約1.2秒）。紫の粒は外へ勢いよく散ってすぐ溶ける。
+    0.21.8 撃破：最後の一撃で体が反応 → 大きさを保ったまま輪郭から崩れ → 紫の微粒子になって散り → 空気に溶ける。通常敵は短く、ボスは重く */
  for(let i=HF.dying.length-1;i>=0;i--){const d=HF.dying[i],e=d.e;d.t+=dt;const k=Math.min(1,d.t/d.L),b=d.b;
   /* 反応：一瞬ふくらんで震える（ボスは長く重く、少し沈む） */const rk=Math.min(1,d.t/d.R),w=Math.sin(rk*Math.PI)*(1-rk*.3);
   b.scale.set(d.s0.x*(1+.07*w),d.s0.y*(1+.05*w-(d.boss?.05*k:0)),d.s0.z*(1+.07*w));b.position.y=d.y0-(d.boss?.35*k*k:.04*k);
   e.m.rotation.y=d.ry+Math.sin(d.t*(d.boss?22:46))*(d.boss?.025:.05)*(1-k);if(d.boss){e.m.rotation.z=Math.sin(d.t*9)*.03*(1-k)+.06*k*k}
-  /* 崩れ：反応のあとで進む（輪郭のふちが紫に光りながら欠ける） */const dk=Math.max(0,(d.t-d.R*.6)/(d.L-d.R*.6));const dis=Math.min(1.02,Math.pow(dk,d.boss?1.25:.9)*1.02);for(const u of d.U){u.uDis.value=dis;u.uTn.value=Math.min(1,rk*.6+dk*.8)}
+  /* 崩れ：反応のあとで進む（輪郭のふちが紫に光りながら欠ける） */const dk=Math.max(0,(d.t-d.R*.6)/(d.L-d.R*.6));const dis=Math.min(1.02,Math.pow(dk,d.boss?1.1:.6)*1.02);for(const u of d.U){u.uDis.value=dis;u.uTn.value=Math.min(1,rk*.6+dk*.8)}
   /* 微粒子：崩れた量に合わせて体の表面から出る。ふわっと上へ、ゆっくり溶けて消える */
-  const want=Math.floor(dis*d.NP);while(d.ne<want&&d.SP.length){const q=d.SP[(d.ne*7)%d.SP.length];d.ne++;const a=Math.random()*6.283,sp=d.boss?.7:1.1;
-   HF.emit(q[0]+(Math.random()-.5)*.1,q[1],q[2]+(Math.random()-.5)*.1,Math.cos(a)*sp*Math.random(),(d.boss?.5:.8)+Math.random()*.9,Math.sin(a)*sp*Math.random(),(d.boss?1.1:.6)+Math.random()*(d.boss?.9:.5),(d.boss?.42:.3)+Math.random()*.2,Math.random()<.35?[.85,.45,1]:[.48,.16,.62],-(.3+Math.random()*.5))}
+  const want=Math.floor(dis*d.NP);while(d.ne<want&&d.SP.length){const q=d.SP[(d.ne*7)%d.SP.length];d.ne++;const a=Math.random()*6.283,sp=d.boss?1.3:2.6;
+   HF.emit(q[0]+(Math.random()-.5)*.1,q[1],q[2]+(Math.random()-.5)*.1,Math.cos(a)*sp*Math.random(),(d.boss?.6:1.1)+Math.random()*1.1,Math.sin(a)*sp*Math.random(),(d.boss?.8:.38)+Math.random()*(d.boss?.6:.3),(d.boss?.42:.3)+Math.random()*.2,Math.random()<.35?[.85,.45,1]:[.48,.16,.62],-(.3+Math.random()*.5))}
   if(d.t>=d.L){HF.dying.splice(i,1);if(d.B&&--d.B.ref<=0){for(const m of d.B.Ms)try{m.dispose()}catch(x){}if(HF._bt===d.B)HF._bt=null}try{HF.kill(e)}catch(x){}}}
  /* 3) 粒子の更新 */
  for(let i=0;i<HF.N;i++){if(pool.life[i]<=0){if(pool.Sz[i]){pool.Sz[i]=0;pool.P[i*3+1]=-99}continue}pool.life[i]-=dt;const u=Math.max(0,pool.life[i]/pool.max[i]);pool.v[i*3+1]-=pool.grav[i]*dt;
@@ -3448,7 +3478,7 @@ HF.disMat=(m,ns,U)=>{const c=m.clone();const prev=m.onBeforeCompile,pk=m.customP
   sh.fragmentShader=HF.DIS+sh.fragmentShader.replace(/}\s*$/,'{float n=dn(vWD*uNs)*.72+dn(vWD*uNs*3.1)*.28;if(n<uDis)discard;float ed=smoothstep(uDis+.09,uDis,n)*step(.001,uDis);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.30,.10,.36),uTn*.55);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.82,.42,1.0),ed);}\n}')};
  c.customProgramCacheKey=()=>(pk?pk.call(m):'')+'|dis';return c};
 HF.mkDie=(e,b)=>{const boss=e.type==='boss',r=(e.T&&e.T.r)||.5;const many=HF.dying.length>18;
- const d={e,t:0,b,s0:b.scale.clone(),y0:b.position.y,ry:e.m.rotation.y,boss,L:boss?2.2:(many?.42:.55),R:boss?.55:.1,U:[],Ms:[],SP:[],ne:0,NP:boss?150:(many?6:Math.round(10+r*10))};
+ const d={e,t:0,b,s0:b.scale.clone(),y0:b.position.y,ry:e.m.rotation.y,boss,L:boss?1.2:(many?.2:.24),R:boss?.3:.05,U:[],Ms:[],SP:[],ne:0,NP:boss?150:(many?7:Math.round(14+r*12))};
  const ns=Math.max(1.4,4.2/Math.max(.4,r));/* 同じ瞬間に倒れた敵は崩れの材質を共有（大量撃破でも材質を増やさない） */const bk=(HF._fid||0)+(boss?'b':many?'m':'n');let B=HF._bt&&HF._bt.k===bk?HF._bt:null;if(!B){B=HF._bt={k:bk,mm:new Map(),U:[],Ms:[],ref:0}}B.ref++;d.B=B;d.U=B.U;d.Ms=B.Ms;const mm=B.mm;e.m.updateMatrixWorld(true);const v=new THREE.Vector3();
  e.m.traverse(o=>{if(o.isSprite||o.isPoints){o.visible=false;return}if(!o.isMesh||!o.material||Array.isArray(o.material))return;if(o.material.isShaderMaterial){o.visible=false;return}
   let c=mm.get(o.material);if(!c){if(B.mm.size&&[...B.mm.values()].includes(o.material)){c=o.material}else{c=HF.disMat(o.material,ns,d.U);mm.set(o.material,c);d.Ms.push(c)}}o.material=c;
@@ -3476,7 +3506,8 @@ window.__R=R;
    深度判定を有効にし、透明物の中で先に描く。地面とのちらつきはポリゴンオフセットで防ぐ。岩や葉の裏に隠れた時は従来の影絵（xr）が位置を示す */
 if(PM.fr){const m=PM.fr.material;m.depthTest=true;m.depthWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2;m.needsUpdate=true;PM.fr.renderOrder=-1}
 
-/* 0.21.8：主人公の形態が変わる瞬間をはっきり見せる（約0.9秒）。
+/* 0.21.9：実を選んでベビーフルッツになる時（ステージクリアの画面中）は、次のステージが始まった瞬間に変身演出を出してから紹介カットインへ。
+   0.21.8：主人公の形態が変わる瞬間をはっきり見せる（約0.9秒）。
    光の柱が立ち、主人公がまぶしく光ってぎゅっと縮み → ぽんと伸びて新しい形に。足元に輪が2回広がり、光の粒がらせんに昇る。
    そのあとで新しい形の紹介カットインを出す。数値・判定は変えない */
 const EVO={t:-1,col:0xffffff,last:0};
@@ -3488,11 +3519,11 @@ const EVO={t:-1,col:0xffffff,last:0};
  const COL=[0xc8f08a,0xc8f08a,0xffb6e6,0xfff36a];
  EVO.go=n=>{const p=G.p;EVO.t=0;EVO.n=n;EVO.col=COL[n]||0xffffff;pm.color.setHex(EVO.col);fm.color.setHex(0xffffff);EVO.ring2=0;G._evoT=performance.now();
   try{se('level')}catch(x){}addFx(p.x,p.z,EVO.col,3.2,.5)};
- const _sg=setGrowth;setGrowth=function(n,old){const prev=EVO.last;const r=_sg.apply(this,arguments);if(!old){EVO.last=n;if(G&&state==='play'&&n>prev&&!window.__noEvo)try{EVO.go(n)}catch(x){}}return r};
- const _ng=newGame;newGame=function(){EVO.last=0;EVO.t=-1;return _ng.apply(this,arguments)};
+ const _sg=setGrowth;setGrowth=function(n,old){const prev=EVO.last;const r=_sg.apply(this,arguments);if(!old){EVO.last=n;if(G&&state==='play'&&n>prev&&!window.__noEvo)try{EVO.go(n)}catch(x){}else if(G&&state==='clear'&&n>prev)EVO.pend=n}return r};
+ const _ng=newGame;newGame=function(){EVO.last=0;EVO.t=-1;EVO.pend=0;return _ng.apply(this,arguments)};
  /* 紹介カットインは変身を見せてから */
- const _hi=heroIntro;heroIntro=function(){const w=G&&G._evoT?900-(performance.now()-G._evoT):0;if(w>30){setTimeout(()=>{if(G&&state==='play')_hi()},w);return}return _hi.apply(this,arguments)};
- V21F.push(dt=>{if(EVO.t<0||!G){pillar.visible=flash.visible=false;return}if(state!=='play'&&state!=='resuming')return;dt=Math.min(dt||0,.05);EVO.t+=dt;const t=EVO.t,p=G.p,L=.95;
+ const _hi=heroIntro;heroIntro=function(){if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}}const w=G&&G._evoT?900-(performance.now()-G._evoT):0;if(w>30){setTimeout(()=>{if(G&&state==='play')_hi()},w);return}return _hi.apply(this,arguments)};
+ V21F.push(dt=>{if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}}if(EVO.t<0||!G){pillar.visible=flash.visible=false;return}if(state!=='play'&&state!=='resuming')return;dt=Math.min(dt||0,.05);EVO.t+=dt;const t=EVO.t,p=G.p,L=.95;
   const hero=[PM.n0,PM.u2,PM.f3,PM.g].find(g=>g&&g.visible)||PM.g;
   /* 光の柱 */pillar.visible=true;pillar.position.set(p.x,0,p.z);const a=t<.12?t/.12:Math.max(0,1-(t-.12)/(L-.12));pm.opacity=.7*a;pillar.scale.set(.75+.5*Math.min(1,t/.3)-.35*Math.max(0,t-.5),7*(.4+.6*Math.min(1,t/.2)),.75+.5*Math.min(1,t/.3)-.35*Math.max(0,t-.5));
   /* まぶしい光（主人公の位置） */flash.visible=true;flash.position.set(p.x,1,p.z);const fa=t<.3?Math.min(1,t/.08):Math.max(0,1-(t-.3)/.35);fm.opacity=.95*fa;flash.scale.setScalar(2.6+2.2*Math.min(1,t/.35));
@@ -3602,6 +3633,81 @@ Object.assign(CUTPOSE,CUTPOSE1);
  const run=()=>{try{if(typeof NUT2!=='undefined'&&NUT2)fixNut(NUT2);if(PM&&PM.g)fixNut(PM.g)}catch(x){console.warn('NUTBACK',x)}};
  run();setTimeout(run,0);V21F.push(()=>{if(PM&&PM.g&&!PM.g.userData.nb)run()});window.__nutback=run}
 
+/* 0.21.9：ヘビーシードの重さは「止める」のではなく見た目で出す。
+   ・命中ごとのヒットストップ（約0.035秒の停止）はやめた（連射で グッグッ とラグのように見えていた）
+   ・飛んでいく間：種の後ろに土ぼこりの尾を引き、重く回転する
+   ・当たった時：土の塊が飛び散り、火花が弾け、地面に衝撃の輪が2重に広がる
+   威力・押し返し・連射の間隔は変えない */
+function hvHit(hit,b){try{const x=hit.x,z=hit.z,lv=b.hv||1,n=Math.max(6,10-(HF.dying.length>10?4:0));
+ addFx(x,z,0xfff0c0,1.1+.25*lv,.16);
+ for(let i=0;i<n;i++){const a=Math.random()*6.283,s=2+Math.random()*2.5;HF.emit(x+Math.cos(a)*.2,.35,z+Math.sin(a)*.2,Math.cos(a)*s,2.2+Math.random()*2.2,Math.sin(a)*s,.45+Math.random()*.25,.28+Math.random()*.14,[.46,.32,.18],9)}
+ for(let i=0;i<6;i++){const a=Math.random()*6.283,s=5+Math.random()*3;HF.emit(x,.55,z,Math.cos(a)*s,1+Math.random()*2,Math.sin(a)*s,.16+Math.random()*.08,.14,[1,.9,.6],0)}
+ if(hit.m&&hit.m.children[0]&&!hit._dy){hit._hr={t:0,dx:b.vx/(Math.hypot(b.vx,b.vz)||1),dz:b.vz/(Math.hypot(b.vx,b.vz)||1)}}
+}catch(x){}}
+V21F.push(dt=>{if(!G||!G.seeds||state!=='play'||typeof HF==='undefined')return;dt=Math.min(dt||0,.05);
+ for(const b of G.seeds){if(!b.hv||!b.m)continue;
+  b._hd=(b._hd||0)+dt*40;while(b._hd>=1){b._hd--;const l=Math.hypot(b.vx,b.vz)||1;HF.emit(b.x-b.vx/l*.35+(Math.random()-.5)*.15,.45+Math.random()*.15,b.z-b.vz/l*.35+(Math.random()-.5)*.15,-b.vx/l*.6,.3+Math.random()*.4,-b.vz/l*.6,.35+Math.random()*.2,.22+.05*b.hv,[.62,.48,.3],-.3)}}});
+
+/* 0.21.9：BGM（WebAudio で合成。音源ファイルは使わない＝オフラインでも鳴る）
+   ・通常のステージ：明るくのどかな曲（ヘ長調・約100BPM。やわらかい和音・はじく伴奏・木琴のような旋律・小さな打楽器）
+   ・ボス戦（中ボス・ラスボスが場にいる間）：緊張感のある速い曲（ニ短調・約138BPM。刻むベース・太鼓）
+   ・曲の切り替えは約0.7秒でなめらかに。一時停止中は小さく、タイトル・図鑑では止める。画面を隠すと止める
+   ・設定に「BGM」の ON/OFF を追加（効果音とは別に保存）。効果音の音量・鳴り方は変えない */
+const BGM={on:false,cur:null,want:null,bus:null,lp:null,nextT:0,step:0,vol:0,timer:0};
+{const mtof=m=>440*Math.pow(2,(m-69)/12);
+ /* 曲データ：[小節ごとの和音の根音(MIDI), 和音の種類] と 旋律 [[拍(16分),音,長さ(16分)],...] */
+ const TR={
+  stage:{bpm:100,bars:8,
+   ch:[[53,'M'],[50,'m'],[46,'M'],[48,'M'],[53,'M'],[50,'m'],[46,'M'],[48,'M']],
+   mel:[[[0,72,2],[2,69,2],[4,72,2],[6,74,2],[8,77,4],[12,76,2],[14,74,2]],[[0,72,4],[4,69,2],[6,67,2],[8,69,6]],[[0,70,2],[2,74,2],[4,77,4],[8,76,2],[10,74,2],[12,72,4]],[[0,74,4],[4,72,2],[6,70,2],[8,67,8]],
+        [[0,77,3],[3,76,1],[4,74,2],[6,72,2],[8,69,4],[12,72,4]],[[0,74,2],[2,72,2],[4,69,2],[6,65,2],[8,67,8]],[[0,65,2],[2,67,2],[4,70,2],[6,74,2],[8,72,4],[12,70,4]],[[0,67,4],[4,69,2],[6,70,2],[8,72,8]]]},
+  boss:{bpm:138,bars:8,
+   ch:[[50,'m'],[46,'M'],[48,'M'],[45,'M'],[50,'m'],[46,'M'],[48,'M'],[45,'M']],
+   mel:[[[0,74,2],[2,77,2],[4,76,2],[6,74,2],[8,81,4],[12,79,2],[14,77,2]],[[0,77,4],[4,74,2],[6,70,2],[8,74,8]],[[0,76,2],[2,79,2],[4,77,2],[6,76,2],[8,72,4],[12,76,4]],[[0,73,4],[4,76,4],[8,81,6],[14,79,2]],
+        [[0,62,2],[2,65,2],[4,64,2],[6,62,2],[8,69,2],[10,67,2],[12,65,2],[14,64,2]],[[0,65,4],[4,62,4],[8,58,4],[12,62,4]],[[0,64,2],[2,67,2],[4,72,4],[8,70,2],[10,67,2],[12,64,4]],[[0,61,4],[4,64,4],[8,69,8]]]}};
+ const tri=(r,k)=>k==='m'?[r,r+3,r+7]:[r,r+4,r+7];
+ let NZ=null;const noise=()=>{if(NZ)return NZ;const n=AC.sampleRate*.5|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NZ=b};
+ const env=(t,a,v,d,g)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+a+d)};
+ const osc=(t,f,type,v,a,d,det)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.value=det;env(t,a,v,d,g);o.connect(g);g.connect(BGM.bus);o.start(t);o.stop(t+a+d+.05)};
+ const nz=(t,v,d,f,q,hp)=>{const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noise();fl.type=hp?'highpass':'bandpass';fl.frequency.value=f;fl.Q.value=q||1;env(t,.002,v,d,g);s.connect(fl);fl.connect(g);g.connect(BGM.bus);s.start(t,Math.random()*.3);s.stop(t+d+.05)};
+ const kick=(t,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.16);env(t,.003,v,.2,g);o.connect(g);g.connect(BGM.bus);o.start(t);o.stop(t+.3)};
+ /* 16分音符1つぶんを鳴らす */
+ const play=(tr,bar,s,t,sp)=>{const T=TR[tr],[r,k]=T.ch[bar%T.bars],c=tri(r,k);
+  if(tr==='stage'){
+   if(s===0)for(const m of c)osc(t,mtof(m+12),'triangle',.035,.25,sp*15,(Math.random()-.5)*8);   /* やわらかい和音 */
+   if(s===0||s===8)osc(t,mtof(r-12),'sine',.16,.01,sp*6);if(s===14)osc(t,mtof(r-12+7),'sine',.1,.01,sp*2);   /* ベース */
+   if(s%4===2)osc(t,mtof(c[(s>>2)%3]+24),'triangle',.035,.005,sp*2.2);   /* はじく伴奏（裏拍） */
+   for(const [q,m,l] of T.mel[bar%T.bars])if(q===s){osc(t,mtof(m),'sine',.085,.008,sp*l*1.1);osc(t,mtof(m+12),'sine',.022,.004,sp*1.2)}   /* 木琴のような旋律 */
+   if(s%2===0)nz(t,s%4===0?.025:.016,.04,7000,1,1);if(s===0||s===8)kick(t,.12)}
+  else{
+   const bp=[0,0,12,0,0,12,0,10,0,0,12,0,7,12,0,10][s];osc(t,mtof(r-12+bp),'sawtooth',.045,.004,sp*.9);osc(t,mtof(r-24+bp),'square',.02,.004,sp*.8);   /* 刻むベース */
+   if(s===0||s===8)for(const m of c)osc(t,mtof(m+12),'sawtooth',.014,.05,sp*7,(Math.random()-.5)*14);   /* 和音 */
+   const bar8=bar%T.bars;for(const [q,m,l] of T.mel[bar8])if(q===s){const lo=bar8>=4;osc(t,mtof(m),lo?'square':'triangle',lo?.035:.07,.006,sp*l*1.05);if(!lo)osc(t,mtof(m),'sawtooth',.016,.006,sp*l,7)}
+   if(s%4===0)kick(t,.2);if(s===4||s===12)nz(t,.09,.14,1800,.7);nz(t,s%2?.012:.02,.03,8000,1,1);if(s===14&&bar8%2===1)nz(t,.05,.1,900,1.2)}};
+ const ensure=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();SEbus=AC.createGain();SEbus.gain.value=.45;const cp=AC.createDynamicsCompressor();cp.threshold.value=-12;cp.knee.value=6;cp.ratio.value=12;cp.attack.value=.003;cp.release.value=.18;SEbus.connect(cp);cp.connect(AC.destination)}catch(x){return false}}
+  if(!BGM.bus){BGM.bus=AC.createGain();BGM.bus.gain.value=0;BGM.lp=AC.createBiquadFilter();BGM.lp.type='lowpass';BGM.lp.frequency.value=9000;BGM.bus.connect(BGM.lp);BGM.lp.connect(AC.destination)}return true};
+ BGM.ok=()=>cfg.bgm!==false;
+ /* 今どの曲を鳴らすか */
+ const pick=()=>{if(!BGM.ok()||document.hidden||!G)return null;const st=state;if(st==='title'||st==='zukan'||st==='gstart'||st==='choose')return null;
+  const boss=G.enemies&&G.enemies.some(e=>e.type==='boss'&&e.hp>0);return boss?'boss':'stage'};
+ const lvl=()=>{const st=state;return st==='paused'?.35:st==='clear'||st==='down'?.6:1};
+ const tick=()=>{if(!AC||AC.state!=='running'){return}const now=AC.currentTime,w=pick();
+  if(w!==BGM.want){BGM.want=w;BGM.fadeT=now}
+  /* 切り替え：今の曲を小さくしてから次の曲を小節の頭から */
+  const target=(BGM.cur&&BGM.cur===BGM.want?.17*lvl():0);const g=BGM.bus.gain;g.cancelScheduledValues(now);g.setTargetAtTime(target,now,BGM.cur===BGM.want?.25:.22);
+  if(BGM.cur!==BGM.want){if(!BGM.cur||now-BGM.fadeT>.7){BGM.cur=BGM.want;BGM.step=0;BGM.nextT=now+.08}else return}
+  if(!BGM.cur)return;const T=TR[BGM.cur],sp=60/T.bpm/4;if(BGM.nextT<now-.3)BGM.nextT=now+.05;
+  while(BGM.nextT<now+.25){const bar=Math.floor(BGM.step/16),s=BGM.step%16;try{play(BGM.cur,bar,s,BGM.nextT,sp)}catch(x){}BGM.nextT+=sp;BGM.step=(BGM.step+1)%(16*T.bars)}};
+ BGM.start=()=>{if(!BGM.ok())return;if(!ensure())return;if(AC.state!=='running'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}if(!BGM.timer)BGM.timer=setInterval(tick,60)};
+ BGM.debug=()=>({cur:BGM.cur,want:BGM.want,g:BGM.bus&&+BGM.bus.gain.value.toFixed(3),ac:AC&&AC.state});
+ /* 音は操作の中でしか起こせない（iPhone）。効果音OFFでもBGMはONにできる */
+ for(const ev of['pointerdown','touchend','click','keydown'])addEventListener(ev,()=>{if(BGM.ok())BGM.start()},{capture:true,passive:true});
+ /* 設定画面にBGMのON/OFFを足す */
+ /* 設定画面は sub('設定',…) で描かれる（setView は登録時の参照で呼ばれるため、sub の側で足す） */const _sb=sub;sub=function(ttl){const r=_sb.apply(this,arguments);if(ttl!=='設定')return r;try{const box=document.querySelector('.set3');if(box&&!document.getElementById('bgmB')){const b=document.createElement('button');b.className='btn sub';b.id='bgmB';b.innerHTML=`<span class="nm">BGM</span><span class="vl">${BGM.ok()?'ON':'OFF'}</span>`;
+   const sev=document.getElementById('sev');if(sev&&sev.nextSibling)box.insertBefore(b,sev.nextSibling);else box.appendChild(b);
+   b.onclick=()=>{cfg.bgm=!BGM.ok();store.set(CFG,cfg);if(BGM.ok())BGM.start();else if(BGM.bus&&AC){BGM.bus.gain.cancelScheduledValues(AC.currentTime);BGM.bus.gain.setTargetAtTime(0,AC.currentTime,.08)}b.querySelector('.vl').textContent=BGM.ok()?'ON':'OFF'}}}catch(x){}return r};
+ window.__BGM=BGM}
+
 /* ---------- 0.21.1 #3：敵キャラA（ムシャメ）の造形を作り直す（今の形：紫の芋虫・3つ目・4節を維持） ----------
    ・節は長めの楕円体を重ねてつなげ、節の間に暗いくびれ（ひだ）、下に明るい腹、各節に短い腹脚 → 接地と重心
    ・頭は一回り大きく、首のひだで胴と区切る。3つの目はまぶた状のくぼみ（ソケット）に収める
@@ -3684,6 +3790,18 @@ FA.rebuildB=e=>{if(!e||e.type!=='tank'||e._fa)return;e._fa=1;const D=FA.B,mat=e.
  const m=new THREE.Mesh(D.body,mat);m.castShadow=true;m.receiveShadow=true;bd.add(m);bd.add(new THREE.Mesh(D.bodyO,OUT));const ey=new THREE.Mesh(D.eyes,mGlowE2);bd.add(ey);
  /* 0.21.6 #7：脚も体（bd）の子にする。体だけが揺れ・傾き、脚が地面側（g）に残って離れて見えていた */const l=new THREE.Mesh(D.legs,D.mLeg);l.castShadow=true;bd.add(l);bd.add(new THREE.Mesh(D.legsO,OUT))};
 {const _mk=mkEnemy;mkEnemy=function(){const e=_mk.apply(this,arguments);try{FA.rebuildB(e)}catch(x){console.warn('FB',x)}return e}}
+
+/* 0.21.9：レベルアップで選んだ能力が、主人公へ吸いこまれる（最初のメイン攻撃を選んだ時と同じ見せ方）。
+   選んだカードから能力の色の光の粒が主人公へ飛び、主人公の上に能力のしるしが浮かんで消える。選び方・効果・数値は変えない */
+{const _pc=pickCard;pickCard=function(c){const ok=c&&state==='levelup'&&performance.now()>=luLock&&!$('cards').classList.contains('picking');const r=_pc.apply(this,arguments);
+ if(ok&&G&&G.p){try{const fx=$('atkFx'),rc=c.getBoundingClientRect(),big=c.querySelector('.big'),ic=big?big.innerHTML:'';let lc=getComputedStyle(c).getPropertyValue('--lc').trim();
+   if(!lc){const k=c.dataset.k,U=UPS[k];lc=U&&U.line&&LINE[U.line]?LINE[U.line][1]:({atk:'#ff9a3a',stable:'#6fd6ff',change:'#b98aff'}[U&&U.slot]||'#ffe066')}
+   fx.style.setProperty('--lc',lc);fx.style.zIndex='60';fx.innerHTML='';const [hx,hy]=heroXY();
+   for(let i=0;i<18;i++){const d=document.createElement('i'),sx=rc.left+rc.width*(.2+.6*Math.random()),sy=rc.top+rc.height*(.15+.5*Math.random());d.style.transform=`translate(${sx}px,${sy}px)`;fx.append(d);
+    setTimeout(()=>{d.style.transition='transform .42s cubic-bezier(.5,0,.9,.5),opacity .42s';d.style.transform=`translate(${hx+rand(-8,8)}px,${hy+rand(-8,8)}px) scale(.5)`;d.style.opacity='.4'},40+i*14)}
+   setTimeout(()=>{const [x2,y2]=G&&G.p?heroXY():[hx,hy];fx.innerHTML=`<div class="sym" style="left:${x2}px;top:${y2}px">${ic}</div>`;
+    setTimeout(()=>{if(fx.firstChild&&fx.firstChild.className==='sym'){fx.innerHTML=''}fx.style.zIndex=''},800)},520)}catch(x){}}
+ return r}}
 
 /* ---------- 0.21.1 #3：敵キャラC（トビツル）の造形を作り直す（今の形：とげのある灰青のツル・あざ色の食虫つぼみ・大きな一つ目） ----------
    ・3つの輪の積み重ねをやめ、地面から1本のツルがらせんに巻き上がって頭を支える。とげと小さな葉
@@ -3908,7 +4026,8 @@ const MU={old:false};
  /* 見本の個体は図鑑の旧処理用に残すが、場面には出さない */
  }
 
-/* 0.21.8 #2：ムシャメ（新デザイン）の芋虫らしい動き。新デザインは体が1つのメッシュなので、頂点を体の軸に沿って動かす。
+/* 0.21.9：頭と顔（目より少し後ろから先）は形を崩さず、首の位置の動きをそのまま受けて一体で動く（頭の中はうねらない）。
+   0.21.8 #2：ムシャメ（新デザイン）の芋虫らしい動き。新デザインは体が1つのメッシュなので、頂点を体の軸に沿って動かす。
    ・しっぽ→頭へ伝わる波で、体の節が順番に伸び縮みし、背中が順番に盛り上がる（腹と足は地面から離さない）
    ・頭は少し前へ伸び、後ろの体が追いつく
    ・向きを変えると、しっぽ側が遅れてしなる
@@ -3916,18 +4035,21 @@ const MU={old:false};
    体・輪郭・目・胞子は同じ式で動かし、大あごと菌の柄は付け根ごと同じだけ動かす（部品が離れない）。移動速度・当たり判定は変えない */
 const MW={};
 {const GLSL=`uniform float uMwP;uniform float uMwA;uniform float uMwB;uniform vec4 uMwR;
-vec3 mwD(vec3 p){float L=uMwR.y-uMwR.x;float u=clamp((p.z-uMwR.x)/L,0.,1.);float ph=6.2832*1.35*u-uMwP;float s=sin(ph);
+vec3 mwR(vec3 p){float L=uMwR.y-uMwR.x;float u=clamp((p.z-uMwR.x)/L,0.,1.);float ph=6.2832*1.35*u-uMwP;float s=sin(ph);
  float up=smoothstep(uMwR.z+.06*L,uMwR.z+.3*L,p.y);float hump=pow(max(0.,s),2.);
  vec3 d=vec3(0.);d.z=uMwA*L*(.045*s+.05*smoothstep(.7,1.,u)*max(0.,sin(uMwP*.5+1.)));d.y=uMwA*L*(.075*hump*up)+(p.y-uMwR.z)*uMwA*.07*s*up;
  d.x=uMwB*L*.42*pow(1.-u,2.);return d;}
+uniform float uMwN;uniform float uMwY;
+vec3 mwD(vec3 p){float L=uMwR.y-uMwR.x;float h=smoothstep(uMwN-.1*L,uMwN,p.z);vec3 dr=mwR(vec3(0.,uMwY,uMwN));dr.x=mwR(p).x;return mix(mwR(p),dr,h);}
 `;
- MW.uni=e=>e._mw||(e._mw={uMwP:{value:Math.random()*30},uMwA:{value:.4},uMwB:{value:0},uMwR:{value:new THREE.Vector4(0,1,0,0)}});
+ MW.uni=e=>e._mw||(e._mw={uMwP:{value:Math.random()*30},uMwA:{value:.4},uMwB:{value:0},uMwR:{value:new THREE.Vector4(0,1,0,0)},uMwN:{value:.42},uMwY:{value:.3}});
  MW.mat=(m,U)=>{const prev=m.onBeforeCompile,pk=m.customProgramCacheKey;m.onBeforeCompile=(sh,r)=>{if(prev)prev.call(m,sh,r);for(const k in U)sh.uniforms[k]=U[k];
    sh.vertexShader=GLSL+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=mwD(transformed);')};m.customProgramCacheKey=()=>(pk?pk.call(m):'')+'|mw';m.needsUpdate=true;return m};
  /* 体の軸の範囲（root基準）。頭は +z */
- MW.dOf=(U,p)=>{const R=U.uMwR.value,L=R.y-R.x,u=Math.min(1,Math.max(0,(p.z-R.x)/L)),ph=6.2832*1.35*u-U.uMwP.value,s=Math.sin(ph),A=U.uMwA.value,sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},up=sm(R.z+.06*L,R.z+.3*L,p.y),hump=Math.pow(Math.max(0,s),2);
+ MW.dR=(U,p)=>{const R=U.uMwR.value,L=R.y-R.x,u=Math.min(1,Math.max(0,(p.z-R.x)/L)),ph=6.2832*1.35*u-U.uMwP.value,s=Math.sin(ph),A=U.uMwA.value,sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},up=sm(R.z+.06*L,R.z+.3*L,p.y),hump=Math.pow(Math.max(0,s),2);
   return new THREE.Vector3(U.uMwB.value*L*.42*Math.pow(1-u,2),A*L*(.075*hump*up)+(p.y-R.z)*A*.07*s*up,A*L*(.045*s+.05*sm(.7,1,u)*Math.max(0,Math.sin(U.uMwP.value*.5+1))))};
- const setup=e=>{if(!e||!e._m2||e._mwOk)return;e._mwOk=1;const U=MW.uni(e),M=e._m2,root=M.root;const bb=MU.geo.body.boundingBox||(MU.geo.body.computeBoundingBox(),MU.geo.body.boundingBox);U.uMwR.value.set(bb.min.z,bb.max.z,bb.min.y,0);
+ MW.dOf=(U,p)=>{const R=U.uMwR.value,L=R.y-R.x,N=U.uMwN.value,t=Math.min(1,Math.max(0,(p.z-(N-.1*L))/(.1*L))),h=t*t*(3-2*t),a=MW.dR(U,p);if(h<=0)return a;const b=MW.dR(U,new THREE.Vector3(0,U.uMwY.value,N));b.x=a.x;return a.lerp(b,h)};
+ const setup=e=>{if(!e||!e._m2||e._mwOk)return;e._mwOk=1;const U=MW.uni(e),M=e._m2,root=M.root;const bb=MU.geo.body.boundingBox||(MU.geo.body.computeBoundingBox(),MU.geo.body.boundingBox);U.uMwR.value.set(bb.min.z,bb.max.z,bb.min.y,0);{const eg=MU.geo.eye;if(!eg.boundingBox)eg.computeBoundingBox();const L=bb.max.z-bb.min.z;U.uMwN.value=eg.boundingBox.min.z-.15*L;U.uMwY.value=(bb.min.y+bb.max.y)*.5}
   const cl=new Map();for(const c of root.children){if(!c.isMesh||!c.material)continue;let m=c.material;if(m===e.mat){MW.mat(m,U);continue}let k=cl.get(m);if(!k){k=MW.mat(m.clone(),U);if(m.onBeforeCompile&&m!==OUT){}cl.set(m,k)}c.material=k}
   e._mwM=[...cl.values()];for(const g of [...M.jaws,...M.fg]){g.pv.userData.p0=g.pv.position.clone()}};
  {const _b=MU.build;MU.build=function(e){const r=_b.apply(this,arguments);try{setup(e)}catch(x){console.warn('MW',x)}return r}}
