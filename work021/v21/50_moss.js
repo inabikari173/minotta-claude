@@ -108,14 +108,17 @@
  /* 幹：根元の張り出しのある太い幹を、土手の上に少しうめて立てる */
  const mTk=seeThru(TMt(0x6e4c30,texBark,.05));const tkG=[],tkH=[];for(const [x,z,r,ry] of TRK){for(const [arr,bf] of[[tkG,()=>0],[tkH,hB]]){const m=new THREE.Mesh(geoTrunk,mTk);const h=9;let y=1e9;for(let a=0;a<8;a++){const an=a/8*6.283;y=Math.min(y,surfY(x+Math.cos(an)*r*1.4,z+Math.sin(an)*r*1.4,bf))}
    m.scale.set(r,h,r);m.position.set(x,y+h/2-.35,z);m.rotation.y=ry;m.castShadow=true;m.receiveShadow=true;S.add(m);arr.push(m)}}
+ /* 0.21.7 P1-6：土手・石も、主人公の手前に重なる所は網目に抜く */seeThru(mM);seeThru(mS);
  EDGE.mine=new Set([flat,hill,rmF,rmH,...sF,...sH,...tkG,...tkH].filter(Boolean));
  const mossVis=()=>{const on=!!ST1.on;hill.visible=on;flat.visible=!on;if(rmH)rmH.visible=on;if(rmF)rmF.visible=!on;for(const m of sH)m.visible=on;for(const m of sF)m.visible=!on;for(const m of tkH)m.visible=on;for(const m of tkG)m.visible=!on};
  V21F.push(mossVis);{const _t=st1Tick;st1Tick=function(dt){const r=_t(dt);mossVis();return r}}
  /* 7) 当たり判定：輪郭の線から外へ出さない（主人公の中心＝線まで、敵は体の半分、回収物・種も） */
- const push=(o,rad)=>{if(inner(o.x,o.z))return 0;let moved=0;for(let it=0;it<2;it++){const n=near(o.x,o.z);if(!n)return moved;const over=n.d+rad;if(over<=0)break;o.x-=n.nx*over;o.z-=n.nz*over;moved=1}return moved};
+ const push=(o,rad)=>{if(inner(o.x,o.z))return 0;let moved=0;for(let it=0;it<4;it++){const n=near(o.x,o.z);if(!n)return moved;const over=n.d+rad;if(over<=0)break;o.x-=n.nx*over;o.z-=n.nz*over;moved=1}return moved};
  EDGE.push=push;
  const _up=update;update=function(dt){const r=_up.apply(this,arguments);try{if(G){const p=G.p;if(p)push(p,0);
-   for(const e of G.enemies||[]){const rad=Math.min(1.1,((e.T&&e.T.r)||.5)*.6);if(push(e,rad)){if(e.m)e.m.position.set(e.x,e.m.position.y,e.z);if(e.ring)e.ring.position.set(e.x,e.ring.position.y,e.z)}}
+   for(const e of G.enemies||[]){const rad=Math.min(1.1,((e.T&&e.T.r)||.5)*.6);if(push(e,rad)){if(e.m)e.m.position.set(e.x,e.m.position.y,e.z);if(e.ring)e.ring.position.set(e.x,e.ring.position.y,e.z);
+    /* 0.21.7：突進が輪郭の線（土手のふもと）に当たったら、元の壁と同じくひるむ（見えない線で止まらない） */if(e.st==='dash'){e.st='stun';e.t=1.5;se('thud');addFx(e.x,e.z,0xffffff,1.6,.3);puff('g',e.x,1.1,e.z,0xfff6a0,6,2,.4,.6,2)}else if(e.st==='dashC'){e.st='stun';e.t=2;e.seq=[];se('thud');shake(.3,.16);addFx(e.x,e.z,0xffffff,3,.4);puff('g',e.x,2.2,e.z,0xfff6a0,10,2,.5,.7,2)}}}
    for(const o of G.orbs||[]){if(push(o,.55)&&o.m)o.m.position.set(o.x,o.m.position.y,o.z)}
+   for(const b of G.bombs||[]){if(!inner(b.x,b.z)){const n=near(b.x,b.z);if(n&&n.d>.2)b.t=Math.min(b.t,0)}}/* 0.21.7：種以外の弾も輪郭の線で止まる */
    for(const b of G.seeds||[]){if(!inner(b.x,b.z)){const n=near(b.x,b.z);if(n&&n.d>.35)b.t=Math.min(b.t,0)}}}}catch(x){}return r};
  }
