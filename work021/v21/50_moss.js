@@ -44,6 +44,15 @@
   const sg=((x-p[0])*p[2]+(z-p[1])*p[3])>=0?1:-1;return{d:best*sg,nx,nz:nz2,w,i:bi}};
  const inner=(x,z)=>Math.abs(x)<AX-7.5&&Math.abs(z)<AZ-7.5;
  const EDGE={LP,near,PN,WS,base,inner,sd:(x,z)=>{if(inner(x,z))return -9;const n=near(x,z);return n?n.d:9}};window.__EDGE=EDGE;
+ /* 0.21.8 #4：境界を区間ごとに別の自然物にする（土手・根・大岩・厚い苔・崩れた土）。区間の長さ・順番は固定の乱数の種で決める（読み直しても同じ）。
+   根と大岩の区間は土手を低くし、根や岩そのものが境界になる。判定の線（輪郭）は変えない */
+ const SEGT=new Array(NB),SEGK=new Float32Array(NB).fill(1),SEGM=new Float32Array(NB).fill(1),SEGN=new Float32Array(NB);
+ {let sd3=7741;const r3=()=>(sd3=(sd3*16807)%2147483647)/2147483647;const TY=['bank','roots','boulders','moss','soil'],SEGS=[];let i=0,last='';
+  while(i<NB){let t;do{t=TY[Math.floor(r3()*TY.length)]}while(t===last);last=t;const L=t==='bank'?4+r3()*7:t==='boulders'?3+r3()*5:t==='roots'?3.5+r3()*6:2.5+r3()*5;const n=Math.max(6,Math.round(L/.3));SEGS.push({t,i0:i,i1:Math.min(NB,i+n),h:.75+r3()*.6});i+=n}
+  for(const g of SEGS)for(let k=g.i0;k<g.i1;k++)SEGT[k]=g;
+  const K={bank:1,roots:.3,boulders:.26,moss:.8,soil:.55},M={bank:1,roots:.5,boulders:.35,moss:3.4,soil:.5};
+  const rawN=SEGT.map(g=>g.t==='roots'||g.t==='boulders'?1:g.t==='soil'?.8:0),raw=SEGT.map(g=>K[g.t]*(g.t==='bank'?g.h:1)),rawM=SEGT.map(g=>M[g.t]*(g.t==='moss'?g.h:1));for(let k=0;k<NB;k++){let a=0,b=0,c2=0;for(let o=-5;o<=5;o++){const j=(k+o+NB)%NB;a+=raw[j];b+=rawM[j];c2+=rawN[j]}SEGK[k]=a/11;SEGM[k]=b/11;SEGN[k]=c2/11}
+  EDGE.SEGS=SEGS}
  /* 4) 土手の高さ（輪郭からの距離 d で決める。手前は低め、くびれた所ほど高い） */
  const bW=(x,z)=>Math.sin(x*.23+z*.31+1.3)*Math.cos(x*.17-z*.29)+.35*Math.sin(x*.61-z*.47);
  const MC=[new THREE.Color(0x4a6630),new THREE.Color(0x587636),new THREE.Color(0x66843c),new THREE.Color(0x40592a)],SO=new THREE.Color(0x5a4632),SOD=new THREE.Color(0x3e2e20),MSD=new THREE.Color(0x2c3a1c);
@@ -52,11 +61,11 @@
   const front=Math.max(0,n.nz),side=1-.22*front*front;const top=(.85+.38*pk)*(1+.32*Math.min(1,n.w/4))*side;
   const Dend=n.w+3.8,U=(d-(Dend-1.7))/1.7,fall=U>0?Math.max(0,1-U)**1.4:1;
   /* 苔の起伏：上面だけ、地形の一部としてふくらむ */const ml=Math.max(0,Math.sin(x*2.3+z*1.1)*Math.cos(z*2.1-x*.6)+.35*Math.sin(x*4.1-z*3.7));const moss=Math.max(0,rise-.75)*4*.11*ml;
-  return (top*r2+moss)*fall};
+  const sk=SEGK[n.i]??1,sm2=SEGM[n.i]??1;return (top*r2*sk+moss*sm2)*fall};
  const bankC=(x,z,n,yy,c)=>{const d=n.d,sw=1+.32*bW(x,z),soil=d<1.7*sw;c.copy(MC[(Math.floor(hs(Math.floor(x*.8),Math.floor(z*.8))*4))%4]).lerp(MC[Math.floor(hs(Math.round(x*2.1),Math.round(z*2.1))*4)%4],.35);
   if(soil){c.copy(SO).lerp(SOD,.35+.35*Math.sin(yy*22+x*.3+z*.2)*.5+.15*hs(Math.round(x*3),Math.round(z*3)));if(d>1.3*sw){const k=Math.min(1,(d-1.3*sw)/(.4*sw));c.lerp(MSD,k*.6).lerp(MC[1],k*k*.7)}c.multiplyScalar(.7+.38*Math.min(1,yy/.6))/* ふもとは暗く（接地の影） */}
-  else{const e=Math.min(1,(d-1.7*sw)/.5);c.lerp(MSD,(1-e)*.45);/* 苔のふち：薄く暗い縁で土へ */const ml=Math.sin(x*2.3+z*1.1)*Math.cos(z*2.1-x*.6);c.multiplyScalar(.82+.22*Math.max(0,ml))}
-  if(d<.15)c.multiplyScalar(.75);return c};
+  else{const e=Math.min(1,(d-1.7*sw)/.5);c.lerp(MSD,(1-e)*.45);if(SEGT[n.i]&&SEGT[n.i].t==='moss')c.lerp(MC[2],.35).multiplyScalar(1.08);/* 苔のふち：薄く暗い縁で土へ */const ml=Math.sin(x*2.3+z*1.1)*Math.cos(z*2.1-x*.6);c.multiplyScalar(.82+.22*Math.max(0,ml))}
+  {const sn=SEGN[n.i]||0;if(sn>0){const t2=new THREE.Color().copy(SO).lerp(SOD,.3+.3*Math.sin(x*1.7+z*2.3)*.5+.2*hs(Math.round(x*2.7),Math.round(z*2.7)));c.lerp(t2,sn*(.55+.3*Math.min(1,d/3)))}}if(d<.15)c.multiplyScalar(.75);return c};
  /* 5) 一枚の地形として作る（0.4おきの格子。土手の範囲だけ三角形を作る） */
  const ST=.4,NXg=Math.ceil((2*AX+14)/ST)+1,NZg=Math.ceil((2*AZ+14)/ST)+1,HX0=-AX-7,HZ0=-AZ-7;
  const nInfo=new Array(NXg*NZg);for(let j=0;j<NZg;j++)for(let i=0;i<NXg;i++){const x=HX0+i*ST,z=HZ0+j*ST;if(inner(x,z))continue;const n=near(x,z);if(!n)continue;if(n.d<-.7||n.d>n.w+3.8+.4)continue;nInfo[j*NXg+i]=n}
@@ -80,6 +89,17 @@
   if(kind===0||kind===3){/* 岩の山：大きい石を中心に、大中小を寄せる */const n=3+Math.floor(rn()*3);for(let m=0;m<n;m++){const s=(m?.45+rn()*.6:1+rn()*.7)*(front?.75:1);const d=s+.4+rn()*(q.A*.6+1.2),o=(rn()-.5)*q.W*1.2;const [x,z]=atS(q.s,d,o);rock(x,z,s,Math.floor(rn()*5))}}
   if(kind===1||kind===3){/* 太い根：土手の上から斜面を這い下り、ふもとの手前で土にもぐる */const nr=1+(rn()<.25?1:0);for(let m=0;m<nr;m++){const o0=(rn()-.5)*q.W*1.4,o1=o0+(rn()-.5)*3,r=(front?.22:.3)+rn()*.18;RTS.push({s:q.s,o0,o1,r,d0:q.A+3.6,d1:.35+r})}}
   if(kind===2&&back){/* 奥の幹：太い木の根元（根の張り出し付き） */const r=1.4+rn()*.5,[x,z]=atS(q.s,r*1.8+.6+rn()*.8,(rn()-.5)*2);if(okOut(x,z,r*1.8))TRK.push([x,z,r,rn()*6.28])}});
+ /* 0.21.8 #4：区間ごとの自然物。大岩の区間は大岩を並べて壁にし（高さ・大きさ・間隔をばらばらに）、ふもとに小石の群れ。根の区間は太い根を線に沿って這わせ、細い根を枝分かれさせる。崩れた土の区間は土塊 */
+ const CLD=[];
+ for(const g of EDGE.SEGS){const n=g.i1-g.i0;if(n<4)continue;const s0=base[g.i0][4],s1=base[Math.min(NB-1,g.i1-1)][4];
+  if(g.t==='boulders'){let s=s0+.4+rn()*.4;while(s<s1-.3){const big=rn()<.7,sz=big?1.25+rn()*1.05:.6+rn()*.4;const d=sz*.97+.3+rn()*.25;const [x,z]=atS(s,d,0);if(!rock(x,z,sz,Math.floor(rn()*5))){const [x2,z2]=atS(s,d+.5,0);rock(x2,z2,sz*.85,Math.floor(rn()*5))}
+    if(rn()<.45){const s2=sz*(.45+rn()*.3);const [x3,z3]=atS(s+(rn()-.5)*sz,d+sz*.9+s2,0);rock(x3,z3,s2,Math.floor(rn()*5))}
+    const np=1+Math.floor(rn()*4);for(let m=0;m<np;m++){const ps=.12+rn()*.2,[x4,z4]=atS(s+(rn()-.5)*sz*1.6,ps+.32+rn()*.35,0);rock(x4,z4,ps,Math.floor(rn()*5))}
+    s+=sz*(1.1+rn()*.6)}}
+  else if(g.t==='roots'){const L=s1-s0,mid=(s0+s1)/2,nr=2+(rn()<.5?1:0);for(let m=0;m<nr;m++){const r=.26+rn()*.2,half=Math.min(L*.5+.6,4.2)*(.75+rn()*.25),d0=r+.42+m*(r*1.6+.35)+rn()*.25,d1=d0+(rn()-.5)*.6;RTS.push({s:mid+(rn()-.5)*.8,o0:-half,o1:half,r,d0,d1,par:1});
+    const nb=2+Math.floor(rn()*3);for(let b=0;b<nb;b++){const o=(rn()*2-1)*half*.8,r2=.07+rn()*.06,dd=d0+(rn()<.5?-1:1)*(.3+rn()*.5);RTS.push({s:mid+o,o0:0,o1:(rn()-.5)*1.6,r:r2,d0:d0,d1:Math.max(r2+.35,dd+(rn()-.2)*1.2),thin:1})}}}
+  else if(g.t==='soil'){let s=s0+.3;while(s<s1){const c=.14+rn()*.32,[x,z]=atS(s,c+.3+rn()*1.6,(rn()-.5)*.8);if(okOut(x,z,c))CLD.push([x,z,c,rn()*6.28,rn()]);s+=.35+rn()*.55}}
+  else if(g.t==='moss'){if(rn()<.5){const [x,z]=atS((s0+s1)/2,1.6+rn(),0);rock(x,z,.5+rn()*.4,0)}}}
  /* 四隅：それぞれ違う物を1つずつ（三角に埋めない・同じ物を並べない） */
  {const cs=[[-1,-1,'trunk'],[1,-1,'rocks'],[-1,1,'roots'],[1,1,'stone']];for(const [sx,sz,t] of cs){const x=sx*(BX+1.6),z=sz*(BZ+1.4);
    if(t==='trunk'){if(okOut(x+sx*.6,z+sz*.6,1.7*1.8))TRK.push([x+sx*.6,z+sz*.6,1.7,1.3])}
@@ -94,10 +114,15 @@
     o.position.set(x,y-s*.32,z);o.scale.set(s,s*(.85+hs(i,v)*.3),s*.9);o.rotation.set((hs(v,i)-.5)*.25,ry,(hs(i+3,v)-.5)*.25);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(PCs[(i+v)%5]))});
    im.castShadow=true;im.receiveShadow=true;S.add(im);return im}).filter(Boolean);
  const sF=mkS(()=>0),sH=mkS(hB);
+ /* 崩れた土の塊（土の色、角の丸い低い塊。3割ほど土にうめる） */
+ const cG=(()=>{const g=new THREE.IcosahedronGeometry(1,1),P=g.attributes.position;let q=91;const r=()=>(q=(q*16807)%2147483647)/2147483647;const m=new Map();for(let i=0;i<P.count;i++){const k=P.getX(i).toFixed(3)+P.getY(i).toFixed(3)+P.getZ(i).toFixed(3);if(!m.has(k))m.set(k,.8+r()*.4);const f=m.get(k);P.setXYZ(i,P.getX(i)*f,P.getY(i)*f*.62,P.getZ(i)*f)}g.computeVertexNormals();return g})();
+ const mCl=new THREE.MeshLambertMaterial({color:0xffffff});seeThru(mCl);const CLC=[0x6a4a30,0x5a3e28,0x74543a,0x4e3624];
+ const mkC=bf=>{if(!CLD.length)return null;const im=new THREE.InstancedMesh(cG,mCl,CLD.length),o=new THREE.Object3D(),c=new THREE.Color();CLD.forEach(([x,z,sz,ry,v],i)=>{let y=1e9;for(let a=0;a<5;a++){const an=a/5*6.283;y=Math.min(y,surfY(x+Math.cos(an)*sz*.8,z+Math.sin(an)*sz*.8,bf))}o.position.set(x,y-sz*.25,z);o.scale.set(sz*(1+v*.4),sz*(.8+v*.4),sz);o.rotation.set((v-.5)*.5,ry,(hs(i,7)-.5)*.5);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,c.setHex(CLC[i%4]))});im.castShadow=true;im.receiveShadow=true;S.add(im);return im};
+ EDGE.cnt={rocks:SL.reduce((a,l)=>a+l.length,0),roots:RTS.length,clods:CLD.length};const cF=mkC(()=>0),cH=mkC(hB);if(cF)sF.push(cF);if(cH)sH.push(cH);
  /* 根：表面の高さに沿わせ、太さの3割ほど土にうめる。両端は土の中へ */
  const rootGeo=bf=>{const P=[],N=[],UV=[],I=[];for(const q of RTS){const pts=[];const L0=Math.abs(q.d0-q.d1)+Math.abs(q.o1-q.o0)*.5;
    /* 外の端は太く、ふもとへ向かって細く。中ほどは太さの4〜5割を土にうめ、両端は土の中へ */
-   const rad=t=>q.r*(1.7-1.25*t)*(1+.12*Math.sin(t*17+q.s)+.08*Math.sin(t*41+q.o0));
+   const rad=t=>q.r*(q.par?(1.3-.75*Math.pow(Math.abs(2*t-1),1.6)):(1.7-1.25*t))*(1+.12*Math.sin(t*17+q.s)+.08*Math.sin(t*41+q.o0));
    for(let k=0;k<=12;k++){const t=k/12,d=q.d0+(q.d1-q.d0)*t,o=q.o0+(q.o1-q.o0)*t+Math.sin(t*3.3+q.s)*.5;const [x,z]=atS(q.s,d,o);const r=rad(t),sink=(t<.06||t>.94)?r*1.15:r*(.42+.08*Math.sin(t*9+q.s));pts.push([x,z,r,sink])}
    const cv=new THREE.CatmullRomCurve3(pts.map(([x,z,r,sk])=>new THREE.Vector3(x,surfY(x,z,bf)+r-sk,z)));const NS=30,RS=9,fr=cv.computeFrenetFrames(NS,false),b0=P.length/3;
    for(let i=0;i<=NS;i++){const t=i/NS,c=cv.getPoint(t),r=rad(t);for(let j=0;j<=RS;j++){const a=j/RS*6.283,nx=fr.normals[i].x*Math.cos(a)+fr.binormals[i].x*Math.sin(a),ny=fr.normals[i].y*Math.cos(a)+fr.binormals[i].y*Math.sin(a),nz3=fr.normals[i].z*Math.cos(a)+fr.binormals[i].z*Math.sin(a);

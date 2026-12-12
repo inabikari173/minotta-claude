@@ -11,9 +11,9 @@ const HR={H:[],k:[],ug:null};
  const M4=new THREE.Matrix4(),O=new THREE.Object3D();
  SP.forEach(([hx,hz],hi)=>{const i0=idx.length,R=hr(hi*7.31+2.2),sd=hi*1.7+.3,rot=hi*2.1;O.position.set(hx,0,hz);O.rotation.set(-Math.PI/2,0,rot);O.updateMatrix();M4.copy(O.matrix);
   const k0=a=>1.05*(1+.22*Math.sin(a*3+sd)+.12*Math.sin(a*5+sd*2.3)+.08*Math.sin(a*2-sd));/* 穴の外側の輪郭と同じ形 */
-  const nb=2+Math.floor(R()*2),bigA=[],cr=[];for(let k=0;k<nb;k++)bigA.push(R()*PI2);const nc=2+Math.floor(R()*2);for(let k=0;k<nc;k++)cr.push(R()*PI2);
+  const nb=3+Math.floor(R()*2),bigA=[],cr=[];for(let k=0;k<nb;k++)bigA.push(R()*PI2);const nc=4+Math.floor(R()*3);for(let k=0;k<nc;k++)cr.push(R()*PI2);
   const ad=(a,b)=>{let d=Math.abs(a-b)%PI2;return d>Math.PI?PI2-d:d};
-  const Hf=a=>{let h=.09+.06*Math.sin(a*4+sd*1.3)+.04*Math.sin(a*9+sd*.7);for(const b of bigA)h+=.26*Math.max(0,1-ad(a,b)/.75)**1.6;for(const c of cr)h*=1-.85*Math.max(0,1-ad(a,c)/.16);return Math.max(.015,h)};
+  const Hf=a=>{let h=.15+.07*Math.sin(a*4+sd*1.3)+.05*Math.sin(a*9+sd*.7)+.03*Math.sin(a*17+sd);for(const b of bigA)h+=.42*Math.max(0,1-ad(a,b)/.75)**1.6;for(const c of cr)h*=1-.9*Math.max(0,1-ad(a,c)/.13);return Math.max(.015,h)};
   const Wf=a=>.75+.35*Math.sin(a*2+sd)+(bigA.some(b=>ad(a,b)<.6)?.35:0);
   const N=48,RS=[0,.1,.2,.42,.7,1];const ring=[];
   for(let j=0;j<RS.length;j++){ring[j]=[];for(let i=0;i<N;i++){const a=i/N*PI2,r0=k0(a)*.9,u=RS[j],w=Wf(a),H=Hf(a);
@@ -32,15 +32,15 @@ const HR={H:[],k:[],ug:null};
    for(let q=0;q<P.count;q++){const ly=P.getY(q);const v=new THREE.Vector3(P.getX(q),ly,P.getZ(q)).applyMatrix4(T).applyMatrix4(M4);
     const c=ly>.25?C.clone().copy(soilTop).lerp(soilDk,rr()*.3):C.clone().copy((Math.floor((ly+.5)*7)%2)?layA:layB).lerp(soilDk,.35);push(v,c,hi,ly<-.1?.4:0)}
    for(let q=0;q<P.count;q++)idx.push(base+q)};
-  bigA.forEach((b,k)=>{clod(b+(R()-.5)*.3,.1+R()*.08,.44+R()*.16,.75+R()*.35);if(R()<.6)clod(b+.45+(R()-.5)*.2,.3+R()*.15,.2+R()*.08,.35+R()*.3)});
+  bigA.forEach((b,k)=>{clod(b+(R()-.5)*.3,.1+R()*.08,.5+R()*.22,.85+R()*.4);if(R()<.9)clod(b+.45+(R()-.5)*.2,.3+R()*.15,.24+R()*.1,.4+R()*.35);if(R()<.6)clod(b-.4+(R()-.5)*.2,.45+R()*.2,.16+R()*.08,.3+R()*.3)});
   /* 周りへ崩れた小さな土粒（少量） */
   const cg=new THREE.IcosahedronGeometry(1,0),CP=cg.attributes.position;
-  for(let k=0;k<7;k++){const a=R()*PI2,r=k0(a)*.9+.5+R()*.9,s=.05+R()*.06,T=new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*.85,s*.5),new THREE.Quaternion().setFromEuler(new THREE.Euler(R()*3,R()*3,R()*3)),new THREE.Vector3(s,s*.7,s));const base=pos.length/3;
+  for(let k=0;k<26;k++){const a=R()*PI2,r=k0(a)*.9+.4+Math.pow(R(),1.4)*1.9,s=.04+R()*.09*(1-.4*R()),T=new THREE.Matrix4().compose(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*.85,s*.5),new THREE.Quaternion().setFromEuler(new THREE.Euler(R()*3,R()*3,R()*3)),new THREE.Vector3(s,s*.7,s));const base=pos.length/3;
    for(let q=0;q<CP.count;q++){push(new THREE.Vector3(CP.getX(q),CP.getY(q),CP.getZ(q)).applyMatrix4(T).applyMatrix4(M4),crumb,hi,0)}for(let q=0;q<CP.count;q++)idx.push(base+q)}
   /* 大きく割れた方向：縁の切れ目から外へ伸びる浅い溝（奥は紫の内光） */
-  cr.forEach(c=>{const L=.7+R()*.6,r0=k0(c)*.9+.05,steps=5,base=pos.length/3;for(let s=0;s<=steps;s++){const t=s/steps,r=r0+t*L,w=.09*(1-t*.8),a=c+Math.sin(t*5+hi)*.04;
+  cr.forEach(c=>{const L=1.1+R()*1.1,r0=k0(c)*.9+.05,steps=7,base=pos.length/3;for(let s=0;s<=steps;s++){const t=s/steps,r=r0+t*L,w=.11*(1-t*.75),a=c+Math.sin(t*5+hi)*.04;
     const px=Math.cos(a)*r,py=Math.sin(a)*r*.85,nx=-Math.sin(a),ny=Math.cos(a)*.85;
-    [[-w*1.9,.035*(1-t)],[-w,.004],[w,.004],[w*1.9,.035*(1-t)]].forEach(([o,y],q)=>{push(new THREE.Vector3(px+nx*o,py+ny*o,y+.006).applyMatrix4(M4),q===1||q===2?inner:soilDk,hi,q===1||q===2?.9*(1-t*.7):.15)})}
+    [[-w*1.9,.035*(1-t)],[-w,.004],[w,.004],[w*1.9,.035*(1-t)]].forEach(([o,y],q)=>{push(new THREE.Vector3(px+nx*o,py+ny*o,y+.006).applyMatrix4(M4),q===1||q===2?inner:soilDk,hi,q===1||q===2?1.5*(1-t*.6):.25)})}
    for(let s=0;s<steps;s++)for(let q=0;q<3;q++){const a=base+s*4+q,b=a+1,c2=a+4,d=a+5;idx.push(a,c2,b,b,c2,d)}});
   ranges[hi]=[i0,idx.length]});
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('aH',new THREE.Float32BufferAttribute(aH,1));g.setAttribute('aI',new THREE.Float32BufferAttribute(aI,1));
@@ -48,7 +48,7 @@ const HR={H:[],k:[],ug:null};
  const uK={value:new Array(SP.length).fill(0)},uT={value:0};HR.uK=uK;HR.uT=uT;
  const mat=new THREE.MeshLambertMaterial({vertexColors:true});
  mat.onBeforeCompile=sh=>{sh.uniforms.uK=uK;sh.uniforms.uT=uT;sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>\nattribute float aH;attribute float aI;uniform float uK[${SP.length}];varying float vGl;`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvGl=aI*uK[int(aH+.5)];`);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGl;uniform float uT;').replace('vec3 outgoingLight = ','totalEmissiveRadiance+=vec3(.22,.06,.26)*vGl*(.8+.2*sin(uT*2.2));vec3 outgoingLight = ')};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vGl;uniform float uT;').replace('vec3 outgoingLight = ','totalEmissiveRadiance+=vec3(.46,.1,.6)*vGl*(.8+.2*sin(uT*2.2));vec3 outgoingLight = ')};
  const mesh=new THREE.Mesh(g,mat);mesh.receiveShadow=true;mesh.castShadow=false;S.add(mesh);HR.mesh=mesh;
  /* 闇のオーラ：穴ごとの円盤（1回の描画）。内側から漏れる黒紫、地面に沿う影のゆらぎ、周りの土へ弱い紫 */
  const ap=[],aa=[],ah=[],ai=[];SP.forEach(([x,z],hi)=>{const s=2.9,b=ap.length/3;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v])=>{ap.push(x+u*s,.03,z+v*s);aa.push(u,v);ah.push(hi)});ai.push(b,b+2,b+1,b,b+3,b+2)});
@@ -61,12 +61,13 @@ const HR={H:[],k:[],ug:null};
    float rr=r+(fl-.5)*.12;
    float inner=smoothstep(.42,.22,rr);float halo=smoothstep(1.,.35,rr)*smoothstep(.18,.4,rr);
    vec3 dark=vec3(.07,.02,.09),pur=vec3(.42,.14,.5);
-   float aDark=inner*.3+halo*.2*(.55+.45*fl);float aPur=halo*smoothstep(.75,.38,rr)*(.35+.65*fl);
-   vec3 c=mix(dark,pur,clamp(aPur*1.4,0.,.7));float a=clamp((aDark+aPur*.3)*vK,0.,.5);gl_FragColor=vec4(c,a);}`});
+   float aDark=inner*.3+halo*.2*(.55+.45*fl);float fillA=smoothstep(.5,.15,rr)*(.75+.2*fl);float aPur=halo*smoothstep(.75,.38,rr)*(.35+.65*fl);
+   vec3 c=mix(dark,pur,clamp(aPur*1.4,0.,.7));vec3 fillC=mix(vec3(.13,.02,.2),vec3(.36,.08,.5),fl*smoothstep(.5,.0,rr));float a=clamp((aDark+aPur*.3)*vK,0.,.5);float fa=clamp(fillA*min(1.,vK*1.8),0.,.85);c=mix(c,fillC,fa/(fa+a+1e-4));gl_FragColor=vec4(c,max(a,fa));}`});
  const amesh=new THREE.Mesh(ag,am);amesh.renderOrder=3;amesh.frustumCulled=false;S.add(amesh);HR.aura=amesh;
  const _sh=showHoles;showHoles=function(set){_sh(set);const ix=[];set.forEach(i=>{const r=HR.ranges[i];if(r)for(let q=r[0];q<r[1];q++)ix.push(HR.all[q])});HR.mesh.geometry.setIndex(ix);for(let i=0;i<SP.length;i++)if(!set.has(i)){uK.value[i]=0;HR.k[i]=0}};
  /* 強さ：有効な穴は常に基礎の強さ。出現直前・出現中（HG.k）は明るさ・広がり・脈動を強め、出たあとは基礎へ戻る。役目を終えた穴（HG.sp）は消える */
  V21F.push(dt=>{uT.value+=dt;const t=uT.value,on=G&&(state==='play'||state==='paused'||state==='levelup'||state==='cutin'||state==='resuming'||state==='down');
   for(let i=0;i<SP.length;i++){const h=HG[i];if(!h||!HOK.has(i)){uK.value[i]=0;continue}const sp=h.sp||0,act=h.k||0;
-   const target=on?(.42+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}})}
+   const target=on?(.55+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}})}
 /* 出現直前のもやを少し広げる（明るい発光は使わない） */
+window.__HOLE=()=>({SP,HOK:[...HOK]});

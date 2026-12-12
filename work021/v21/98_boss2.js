@@ -12,9 +12,12 @@ const BS2={grace:1.5,offT:1.0};
  const arM=new THREE.MeshBasicMaterial({color:0xff3a4a,transparent:true,opacity:.0,depthWrite:false,depthTest:false});
  const arG=(()=>{const s=new THREE.Shape();s.moveTo(0,.62);s.lineTo(.42,.05);s.lineTo(.16,.1);s.lineTo(.16,-.5);s.lineTo(-.16,-.5);s.lineTo(-.16,.1);s.lineTo(-.42,.05);s.closePath();const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);return g})();
  const ar=new THREE.Mesh(arG,arM);ar.renderOrder=995;ar.visible=false;S.add(ar);BS2.ar=ar;
- const _ai=ET.boss.ai;ET.boss.ai=function(e,dt,dx,dz,d){const st0=e.st,t0=e.t;const r=_ai.apply(this,arguments);try{const p=G.p;
+ const _ai=ET.boss.ai;ET.boss.ai=function(e,dt,dx,dz,d){const st0=e.st,t0=e.t;if(e.final&&e.st==='chase'&&e.phz===1&&e._sm0&&e.cd<=dt*2&&(e.sm||0)<=0&&G.safe<=0&&G.enemies.filter(o=>o.type==='basic').length<3){e.st='summon';e.t=1.5;se('warn');e.m.rotation.y=Math.atan2(dx,dz);return}const r=_ai.apply(this,arguments);try{const p=G.p;
    /* 根の突き上げの予告を最短1.5秒に */if(e.st==='windR'&&(st0!=='windR'||t0<=dt+1e-6)&&e.t<1.5){e.t=1.5;e.rwT=1.5}
    /* 突進が主人公を大きく追い越したら止める */if(e.st==='dashC'){const ax=Math.sin(e.fa),az=Math.cos(e.fa),past=(e.x-p.x)*ax+(e.z-p.z)*az;if(past>5){e.st=e.seq&&e.seq.length?'chase':'rec';e.t=e.seq&&e.seq.length?0:1;if(e.seq&&e.seq.length)e.cd=.35}}
+   /* 0.21.8：ボスはしっかり攻めてくる。追跡中の攻撃までの待ちを約35%短く。最終ボスは第1段階から雑魚を呼び、呼ぶ間隔10秒→7秒、最終段階は4体 */
+   if(e.st==='chase'){e.cd-=dt*.35*(e.final?1:1)}
+   if(e.final){if(e._sm0==null){e._sm0=1;e.sm=Math.max(e.sm||0,7)}if(st0==='summon'&&e.st!=='summon'){e.sm=7;if(e.phz>=3&&G.pend){const q=G.pend.filter(o=>o.type==='basic').slice(-3);if(q.length){const a=Math.random()*6.283,x=Math.max(-AX+2,Math.min(AX-2,e.x+Math.cos(a)*4)),z=Math.max(-AZ+2,Math.min(AZ-2,e.z+Math.sin(a)*4));const r0=q[0].m,ring=r0.clone();ring.material=r0.material.clone();ring.position.set(x,0,z);S.add(ring);G.pend.push({m:ring,type:'basic',x,z,t:.9})}}}}
    /* 画面外 */const on=onScreen(e.x,e.z,.02);e.offB=on?0:(e.offB||0)+dt;G._bOffMax=Math.max(G._bOffMax||0,e.offB);
    if(e.offB>BS2.offT&&(e.st==='chase'||e.st==='rec'||e.st==='stun')){if(e.st!=='chase'){e.st='chase';e.cd=Math.max(e.cd||0,.6)}const l=Math.hypot(p.x-e.x,p.z-e.z)||1;if(l>4){const v=Math.max(7,e.T.spd*4)*dt;e.x+=(p.x-e.x)/l*v;e.z+=(p.z-e.z)/l*v;e.m.rotation.y=Math.atan2(p.x-e.x,p.z-e.z)}}
    }catch(x){}return r};
