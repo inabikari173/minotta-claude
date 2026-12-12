@@ -19,8 +19,11 @@ HF.hit=e=>{const T=e.T||{r:.5},p=G.p;let dx=p.x-e.x,dz=p.z-e.z;const d=Math.hypo
  HF.react(e,dx,dz)};
 HF.react=(e,dx,dz)=>{e._hr={t:0,dx,dz}};
 /* 一時的な見た目の変化：次のフレームで元に戻してから掛け直す（ゲーム側の値は上書きしない） */
-HF.tmp=(o,fn)=>{let h=HF.hs.get(o);if(h&&o.scale.equals(h.ss)&&o.rotation.x===h.rx&&o.rotation.z===h.rz){o.scale.copy(h.s0);o.rotation.x=h.r0x;o.rotation.z=h.r0z}
- if(!fn){HF.hs.delete(o);return}h={s0:o.scale.clone(),r0x:o.rotation.x,r0z:o.rotation.z};fn(o);h.ss=o.scale.clone();h.rx=o.rotation.x;h.rz=o.rotation.z;HF.hs.set(o,h)};
+/* 0.21.6 #1：一時的な拡大・ひるみは「描画の直前に掛けて、描画の直後に必ず戻す」。
+   以前は前フレームの値と同じ時だけ戻していたため、他の処理が拡縮の一部（例：yだけ）を書き換えると戻らず、毎フレーム掛け算が重なって主人公が巨大化した */
+HF.tmp=(o,fn)=>{if(!fn){HF.hs.delete(o);return}HF.hs.set(o,fn)};
+{const _r=R.render.bind(R);R.render=function(s,c){if(!HF.hs.size||s!==S)return _r(s,c);const sv=[];for(const [o,fn] of HF.hs){sv.push([o,o.scale.clone(),o.rotation.x,o.rotation.z]);try{fn(o)}catch(x){}}try{return _r(s,c)}finally{for(const [o,sc,rx,rz] of sv){o.scale.copy(sc);o.rotation.x=rx;o.rotation.z=rz}}}}
+
 {const _h=hitE;hitE=function(e,v,n){const r=_h.apply(this,arguments);try{if(e&&e.m&&G.time-(e._hT||-9)>.06){e._hT=G.time;HF.hit(e)}}catch(x){}return r}}
 /* 撃破：崩れてから片づける */
 {const _k=killEnemyMesh;killEnemyMesh=function(e){if(e&&e.hp<=0&&state==='play'&&e.m&&e.m.parent&&!e._dy){e._dy=1;if(e.ring)e.ring.visible=false;if(e.rz){for(const z of e.rz)S.remove(z.m);e.rz=null}
@@ -28,7 +31,7 @@ HF.tmp=(o,fn)=>{let h=HF.hs.get(o);if(h&&o.scale.equals(h.ss)&&o.rotation.x===h.
  HF.kill=_k;
  const _c=clearEntities;clearEntities=function(){HF.flush();return _c.apply(this,arguments)}}
 HF.flush=()=>{for(const d of HF.dying){try{HF.kill(d.e)}catch(x){}}HF.dying.length=0;HF.hs.clear()};
-V21F.push(dt=>{dt=Math.min(dt||0,.05);if(!G)return;const pool=HF.pool;
+V21F.push(dt=>{dt=Math.min(dt||0,.05);HF.hs.clear();if(!G)return;const pool=HF.pool;
  /* 1) 全身の白い命中光を消す（麻痺の黄・攻撃予兆の赤はそのまま） */
  for(const e of G.enemies){if(!e.mat||!e.mat.emissive)continue;if(e.mat.emissive.getHex()===0x999999)e.mat.emissive.setHex(0);
   const b=e.m&&e.m.children[0];if(!b)continue;

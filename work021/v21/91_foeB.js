@@ -35,5 +35,5 @@ FA.rebuildB=e=>{if(!e||e.type!=='tank'||e._fa)return;e._fa=1;const D=FA.B,mat=e.
  for(const c of [...bd.children])bd.remove(c);
  /* 元の脚（グループ直下の円柱）を外す。影・にごりの平面は残す */for(const c of [...g.children])if(c!==bd&&c.isMesh&&c.geometry&&c.geometry.type==='CylinderGeometry')g.remove(c);
  const m=new THREE.Mesh(D.body,mat);m.castShadow=true;m.receiveShadow=true;bd.add(m);bd.add(new THREE.Mesh(D.bodyO,OUT));const ey=new THREE.Mesh(D.eyes,mGlowE2);bd.add(ey);
- const l=new THREE.Mesh(D.legs,D.mLeg);l.castShadow=true;g.add(l);g.add(new THREE.Mesh(D.legsO,OUT))};
+ /* 0.21.6 #7：脚も体（bd）の子にする。体だけが揺れ・傾き、脚が地面側（g）に残って離れて見えていた */const l=new THREE.Mesh(D.legs,D.mLeg);l.castShadow=true;bd.add(l);bd.add(new THREE.Mesh(D.legsO,OUT))};
 {const _mk=mkEnemy;mkEnemy=function(){const e=_mk.apply(this,arguments);try{FA.rebuildB(e)}catch(x){console.warn('FB',x)}return e}}
