@@ -81,8 +81,9 @@
  const surfY=(x,z,bf)=>{const n=near(x,z);return (bf||hB)(x,z)+.015+(n?bankY(x,z,n):0)};EDGE.surfY=surfY;
  /* 6) くびれの上の大きな物：岩の山・太い根・幹。どれも判定の線より外（d が半径より大きい所） */
  const SG=typeof s1Peb==='function'?[s1Peb(2,31,{chip:true,moss:1}),s1Peb(1,32,{ang:true,chip:true}),s1Peb(2,33,{flat:true,chip:true,moss:1}),s1Peb(1,34,{ang:true,flat:true}),s1Peb(2,35,{moss:1})]:[];
- /* 0.21.9：外周の大岩は専用の形。分割を細かくし（輪郭がなめらか）、大小の凹凸と平らに割れた面を重ねてゴツゴツさせる。3種類 */
- const bigRock=(seed,tall)=>{let q=seed*48271+11;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,5),P=g.attributes.position,cache={};
+ /* 0.21.11：分割を1段下げた（約720面→約500面。輪郭のなめらかさは目で見て同じ）。
+   0.21.9：外周の大岩は専用の形。分割を細かくし（輪郭がなめらか）、大小の凹凸と平らに割れた面を重ねてゴツゴツさせる。3種類 */
+ const bigRock=(seed,tall)=>{let q=seed*48271+11;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,4),P=g.attributes.position,cache={};
   const cuts=[];for(let k=0;k<15;k++){const n=new THREE.Vector3(R()-.5,(R()-.25)*1.2,R()-.5).normalize();cuts.push([n,.56+R()*.2])}
   const ph=[...Array(9)].map(()=>R()*9),sy=tall?.78+R()*.12:.6+R()*.12,sz=.78+R()*.2;
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(4)+','+y.toFixed(4)+','+z.toFixed(4);let v=cache[key];if(!v){

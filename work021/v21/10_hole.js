@@ -78,11 +78,13 @@ const HR={H:[],k:[],ug:null};
     float w=n2(vec2(u+vS+sin(t*3.+uT*.7)*.4,t*2.6-uT*.9))*.65+n2(vec2(u*2.1-vS,t*5.-uT*1.5))*.35;
     float a=smoothstep(.38,.78,w)*smoothstep(0.,.08,t)*pow(1.-t,1.6)*.55*min(1.,vK*1.5)*smoothstep(.05,.55,vF);if(a<.01)discard;
     vec3 c=mix(vec3(.1,.02,.15),vec3(.34,.08,.46),smoothstep(.55,.9,w)*(1.-t*.6));gl_FragColor=vec4(c,a);}`});
-  const pmesh=new THREE.Mesh(pg,pm);pmesh.renderOrder=4;pmesh.frustumCulled=false;S.add(pmesh);HR.plume=pmesh}
+  const pmesh=new THREE.Mesh(pg,pm);pmesh.renderOrder=4;pmesh.frustumCulled=false;S.add(pmesh);HR.plume=pmesh;HR.plPer=NH*NA*6}
  const _sh=showHoles;showHoles=function(set){_sh(set);const ix=[];set.forEach(i=>{const r=HR.ranges[i];if(r)for(let q=r[0];q<r[1];q++)ix.push(HR.all[q])});HR.mesh.geometry.setIndex(ix);for(let i=0;i<SP.length;i++)if(!set.has(i)){uK.value[i]=0;HR.k[i]=0}};
  /* 強さ：有効な穴は常に基礎の強さ。出現直前・出現中（HG.k）は明るさ・広がり・脈動を強め、出たあとは基礎へ戻る。役目を終えた穴（HG.sp）は消える */
  V21F.push(dt=>{uT.value+=dt;const t=uT.value,on=G&&(state==='play'||state==='paused'||state==='levelup'||state==='cutin'||state==='resuming'||state==='down');
   for(let i=0;i<SP.length;i++){const h=HG[i];if(!h||!HOK.has(i)){uK.value[i]=0;continue}const sp=h.sp||0,act=h.k||0;
-   const target=on?(.55+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}})}
+   const target=on?(.55+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}
+  /* 0.21.11 軽量化（見た目は同じ）：見えていない穴（強さ0）のオーラ・立ちのぼるオーラは描く対象から外す。全部0なら描かない */
+  {let key='';for(let i=0;i<SP.length;i++)key+=uK.value[i]>.003?'1':'0';if(key!==HR._ak){HR._ak=key;for(const [m,per] of [[HR.aura,6],[HR.plume,HR.plPer]]){if(!m||!per)continue;const full=m.userData.fullIx||(m.userData.fullIx=Array.from(m.geometry.index.array));const ix=[];for(let i=0;i<SP.length;i++)if(key[i]==='1')for(let q=i*per;q<(i+1)*per;q++)ix.push(full[q]);m.geometry.setIndex(ix);m.visible=ix.length>0}}}})}
 /* 出現直前のもやを少し広げる（明るい発光は使わない） */
 window.__HOLE=()=>({SP,HOK:[...HOK]});

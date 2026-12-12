@@ -15,7 +15,7 @@ const EVO={t:-1,col:0xffffff,last:0};
  const _ng=newGame;newGame=function(){EVO.last=0;EVO.t=-1;EVO.pend=0;return _ng.apply(this,arguments)};
  /* 紹介カットインは変身を見せてから */
  const _hi=heroIntro;heroIntro=function(){if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}}const w=G&&G._evoT?900-(performance.now()-G._evoT):0;if(w>30){setTimeout(()=>{if(G&&state==='play')_hi()},w);return}return _hi.apply(this,arguments)};
- V21F.push(dt=>{if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}}if(EVO.t<0||!G){pillar.visible=flash.visible=false;return}if(state!=='play'&&state!=='resuming')return;dt=Math.min(dt||0,.05);EVO.t+=dt;const t=EVO.t,p=G.p,L=.95;
+ V21F.push(dt=>{if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}/* 0.21.11：形態Aになった時も紹介カットインを出す（そのプレイで1回。変身演出のあと） */setTimeout(()=>{if(G&&state==='play')try{heroIntro()}catch(x){}},0)}if(EVO.t<0||!G){pillar.visible=flash.visible=false;return}if(state!=='play'&&state!=='resuming')return;dt=Math.min(dt||0,.05);EVO.t+=dt;const t=EVO.t,p=G.p,L=.95;
   const hero=[PM.n0,PM.u2,PM.f3,PM.g].find(g=>g&&g.visible)||PM.g;
   /* 光の柱 */pillar.visible=true;pillar.position.set(p.x,0,p.z);const a=t<.12?t/.12:Math.max(0,1-(t-.12)/(L-.12));pm.opacity=.7*a;pillar.scale.set(.75+.5*Math.min(1,t/.3)-.35*Math.max(0,t-.5),7*(.4+.6*Math.min(1,t/.2)),.75+.5*Math.min(1,t/.3)-.35*Math.max(0,t-.5));
   /* まぶしい光（主人公の位置） */flash.visible=true;flash.position.set(p.x,1,p.z);const fa=t<.3?Math.min(1,t/.08):Math.max(0,1-(t-.3)/.35);fm.opacity=.95*fa;flash.scale.setScalar(2.6+2.2*Math.min(1,t/.35));
