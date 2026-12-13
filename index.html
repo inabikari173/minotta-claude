@@ -2096,7 +2096,7 @@ function pause(){if(!live())return;state='paused';resetInput();{const st=STAGES[
 function resume(){hideAll();resetInput();state='resuming';G.rt=.3}
 function toTitle(){document.body.classList.remove('noAtk');save();hideAll();$('coach').classList.remove('on');$('bossBar').classList.remove('on');resetInput();clearEntities();G=null;state='title';$('hud').classList.remove('on');$('title').classList.remove('off');refreshTitle()}
 /* ---- 版の確認と更新（ホーム画面版の古いキャッシュ対策。セーブデータは消さない） ---- */
-const BUILD={v:'0.21.10',b:54,date:'2026-12-11'};
+const BUILD={v:'0.21.11',b:55,date:'2026-12-11'};
 const canCheck=()=>/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
 async function checkVersion(){if(!canCheck())return {ok:false,why:'この環境では確認できません'};
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();return {ok:true,newer:(j.b|0)>BUILD.b,j}}catch(e){return {ok:false,why:'通信できませんでした'}}}
@@ -2855,12 +2855,14 @@ const HR={H:[],k:[],ug:null};
     float w=n2(vec2(u+vS+sin(t*3.+uT*.7)*.4,t*2.6-uT*.9))*.65+n2(vec2(u*2.1-vS,t*5.-uT*1.5))*.35;
     float a=smoothstep(.38,.78,w)*smoothstep(0.,.08,t)*pow(1.-t,1.6)*.55*min(1.,vK*1.5)*smoothstep(.05,.55,vF);if(a<.01)discard;
     vec3 c=mix(vec3(.1,.02,.15),vec3(.34,.08,.46),smoothstep(.55,.9,w)*(1.-t*.6));gl_FragColor=vec4(c,a);}`});
-  const pmesh=new THREE.Mesh(pg,pm);pmesh.renderOrder=4;pmesh.frustumCulled=false;S.add(pmesh);HR.plume=pmesh}
+  const pmesh=new THREE.Mesh(pg,pm);pmesh.renderOrder=4;pmesh.frustumCulled=false;S.add(pmesh);HR.plume=pmesh;HR.plPer=NH*NA*6}
  const _sh=showHoles;showHoles=function(set){_sh(set);const ix=[];set.forEach(i=>{const r=HR.ranges[i];if(r)for(let q=r[0];q<r[1];q++)ix.push(HR.all[q])});HR.mesh.geometry.setIndex(ix);for(let i=0;i<SP.length;i++)if(!set.has(i)){uK.value[i]=0;HR.k[i]=0}};
  /* 強さ：有効な穴は常に基礎の強さ。出現直前・出現中（HG.k）は明るさ・広がり・脈動を強め、出たあとは基礎へ戻る。役目を終えた穴（HG.sp）は消える */
  V21F.push(dt=>{uT.value+=dt;const t=uT.value,on=G&&(state==='play'||state==='paused'||state==='levelup'||state==='cutin'||state==='resuming'||state==='down');
   for(let i=0;i<SP.length;i++){const h=HG[i];if(!h||!HOK.has(i)){uK.value[i]=0;continue}const sp=h.sp||0,act=h.k||0;
-   const target=on?(.55+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}})}
+   const target=on?(.55+act*(.5+.2*Math.sin(t*6+i)))*(1-sp):0;HR.k[i]=(HR.k[i]||0)+(target-(HR.k[i]||0))*Math.min(1,dt*3);uK.value[i]=HR.k[i]}
+  /* 0.21.11 軽量化（見た目は同じ）：見えていない穴（強さ0）のオーラ・立ちのぼるオーラは描く対象から外す。全部0なら描かない */
+  {let key='';for(let i=0;i<SP.length;i++)key+=uK.value[i]>.003?'1':'0';if(key!==HR._ak){HR._ak=key;for(const [m,per] of [[HR.aura,6],[HR.plume,HR.plPer]]){if(!m||!per)continue;const full=m.userData.fullIx||(m.userData.fullIx=Array.from(m.geometry.index.array));const ix=[];for(let i=0;i<SP.length;i++)if(key[i]==='1')for(let q=i*per;q<(i+1)*per;q++)ix.push(full[q]);m.geometry.setIndex(ix);m.visible=ix.length>0}}}})}
 /* 出現直前のもやを少し広げる（明るい発光は使わない） */
 window.__HOLE=()=>({SP,HOK:[...HOK]});
 
@@ -3016,8 +3018,9 @@ var MU2={};
  const surfY=(x,z,bf)=>{const n=near(x,z);return (bf||hB)(x,z)+.015+(n?bankY(x,z,n):0)};EDGE.surfY=surfY;
  /* 6) くびれの上の大きな物：岩の山・太い根・幹。どれも判定の線より外（d が半径より大きい所） */
  const SG=typeof s1Peb==='function'?[s1Peb(2,31,{chip:true,moss:1}),s1Peb(1,32,{ang:true,chip:true}),s1Peb(2,33,{flat:true,chip:true,moss:1}),s1Peb(1,34,{ang:true,flat:true}),s1Peb(2,35,{moss:1})]:[];
- /* 0.21.9：外周の大岩は専用の形。分割を細かくし（輪郭がなめらか）、大小の凹凸と平らに割れた面を重ねてゴツゴツさせる。3種類 */
- const bigRock=(seed,tall)=>{let q=seed*48271+11;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,5),P=g.attributes.position,cache={};
+ /* 0.21.11：分割を1段下げた（約720面→約500面。輪郭のなめらかさは目で見て同じ）。
+   0.21.9：外周の大岩は専用の形。分割を細かくし（輪郭がなめらか）、大小の凹凸と平らに割れた面を重ねてゴツゴツさせる。3種類 */
+ const bigRock=(seed,tall)=>{let q=seed*48271+11;const R=()=>(q=(q*16807)%2147483647)/2147483647;const g=new THREE.IcosahedronGeometry(1,4),P=g.attributes.position,cache={};
   const cuts=[];for(let k=0;k<15;k++){const n=new THREE.Vector3(R()-.5,(R()-.25)*1.2,R()-.5).normalize();cuts.push([n,.56+R()*.2])}
   const ph=[...Array(9)].map(()=>R()*9),sy=tall?.78+R()*.12:.6+R()*.12,sz=.78+R()*.2;
   for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),key=x.toFixed(4)+','+y.toFixed(4)+','+z.toFixed(4);let v=cache[key];if(!v){
@@ -3525,7 +3528,7 @@ const EVO={t:-1,col:0xffffff,last:0};
  const _ng=newGame;newGame=function(){EVO.last=0;EVO.t=-1;EVO.pend=0;return _ng.apply(this,arguments)};
  /* 紹介カットインは変身を見せてから */
  const _hi=heroIntro;heroIntro=function(){if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}}const w=G&&G._evoT?900-(performance.now()-G._evoT):0;if(w>30){setTimeout(()=>{if(G&&state==='play')_hi()},w);return}return _hi.apply(this,arguments)};
- V21F.push(dt=>{if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}}if(EVO.t<0||!G){pillar.visible=flash.visible=false;return}if(state!=='play'&&state!=='resuming')return;dt=Math.min(dt||0,.05);EVO.t+=dt;const t=EVO.t,p=G.p,L=.95;
+ V21F.push(dt=>{if(EVO.pend&&G&&state==='play'&&!window.__noEvo){const n=EVO.pend;EVO.pend=0;try{EVO.go(n)}catch(x){}/* 0.21.11：形態Aになった時も紹介カットインを出す（そのプレイで1回。変身演出のあと） */setTimeout(()=>{if(G&&state==='play')try{heroIntro()}catch(x){}},0)}if(EVO.t<0||!G){pillar.visible=flash.visible=false;return}if(state!=='play'&&state!=='resuming')return;dt=Math.min(dt||0,.05);EVO.t+=dt;const t=EVO.t,p=G.p,L=.95;
   const hero=[PM.n0,PM.u2,PM.f3,PM.g].find(g=>g&&g.visible)||PM.g;
   /* 光の柱 */pillar.visible=true;pillar.position.set(p.x,0,p.z);const a=t<.12?t/.12:Math.max(0,1-(t-.12)/(L-.12));pm.opacity=.7*a;pillar.scale.set(.75+.5*Math.min(1,t/.3)-.35*Math.max(0,t-.5),7*(.4+.6*Math.min(1,t/.2)),.75+.5*Math.min(1,t/.3)-.35*Math.max(0,t-.5));
   /* まぶしい光（主人公の位置） */flash.visible=true;flash.position.set(p.x,1,p.z);const fa=t<.3?Math.min(1,t/.08):Math.max(0,1-(t-.3)/.35);fm.opacity=.95*fa;flash.scale.setScalar(2.6+2.2*Math.min(1,t/.35));
@@ -3622,25 +3625,38 @@ Object.assign(CUTPOSE,CUTPOSE1);
  const _h=hitE;hitE=function(e,v,num){if(!e||e.hp<=0)return _h.apply(this,arguments);if(num===false)return _h.call(this,e,v,false);hook();_h.call(this,e,v,false);
   e.acc=(e.acc||0)+v;const now=G.time;if(e.acc>0&&(num||e.hp<=0||(now-(e.accT||0)>.28&&e.acc>=.5)||now-(e.accT||0)>.8)){G.dn.push({x:e.x,z:e.z,v:e.acc,t:0});e.acc=0;e.accT=now}}}
 
-/* 0.21.10：通常カメラの後ろ姿で原因を調べ直した。殻の外側の色が明るい黄土色（種子のクリーム色とほぼ同じ明るさ）で、
-   後ろから見えるのは殻の外側だけなので、種子と見分けがつかず「殻が消えた」ように見えていた（正面では殻の内側の暗い面とふちが見えるので目立つ）。
-   殻の外側の色を、はっきりしたナッツの茶色（下ほど少し暗い）に変えた。形は 0.21.8 のまま。
-   0.21.8 #5：ナッツの後ろ姿で下の殻が見えなくなる件。
+/* 0.21.11：0.21.10 の殻の色の変更は取り消した。背面の殻のふちは種子の輪郭に沿って約0.2持ち上げ、後ろからも殻が下を包んで見えるようにした（種子との間はあけない）。後ろ姿で殻が消えて見えた本当の原因は 88b_silfix.js（影絵が自分の殻の上に描かれていた）。 */
+/* 0.21.8 #5：ナッツの後ろ姿で下の殻が見えなくなる件。
    原因：殻は種子より7%だけ外にある薄いカップで、ゲームのカメラ（上から約50°）で背面を見ると、すぐ上の種子のふくらみに隠れて細い線しか残らない
    （正面は殻のふちがV字に下がっているので、殻の内側と縁が見えて目立つ）。欠損・裏面・透明化・地面への埋まりはなし。
    対応：殻の背面側だけ、ふちへ向かって少し外へ反らせ、厚みの帯も同じだけ外へ出す（正面の形と顔はそのまま）。本編・図鑑・カットインで同じ形。 */
-{const flare=(x,y,z,top)=>{const r=Math.hypot(x,z)||1,th=Math.atan2(x,z),b=Math.max(0,-Math.cos(th));const t=Math.max(0,Math.min(1,y/(top||.5)));const l=.075*Math.pow(b,.8)*Math.pow(t,1.6);return [x+x/r*l,y+.07*Math.pow(b,1.1)*Math.pow(t,2),z+z/r*l]};
+{const NB={sr:()=>1,has:false};const flare=(x,y,z,top)=>{const r=Math.hypot(x,z)||1,th=Math.atan2(x,z),b=Math.max(0,-Math.cos(th));const t=Math.max(0,Math.min(1,y/(top||.5)));
+  if(!NB.has){const l=.075*Math.pow(b,.8)*Math.pow(t,1.6);return [x+x/r*l,y+.02*Math.pow(b,1.2)*Math.pow(t,3),z+z/r*l]}
+  const ny=y+.2*Math.pow(b,1.1)*t*t,k=NB.sr(ny)/Math.max(.05,NB.sr(y)),nr=r*k+.02*b*t;return [x/r*nr,ny,z/r*nr]};
  const fixNut=root=>{if(!root||root.userData.nb)return;root.userData.nb=1;const done=new Set();
+  let pts=null;root.traverse(o=>{if(!pts&&o.isMesh&&o.geometry&&o.geometry.type==='LatheGeometry'&&o.geometry.parameters.points.length>60)pts=o.geometry.parameters.points.map(v=>[v.x,v.y]).sort((a,b)=>a[1]-b[1])});
+  NB.sr=y=>{if(!pts)return 1;if(y<=pts[0][1])return pts[0][0]||.01;for(let i=1;i<pts.length;i++)if(y<=pts[i][1]){const a=pts[i-1],b=pts[i],u=(y-a[1])/((b[1]-a[1])||1);return a[0]+(b[0]-a[0])*u}return pts[pts.length-1][0]};NB.has=!!pts;
   root.traverse(o=>{if(!o.isMesh||!o.geometry||done.has(o.geometry))return;const m=o.material,g=o.geometry,P=g.attributes.position;
    const isShell=m&&m.map&&m.vertexColors&&m.side===THREE.DoubleSide&&g.index&&g.attributes.uv&&g.type!=='LatheGeometry';
    const isRim=m&&m.isMeshBasicMaterial&&m.color&&m.color.getHex()===0x8a4a1c;
    if(!isShell&&!isRim)return;done.add(g);
    if(isShell){const NV=30,cols=Math.round(P.count/(NV+1));for(let i=0;i<cols;i++){const top=P.getY(i*(NV+1)+NV);for(let j=0;j<=NV;j++){const v=i*(NV+1)+j;const q=flare(P.getX(v),P.getY(v),P.getZ(v),top);P.setXYZ(v,q[0],q[1],q[2])}}}
    else{for(let v=0;v<P.count;v++){const y=P.getY(v);const q=flare(P.getX(v),y,P.getZ(v),y);P.setXYZ(v,q[0],q[1],q[2])}}
-   if(isShell&&g.attributes.color){const C=g.attributes.color;for(let v=0;v<C.count;v++){const y=P.getY(v),k=Math.max(0,Math.min(1,(y+.1)/.5));C.setXYZ(v,.56+.1*k,.34+.07*k,.16+.04*k)}C.needsUpdate=true}
    P.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere()})};
  const run=()=>{try{if(typeof NUT2!=='undefined'&&NUT2)fixNut(NUT2);if(PM&&PM.g)fixNut(PM.g)}catch(x){console.warn('NUTBACK',x)}};
  run();setTimeout(run,0);V21F.push(()=>{if(PM&&PM.g&&!PM.g.userData.nb)run()});window.__nutback=run}
+
+/* 0.21.11：ナッツの後ろ姿で殻が消えて見える件の本当の原因。
+   主人公が岩や木の陰に入った時に出す「透けて見える影絵（うす黄色の玉・不透明度0.6）」は、手前に何かがある所に描かれる。
+   後ろ姿では、殻が影絵の玉より手前にあるため、主人公自身の殻の上にも影絵が描かれ、殻がうす黄色に塗りつぶされていた。
+   対応：主人公の体が実際に見えている画素には印（ステンシル）を付け、影絵はその印のない所（＝ほかの物に隠れた所）だけに描く。
+   陰に入った時の影絵の見え方は同じ。数値・判定は変えない */
+{const fix=()=>{const g=PM&&PM.g;if(!g)return;let n=0;g.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;n++;
+   if(m.transparent&&m.depthFunc>=THREE.GreaterEqualDepth-1&&m.depthFunc!==THREE.LessEqualDepth&&m.depthFunc!==THREE.LessDepth){/* 影絵 */
+    m.stencilWrite=true;m.stencilRef=1;m.stencilFunc=THREE.NotEqualStencilFunc;m.stencilFail=THREE.KeepStencilOp;m.stencilZFail=THREE.KeepStencilOp;m.stencilZPass=THREE.KeepStencilOp;return}
+   if(m.userData.silS)return;m.userData.silS=1;m.stencilWrite=true;m.stencilRef=1;m.stencilFunc=THREE.AlwaysStencilFunc;m.stencilFail=THREE.KeepStencilOp;m.stencilZFail=THREE.KeepStencilOp;m.stencilZPass=THREE.ReplaceStencilOp});return n};
+ let last=-1,t=0;V21F.push(dt=>{t+=dt||0;if(t<1&&last>=0)return;t=0;try{const n=fix();if(n!==last)last=n}catch(x){}});
+ window.__silfix=fix}
 
 /* 0.21.9：ヘビーシードの重さは「止める」のではなく見た目で出す。
    ・命中ごとのヒットストップ（約0.035秒の停止）はやめた（連射で グッグッ とラグのように見えていた）
